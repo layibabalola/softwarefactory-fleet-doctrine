@@ -418,3 +418,18 @@ check: the review record quotes, from a fresh checkout of the evidence ref, `git
   `SHA256SUMS` printing `text: unset` and the `sha256sum -c` output.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-50-a-liveness-check-reads-the-exit-code-alone
+rule: a check that a child "has not exited", "is still running" or "ended cleanly" reads every way the child
+  can end: on Node `exitCode` and `signalCode` (a signal-ended child has `exitCode === null`); only the
+  runtime's own report of the signal (Node `signalCode` non-null, say) tells a signal-ended child apart; a
+  trap or flag the child's handler writes is no proof, since the handler can record the signal and then exit
+  normally, and shell exit status alone cannot do it, since an ordinary `exit 130` and death by signal 2
+  report the same 130; each such assertion has a negative control that ends the child by a signal and must
+  fail it.
+mechanism: A liveness check reads the exit code alone; an independent verification round or the review before
+  it found this in a real declaration; recorded cost: 1 refused.
+check: for each liveness or clean-exit assertion in the new test, the review record names the fields it reads
+  and the signal-ended control that fails it.
+supersedes: none
+evidence: measured
