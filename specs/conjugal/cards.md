@@ -489,3 +489,10 @@ mechanism: In print mode agy cannot prompt, so it soft-denies every shell call i
 check: `agy -p "<prompt that runs 'git log -1; ls'>" --mode plan` prints only "no output produced"; the no-shell runner exits 0 with a review, and exits 2 when agy produces none.
 supersedes: none
 evidence: measured
+
+## conjugal/idle-floor-wake-moves-no-shared-ref
+rule: A dead-man floor wake that finds no route records its heartbeat in the working tree and moves no shared ref. Only a wake that changes protocol state (a receipt, a verdict, a claim) commits, and it carries the pending idle record.
+mechanism: An idle verifier floor committed a heartbeat-only record on every wake, 98 commits in 7 days and a quarter of all commits. One reached the remote during a review key and voided an ACCEPT, because the key binds to the remote tip; that key also lacked the push hold that would have refused it, so the commit was the trigger and the missing hold the gap. The floor's success witness already read the stamp from the working tree, so the commit bought no liveness evidence, only ref motion. Floor liveness is its gate log, not commit freshness.
+check: The commit helper's own test runs an idle wake against a fixture repo and asserts HEAD and the commit count are unchanged while the floor's observation of the stamp advances. Over a week, count the floor's idle-subject commits on master; the expected count is 0.
+supersedes: none
+evidence: measured
