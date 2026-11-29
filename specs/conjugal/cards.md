@@ -386,3 +386,10 @@ mechanism: The pre-push check reads hold files that only the declare command wri
 check: Before launching a key, the delivery tool's status command must report hold=yes for the subject; call the hook's hold-refusal function with origin/master's sha and expect a refusal.
 supersedes: none
 evidence: measured
+
+## conjugal/key-launch-refuses-without-a-hold
+rule: A key is launched only for a candidate whose subject holds the integration branch; the launcher refuses when the hold is absent. A re-key of an already-delivered subject is the one exception: it names a reason, must key exactly the commit named in its accepted-outcome section on the real remote branch (fenced examples and later headings are ignored; a SHA placed in a comment or quote inside that section is not), and is recorded in the run's manifest.
+mechanism: A declaration committed by hand wrote no hold, the launcher updated a hold only if one existed, and an automated commit moved the branch during the key; a round-one ACCEPT could not be delivered, the next round was refused on the producer's merge shape, and the one after that was ended by a provider filter.
+check: Launch a key for a declared subject with its hold file removed; the launcher exits non-zero naming the declare step, and with the hold restored it proceeds to its next check. A re-key naming an ancestor of the keyed commit is refused.
+supersedes: none
+evidence: measured
