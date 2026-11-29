@@ -102,3 +102,17 @@ check: py -3 -I tools/stop_owed_work_guard.py --self-test (AirMyPC repository): 
 supersedes: none
 evidence: measured
 - **Outbox:** <!-- outbox:f7fff3e9ead624be airmypc:34ef0b02bace -->
+
+## airmypc/20261128-review-key-bound-to-reviewed-bytes
+rule: a landing review key names the exact bytes it reviewed (an id over changed paths, modes, blob
+  ids and the base commit); landing recomputes it from the gated commit and refuses a mismatch; only
+  the reviewer writes the verdict.
+mechanism: AirMyPC 2026-11-28: three Opus seats and Codex Astra and Sol each found that finalize
+  stamped verdict PASS into key.json itself and landing accepted any non-empty key, so a diff edited
+  after review, or replayed onto a new base, could land under the old key. This blocks pipelining. The
+  fix: the reviewer records REVIEWED-DIFF <id>, finalize refuses changed bytes, and landing resolves
+  the tip once and refuses a mismatch. The ledger is excluded.
+check: pwsh -NoProfile -File tools/Test-AudioMileReviewedDiffId.ps1 (AirMyPC repository)
+supersedes: none
+evidence: measured
+- **Outbox:** <!-- outbox:7c34a7ff81703c95 airmypc:34ef0b02bace -->
