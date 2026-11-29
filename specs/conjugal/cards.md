@@ -461,3 +461,15 @@ check: each coverage sentence is the labelled output of that command, run with `
   generator is never piped and its output is compared only when its own status is 0.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-53-a-ratio-or-census-sentence-was-measured-before
+rule: a product-ratio, count or census sentence whose value depends on `origin/master` (the ledger, other
+  subjects' landings, the tree outside the subject's own paths) goes stale when another subject lands; each
+  ratio, count or census command of that kind is re-run at the key's base (the `origin/master` commit the
+  candidate contains) immediately before the launch, and a sentence whose output changed is re-derived first.
+mechanism: A ratio or census sentence was measured before another subject landed; an independent verification
+  round or the review before it found this in a real declaration; recorded cost: 1 refused.
+check: the review record quotes each `origin/master`-dependent ratio, count or census command with its output
+  at the key base commit, named by SHA.
+supersedes: none
+evidence: measured
