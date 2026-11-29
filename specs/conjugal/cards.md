@@ -433,3 +433,16 @@ check: for each liveness or clean-exit assertion in the new test, the review rec
   and the signal-ended control that fails it.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-51-row-17-passes-on-paths-while-the-behaviour-leaves
+rule: row 17's check compares changed paths with the cited row's class, so a behaviour change on a path inside
+  the class cannot trip it; list each behaviour the diff adds or removes (a lock released, a body drained, a
+  connection held) and fit each to the row's words, not only its paths. A pre-key finding that the change does
+  what accepted sibling code already does stays blocking: key rules, "Accepted siblings with the same gap are
+  no defence".
+mechanism: Row 17 passes on paths while the behaviour leaves the class; an independent verification round or
+  the review before it found this in a real declaration; recorded cost: 1 refused; 1 refused.
+check: the review record lists each added or removed behaviour beside the quoted row text it falls under, and
+  no finding is closed on a sibling's precedent.
+supersedes: none
+evidence: measured
