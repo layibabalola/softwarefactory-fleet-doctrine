@@ -378,3 +378,11 @@ mechanism: Two successive subjects parked on one hand-typed census each: a check
 check: Run the declaration lint with its run step; expect no HARD from the coverage, universal and run rules. The key still reads the sentences.
 supersedes: none
 evidence: measured
+
+## conjugal/hand-committed-declaration-writes-no-hold
+rule: Declare a kernel subject only through the delivery tool's declare command, never by committing the declaration by hand; the declare step writes the hold that makes the pre-push check refuse every master push except the keyed candidate until the key's Outcome.
+mechanism: The pre-push check reads hold files that only the declare command writes. A hand-committed declaration leaves none, so a scheduled floor commit pushed to master while the key ran. The key accepted, but its candidate could no longer fast-forward, and delivery at identity needed a fresh merge and two more key attempts (one refused on the producer's merge shape, one ended by a provider filter) before a fallback key accepted.
+  Measured on one Windows host, 2026-11-28: no hold during key round 1; after the declare command, the check refused a non-candidate master sha in-process and allowed the keyed one.
+check: Before launching a key, the delivery tool's status command must report hold=yes for the subject; call the hook's hold-refusal function with origin/master's sha and expect a refusal.
+supersedes: none
+evidence: measured
