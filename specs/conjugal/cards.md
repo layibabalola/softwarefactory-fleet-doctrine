@@ -473,3 +473,11 @@ check: the review record quotes each `origin/master`-dependent ratio, count or c
   at the key base commit, named by SHA.
 supersedes: none
 evidence: measured
+
+## conjugal/select-next-during-key-with-authority-fit
+rule: In the tick that launches subject N's key, subject N+1 is selected and drafted toward its pre-key verdict; its selection record names the authority row it claims and every behaviour change on a classed path beyond the finding, before any draft starts.
+mechanism: The rules already allowed drafting the next subject during a key, but in seven consecutive subjects every selection commit came after the previous outcome, and about 37% of a 30-hour window had no subject activity (the cause of each gap is not measured). Authority misfits were found only after full drafts or at the key: five withdrawals in one day and three successive parks on one finding.
+  Measured 2026-11-28: once the duty was stated, two drafts were in flight at once, and one selection's authority section refused a new-feature item before any draft.
+check: A selection record without an authority section is refused at pre-key review; over a day, the gap between a key's outcome commit and the next key's launch time, which the launcher records in its run manifest, is measured.
+supersedes: none
+evidence: measured
