@@ -369,3 +369,12 @@ mechanism: The filter judges the material the key reads, not the prompt alone. O
 check: Before a post-filter attempt, count filter-stop lines in each prior seat's stderr for the subject; with two or more stops on the declared material, the fallback key is the attempt, and its Outcome cites the fallback session record's file, final-answer record and verdict-line SHA-256.
 supersedes: none
 evidence: measured
+
+## conjugal/disclosure-universals-are-generated
+rule: From subject 194 on, the producer lint refuses a limitation or disclosure sentence naming dotted check ids beside "no arm", "none", "survives" or "unkilled", unless it is or cites a labelled command that runs the coverage tool under python with its id-list option, exits 0 in the run step, and declares a survivors line equal to the ids named; and one saying every, all or each over a declared set (probes, checks, fixtures, tests, cases and similar) or over another disclosure's list, unless it is or cites a compared command naming a word of that set outside a comment.
+mechanism: Two successive subjects parked on one hand-typed census each: a check listed as unkilled that an arm of its own matrix failed, then "the next build reruns" another disclosure's probes while the fixture skipped one. The coverage tool derives survivors from the matrix and refuses a disagreeing double run or an empty plan. The lint is a producer aid for honest copy errors; the independent key stays the gate.
+  Measured on one Windows host, 2026-11-28: both parked texts go HARD with the cutover lifted; none of the last ten accepted ones do.
+  Not caught: one-letter ids; Filter-kills text in inline code, a rejected example or a tilde fence; a pipeline stage masking the generator's status; an id list omitting a declared id; whether a set-naming command measures the claim; a run whose output a later command replaces; a quantifier inside backticks.
+check: Run the declaration lint with its run step; expect no HARD from the coverage, universal and run rules. The key still reads the sentences.
+supersedes: none
+evidence: measured
