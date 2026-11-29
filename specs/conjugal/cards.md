@@ -393,3 +393,16 @@ mechanism: A declaration committed by hand wrote no hold, the launcher updated a
 check: Launch a key for a declared subject with its hold file removed; the launcher exits non-zero naming the declare step, and with the hold restored it proceeds to its next check. A re-key naming an ancestor of the keyed commit is refused.
 supersedes: none
 evidence: measured
+
+## conjugal/key-reports-every-finding
+rule: an independent key that verifies a declaration reports every false or unbound declared sentence it finds,
+  not only the first, then scores every bar and mutation arm it still can, naming each one a finding makes
+  meaningless to score; any blocking finding still means REFUSE, and the key still rules alone.
+mechanism: a key told that a blocking contradiction ends its check refuses on one sentence, and its scoring
+  stops there: the remaining bars and arms are not scored, so each successor repairs the one sentence reported
+  and a further key round reports the next.
+check: the key prompt carries the reporting rule once, after the declaration's own verify-only text and directly
+  before the VERDICT line, and launch refuses a saved prompt that lacks it; a refused key's report lists each
+  finding and a HOLD or FAIL or named skip per bar and arm.
+supersedes: none
+evidence: measured
