@@ -406,3 +406,15 @@ check: the key prompt carries the reporting rule once, after the declaration's o
   finding and a HOLD or FAIL or named skip per bar and arm.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-49-an-evidence-checksum-was-proven-only-in-the
+rule: under `core.autocrlf` a text-classed `SHA256SUMS` (and the patches it hashes) checks out CRLF in the
+  key's worktree, so `sha256sum -c` fails before any test runs; the evidence branch carries a `.gitattributes`
+  in `patches/` that marks every file `-text`, and the checksum bar is rehearsed in a fresh `git worktree add`
+  of the evidence ref, never in the tree that wrote it.
+mechanism: An evidence checksum was proven only in the producer's own checkout; an independent verification
+  round or the review before it found this in a real declaration; recorded cost: 1 refused.
+check: the review record quotes, from a fresh checkout of the evidence ref, `git check-attr text` on
+  `SHA256SUMS` printing `text: unset` and the `sha256sum -c` output.
+supersedes: none
+evidence: measured
