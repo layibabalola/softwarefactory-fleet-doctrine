@@ -86,3 +86,19 @@ applies: conjugal, cloudvore
 check: in a git repo holding a committed non-ASCII-named .md over its hard cap, python tools/factory/check-doc-size.py --config <cfg> --repo <repo> --all lists that path as BREACH
 supersedes: none
 evidence: measured
+
+## airmypc/20261128-ready-product-queue-blocks-idle-turn-end
+rule: a factory keeps at least two READY product items in a tracked queue file, and its Stop hook
+  refuses once to end a turn while one is READY and no item is in flight; owed ledger follow-ups
+  still come first and a quiet window suppresses it.
+mechanism: AirMyPC measured 60 landings over 5.09 days ([1584]-[1643]): start to landed was 8.0 min
+  median, and the gate was busy about 83 min/day. Gaps over 2 h between landings cost about 822
+  min/day; in the four longest (11.7-32 h) no product item was queued, the owed list was empty, and
+  the queue head was owner-held. Every turn could end idle, and the hourly cron and wake task found
+  nothing to start. On 11-17, with items queued, its landing log shows one every 7-17 min. Gate speed
+  was not the limit; an empty queue was.
+check: py -3 -I tools/stop_owed_work_guard.py --self-test (AirMyPC repository): a READY line blocks
+  once; nested or Done lines, in-flight worktrees, quiet windows and stop_hook_active allow
+supersedes: none
+evidence: measured
+- **Outbox:** <!-- outbox:f7fff3e9ead624be airmypc:34ef0b02bace -->
