@@ -446,3 +446,18 @@ check: the review record lists each added or removed behaviour beside the quoted
   no finding is closed on a sibling's precedent.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-52-a-coverage-census-was-copied-by-hand-from-a-matrix
+rule: a sentence that says which checks an arm kills, or that some check has no arm ("no arm", "none",
+  "survives", "unkilled"), is generated from the stored mutation matrix (`plan-coverage.py` over the evidence
+  `PLAN.tsv`) at the keyed evidence, never retyped, and the generator runs with the complete declared check-id
+  set (`--checks`), since a matrix read alone reports no survivor for a check no arm observed; an arm added
+  under review re-runs it.
+mechanism: A coverage census was copied by hand from a matrix that later changed; an independent verification
+  round or the review before it found this in a real declaration; recorded cost: 1 refused.
+check: each coverage sentence is the labelled output of that command, run with `--checks` naming every
+  declared check id, at the evidence ref, as a command of its own: the lint (`declaration-lint.py
+  --run-commands`) reads the enclosing command's exit status, which a later pipeline stage can mask, so the
+  generator is never piped and its output is compared only when its own status is 0.
+supersedes: none
+evidence: measured
