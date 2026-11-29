@@ -481,3 +481,11 @@ mechanism: The rules already allowed drafting the next subject during a key, but
 check: A selection record without an authority section is refused at pre-key review; over a day, the gap between a key's outcome commit and the next key's launch time, which the launcher records in its run manifest, is measured.
 supersedes: none
 evidence: measured
+
+## conjugal/agy-print-mode-shell-denial-cancels-run
+rule: A headless Antigravity reviewer (`agy -p`) gets no shell. Precompute any command output it needs into a file it reads, run it with `--mode plan --sandbox` from a throwaway `git clone --shared` that is deleted afterwards, and treat "no output produced" as a refused run, never a verdict.
+mechanism: In print mode agy cannot prompt, so it soft-denies every shell call it was not pre-approved for, then cancels the whole run within about 20 ms with only `jetski: no output produced`; the model gets no chance to fall back to its file tools. Denied non-shell tools are not fatal. A compound command (`;`, `&&`, `|`) is flagged `unquoted_shell_operators` and denied even when `permissions.allow` rules are loaded; the log shows the rules parsed, and a plain `git log` ran with no rules, so the rules were never shown to change an outcome. The rules are prefix matches, so `command(git *)` also passes `git checkout`, and agy's changelog records several silent fail-open matcher bugs. `--mode auto` may be unavailable on an account and falls back silently.
+  Measured 2026-11-29 on agy 1.5.20: two compound-shell runs produced no output; the same review with no shell produced a 19 KB review, and a smoke prompt answered in 28 s.
+check: `agy -p "<prompt that runs 'git log -1; ls'>" --mode plan` prints only "no output produced"; the no-shell runner exits 0 with a review, and exits 2 when agy produces none.
+supersedes: none
+evidence: measured
