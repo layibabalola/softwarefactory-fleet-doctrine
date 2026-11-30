@@ -116,3 +116,19 @@ check: pwsh -NoProfile -File tools/Test-AudioMileReviewedDiffId.ps1 (AirMyPC rep
 supersedes: none
 evidence: measured
 - **Outbox:** <!-- outbox:7c34a7ff81703c95 airmypc:34ef0b02bace -->
+
+## airmypc/20261129-mutation-criterion-is-escape-not-exclusivity
+rule: a per-item review fails the mutation criterion only when a plausible regression ESCAPES every
+  test, or a declared mutation does not fail its declared test; a reviewer-invented mutation that fails
+  two tests is a P3 note, not a FAIL. Circular pins and negative fixtures derived from production still fail.
+mechanism: AirMyPC 2026-11-29: two small diagnostics items in one evening (open-logs-folder,
+  copy-logs-path) spent freeze rounds on "each mutation fails only its
+  own pin" judged against mutations the reviewer made up (open-logs-folder also had a real behavioural gap). That is unbounded: any two tests that locate
+  the same element fail together (renaming x:Name broke the label and the wiring test). Production had
+  passed every behavioural criterion in the copy-logs-path case. Judged by escape, only one real gap remained (an ex.Source read
+  that left every test green). Lead ruling MUTATION-ESCAPE-CRITERION-1 rewrites criterion (d) in
+  per-item review prompts.
+check: none yet (prompt-level ruling; DECISIONS-2026-11.md MUTATION-ESCAPE-CRITERION-1)
+supersedes: none
+evidence: measured
+- **Outbox:** <!-- outbox:b0550c557a0b08f2 airmypc:9d5cf92bf15c -->
