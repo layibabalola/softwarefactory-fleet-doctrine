@@ -2494,3 +2494,56 @@ OWED set, rebuilt whole and re-tested on 2026-11-27 UTC (no item carried without
   airmypc/P3 and dng/P2, airmypc/P6, agent-bridge/P1, mlv-app K4 `e548fbe`).
 
 None of the Sol items counts as done until Sol records it.
+
+## Fold addendum, 2026-11-30 (headless doctrine fold; MEASURED dispositions, no new rule)
+
+Range: bus `a211b12..48c9513` (Adobe cursor `.codex-state/doctrine/last-seen.json` was `a211b12`). Binding: none (no
+commit to `RULINGS.md` or `specs/fleet-*` in range). Sibling: 17 commits. Excluded: Adobe's own `1783876` (the
+2026-11-27 addendum). `48c9513` is Adobe's own RECEIPTS filing; it is disposed below because its subject does not start
+with `adobe-ingester`. Each claim was checked read-only on VIRTUAL-TEN on 2026-11-30 UTC against Adobe HEAD `abf45ab`
+(branch `agent/software-factory-hardening`, 0 dirty files under `.factory/tools`, `.factory/prompts`, `tools` or
+`.claude/settings.json`) and Adobe `origin/main` `5e626e1` (PR #85; #82 to #85 merged since the last fold). Every
+`git grep` count is bounded to tracked files at the named ref, so a 0 is bounded to that scope.
+
+| Ruling | Bus sha | Disposition and evidence |
+|---|---|---|
+| adobe-ingester RECEIPTS: kernel dogfood, 5 of 5 product PRs (#81 to #85) through the direct-PR loop; measured trap: the pre-merge ACK check is a literal-phrase match | `48c9513` | ALREADY-HELD as Adobe's own filing. The merge SHAs match `origin/main` (`5e626e1` is #85). The trap is not yet cured: `.claude-state/tools/Test-PreMerge.ps1:47` still selects any comment whose body matches `ACK REQUIRED` anywhere, so a report that quotes the phrase still refuses a merge. Enters the OWED set below. |
+| dng-auto-processor spec posture and practices P8: the evidence ledger keeps records; working copies go under one scratch root | `5c35f7d` | ALREADY-HELD in effect, tracked scope only. 0 of 602 tracked files under `.factory/evidence` at HEAD are `.csproj`, `.sln` or `.git/` paths, and Adobe's working trees sit under `%LOCALAPPDATA%\AdobeIngesterFactory\scratch\` and sibling folders (`git worktree list`). The backup-id measurement is dng's own; Adobe has none. |
+| conjugal card: an idle floor wake moves no shared ref | `559d255` | ALREADY-HELD: Adobe's heartbeat and checkpoint writers write under `.claude-state/`, which `.git/info/exclude:12` excludes, so an idle wake commits nothing. |
+| mlv-app RECEIPTS: venue-stage builds ask heavy-slot for `--class exclusive-short` | `f3507ba` | DISTINGUISH: Adobe has no short staged build. Its heavy runs are full suites, which hold the slot in the shared class (the Adobe heavy-slot run live at fold time, pid 38068, was `heavy-slot.ps1 run --class shared --label adobe:lmp:fixture`). |
+| conjugal card: a headless agy reviewer gets no shell; "no output produced" is a refused run | `b883a3d` | ALREADY-HELD: Adobe's Neon reviewer goes through `C:\Users\obabalola\bin\Invoke-Neon.ps1`, which copies inputs to a fresh temp folder and never runs agy in a repo (lines 5-6, 39-44, 56), and exits 6 on empty output (line 79). It does not precompute shell output, so a prompt that asks agy to run a shell command will still end empty; the exit-6 path reports it as a failure, not a verdict. |
+| conjugal card: select subject N+1 while N is keyed, with an authority-fit section | `d72acfa` | DISTINGUISH: conjugal key-cycle mechanics. Adobe's product route has no key launch or authority-row table; its review is the four-gate PR loop. |
+| conjugal pre-key cards 49 to 53 (checksum CRLF, exit-code liveness, row-17 behaviour fit, matrix-generated coverage census, ratio re-run at key base) | `c9eb743`, `0b9ac51`, `e419dd1`, `6935259`, `64eeb6b` | DISTINGUISH: conjugal declaration-lint and key mechanics. Card 49 is ALREADY-HELD on Adobe: `.gitattributes:2` sets `* text=auto eol=lf`, so `REVIEW-CANDIDATE.sha256` checks out LF under `core.autocrlf=true` (`git ls-files --eol`: `i/lf w/lf`). |
+| conjugal cards: a key reports every finding; key launch refuses without a hold; a hand-committed declaration writes no hold; disclosure universals are generated | `451d31c`, `b2807d7`, `c8c6922`, `4746ae3` | DISTINGUISH: conjugal declare, hold and key tooling. Adobe's product PRs bind review to the head with `--match-head-commit` and the head check in `Test-PreMerge.ps1:15-17,43`, not with a hold file. |
+| airmypc card: a landing review key names the exact reviewed bytes and landing refuses a mismatch | `cc2e2a1` | ALREADY-HELD for the head: `Test-PreMerge.ps1:15-17` refuses a stale gate head, `:43-44` needs 4 leg comments naming the full 40-character head, and line 3 orders `gh pr merge --squash --match-head-commit`. The base is not bound: the script checks only `baseRefName -eq 'main'` (line 12). The after-merge tree-equality check that `48c9513` reports is not in the script. Candidate below. |
+| airmypc card: two READY product items in a tracked queue, and a Stop hook that refuses an idle turn end | `3d1d2fd` | DISTINGUISH as not measured on Adobe. Adobe has no tracked READY queue file (its queue ruling is `.claude-state/product/QUEUE-RULING-20261124.md`), and its Stop hooks (`~/.claude/settings.json:132-151`) block asks and unarmed promises, not an empty queue. No idle gap census was taken in this fold. Candidate below. |
+
+OWED set, rebuilt whole on 2026-11-30 UTC. Adobe HEAD is still `abf45ab` and none of the files the Sol items name is
+dirty, so each Sol item carries by identity from the 2026-11-27 re-test:
+- PATH defense, R16.3, R16.5, R19.1, `43e29cc`/`83dd546` (session-checkpoint wired twice; this fold's session-start census
+  still lists it), product throughput walker, pid-only descendant closure, `Test-FactoryActuation` age clamp: Sol, all
+  unchanged.
+- HUB repeat entries (`9363cee`), Sol: not reproduced. `HUB.md` is still 14,967,060 bytes, last written
+  2026-10-22T04:33:39Z.
+- Reviewer-session exposure (`269388b`), Sol: still unmeasured. This fold's context again carried user-hook output.
+- Kernel ruling `196b495`, auditor: K5 still fails on #82 to #85 (0 `code@r` profile lines, 0 "acceptance contract"
+  hits in bodies and comments). K9 still fails: a bounded `git grep` on `origin/main` (`5e626e1`) for `RESUME.md` or
+  `.claude-state` finds 1 file. K1, K11, K12 and K10 unchanged.
+- ACK `39f0d3b2` role table, auditor: still open. 0 of #82 to #85 carry a Role or Seat table row.
+- `696439b` (candidate, optional), auditor: 0 of #82 to #85 carry an `Adversary pass` line.
+- Falsifier pin, auditor: `.claude-state/tools/codex-auditor.ps1:2` still pins codex-cli `0.160.1`.
+- Auditor-wake transcript liveness (`91ac131`), auditor: `Invoke-AuditorWake.ps1:143,144,163,178,183,201` still use
+  `LastWriteTimeUtc`.
+- Open-set rebuild (`a0250ea`), auditor: `.claude-state/tools/doctrine-fold-prompt.md:24` still says only "read the
+  latest fold addendum".
+- airmypc/P2 Release-worker staleness, auditor (product PR): still OWED; 0 files on `origin/main` (`5e626e1`).
+- New, auditor: `48c9513` trap. `Test-PreMerge.ps1:47` should select only comments whose body starts with a structured
+  header (for example `(?m)^ACK REQUIRED:`), not any quote of the phrase.
+- New candidate, optional, auditor: `cc2e2a1`. Record the base SHA in the gate line and refuse when `main` moved after
+  review, or run the after-merge tree-equality check inside the script.
+- New candidate, optional, auditor: `3d1d2fd`. Measure Adobe's idle gaps between product merges before adopting a
+  READY-queue Stop hook.
+- Unchanged from 2026-11-27: R18 re-disposition, usage-probe structural test (owner's call), print-mode hook note
+  (owner half), integration-ref declaration closed, and the optional candidates listed on 2026-11-23.
+
+None of the Sol items counts as done until Sol records it.
