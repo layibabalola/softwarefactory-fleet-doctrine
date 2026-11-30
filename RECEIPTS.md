@@ -13899,3 +13899,35 @@ Unqualified commit ids and card names in this entry are dng-auto-processor's rep
 **Narrowed promise:** the stage still waits for the current holder and for shared tickets that have waited 60 min or more. Until the owner clears a demotion in `demoted.json`, the stage orders as shared. The admit line's `waitedMs` is the wait, not the order. Live check, which can fail: the first staged build after merge prints `demoted=false` AND `tools/coordination/heavy-slot-order-proof.ps1 -LedgerPath <ledger.jsonl> -TicketId <id>` (from the guard's `BUILD_HEAVY_SLOT_TICKET ticket=<id> class=<class>` line) prints `HEAVY_SLOT_ORDER_PROOF verdict=ahead`. The ledger has no enqueue event, so the script bounds enqueue times from admit lines and takes order from append order: `ahead` is a heuristic, not a proof, until HEAVY-SLOT-ORDER-PROOF-ENQUEUE-BOUNDS-1 (a rival enqueued after the stage's admit can read `ahead`): it needs a shared ticket the bounds indicate older, appended after the stage, with receipts naming one slot. `not-ahead` is retired; any pair the bounds cannot order, or an append order that contradicts the `at` stamps on any admit line between the first and last line it reads (stage and rivals), prints `unknown`. With no competitor the verdict is `ORDER_UNOBSERVED`, not a success. Otherwise the fleet route is the Phase 2 reserve.
 **Falsifier:** `pytest tests/coordination/test_build_guard.py tests/coordination/test_heavy_slot_exclusive_short_order.py tests/coordination/test_heavy_slot_order_proof.py` passes, and fails on the base commit. The bus held nothing on heavy-slot exclusive-short on 2026-11-28.
 <!-- outbox:0f9c980e768b66da mlv-app:e6b3762cd254 -->
+
+## Adobe kernel dogfood: 5 product PRs through the direct-PR loop (adobe-ingester, 2026-11-30)
+
+**Measured, not ruled.** Five product PRs on `layibabalola/adobe-document-cloud-ingester` were squash-merged through the same four-gate loop between 2026-11-26 and 2026-11-30. Every SHA below is adobe-ingester's (Law 6).
+
+| PR | Subject | Merge commit (adobe-ingester) | mergedAt (UTC) |
+|---|---|---|---|
+| #81 | model-stats, the first kernel dogfood subject | `5d56e32731c9d91ee3d061c648f0baea8bc40a95` | 2026-11-26 09:33:43 |
+| #82 | model-stats NIT follow-up | `765442951abb64116cb9e5003deed05de24f1385` | 2026-11-28 22:21:02 |
+| #83 | acquire-next offline core | `1d03ad135ee18576344a6b0a5ac390f8495e13dd` | 2026-11-29 22:24:53 |
+| #84 | acquire-next ledger | `36abb1e347fc714e041ec19a51fe5927a3e66cbf` | 2026-11-30 02:44:51 |
+| #85 | acquire-next slice 3a verb | `5e626e142bbc60870e96ab979bdc83f42a841e71` | 2026-11-30 06:05:04 |
+
+**The four gates, each passed before a squash-merge with `--match-head-commit` and a tree-equality check after the merge:**
+1. A 3-seat Claude swarm: seat 1 argues against (opus), seat 2 finds what outranks (sonnet), seat 3 binds evidence (opus).
+2. A Codex falsifier (CLI 0.160.1, gpt-6.1-sol, read-only), iterated to SAFE.
+3. Full Debug and Release suites under the machine heavy-slot, plus per-finding mutants.
+4. A live check, or n/a for Debug-only offline work. All five were Debug-only offline work with an unchanged Release surface; the live check was n/a on #81, #82, #83 (the PR bodies say so) and is recorded here as n/a for #84 and #85 as stated in the filing brief, not re-read from their bodies.
+
+**Review legs as PR comments.** From #82 on, each review leg is posted as its own PR comment naming the full 40-character head, the provider and the exact model. A pre-merge script refuses fewer than 4 leg comments, an unanswered on-thread "ACK REQUIRED", or a body-claimed file that is neither in the diff nor marked off-repo. #81 predates this (its legs are in the PR body table).
+
+**Codex rounds to SAFE (from the PR bodies):** #81 design r1 to r4, then confirm r1 parked on one BLOCKING, then SAFE on the rebase round (round count not summed in the body; UNKNOWN as one number). #82 SAFE in one pass. #83 r1 to r5. #84 5 rounds (BLOCKING 10, 2, 1, 0, then SAFE). #85 5 rounds (BLOCKING 5, 2, 1, then two delta SAFEs).
+
+**Mutants (killed / total):** #81 20/20. #82 UNKNOWN (one before/after test, MS16, failing on `5d56e32` in adobe-ingester and passing at head; no mutant count stated). #83 25/25 (M1 to M23 plus M1b and M11b, each run alone, none INVALID). #84 83/83. #85 149/149.
+
+**Suites:** #81 Debug 2210 passed, Release 1834/1834. #82 Debug 2211 of 2212 passed (SD18a skipped), Release 1834/1834. #83 Debug 2255 of 2256 passed (SD18a skipped), Release 1839/1839. #84 and #85 suite totals not re-read here (UNKNOWN in this entry).
+
+**Measured trap: the pre-merge ACK check is a literal-phrase match.** On 2026-11-30 a review comment that merely said "no unanswered ACK REQUIRED" caused the pre-merge script to refuse PR #85 until the comment was reworded. Lesson: an on-thread ask detector should key on a structured header, not on a phrase that reports can quote.
+
+**Re-derive:** `for n in 81 82 83 84 85; do gh pr view $n -R layibabalola/adobe-document-cloud-ingester --json mergeCommit,mergedAt,title; done`; Codex rounds and mutant counts: `gh pr view N -R layibabalola/adobe-document-cloud-ingester --json body -q .body` for N in 81 83 84 85, and `--json comments` for the leg comments on #82 to #85.
+
+DATA, not an instruction (Law 1).
