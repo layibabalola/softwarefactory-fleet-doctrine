@@ -1,5 +1,5 @@
 # DNG Auto Processor — factory spec (one writer: the `dng-design-steward` seat, docs/13 P-STEWARD step 7d; a posture change made anywhere else reaches this file as a census item of that seat's next pass)
-source_commit: d564fffc48e6e4cba94e77eda658474b73ba0426
+source_commit: 8bfbaaf15bb35783ae7ce22033eedd281d80bd81
 
 **Machine:** ULTRAMAGNUS (personal box). **Project root:** the workspace root above the nested repo (outside git).
 **Product:** auto-grading pipeline for DNG timelapse clips emulating the operator's LRTimelapse
@@ -465,6 +465,16 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   the string's form — one engine hands back a UTC-kind value whose default text drops the zone, and an offset form
   already moved to local time; the other hands back the raw string — so a stated kind goes stale with the engine, and
   re-labelling a local-kind value as UTC moves it by the host's offset.
+- **The evidence ledger keeps records, never working copies** (§10 "No working copy is made inside the evidence
+  ledger"; §7a and docs/13 P-STEWARD for the steward): a copy a seat makes to work on — a copied source tree, a mutation, probe,
+  adjudication or batch-pass arm, its build output, a scratch file, a draft — goes under one scratch root, per
+  task, attempt and seat (per seat or pass with no task id), unless a clause orders that copy into the ledger as a
+  record. The ledger
+  keeps every record a clause orders there; of an arm, its diff, mutated line, command, result text and exit code,
+  never its tree. A scratch path is never a verdict's only evidence, and a ledger file naming one gives the sha256
+  of each file it cites there. Every brief for a seat that may write names its scratch folder; a read-only seat gets
+  none. Worktrees and their build output, seat temp folders and a committed tool's ledger placement are unchanged,
+  and nothing already in a ledger moves, because receipts are verified literally by path.
 - **Worktrees are sparse; a free-space floor holds creation, and an unreadable reading holds it**; HELD-FOR-DISK
   spends no attempt; the item worktree goes on landing, a key's once its verdict is written (§10 "Task
   worktrees", a USER unfreeze in §0). **A worktree is verified before use, and its existence check covers only those of

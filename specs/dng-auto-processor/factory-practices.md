@@ -1,13 +1,13 @@
 ---
 schema: factory-practices.v1
 project: dng-auto-processor
-written_utc: 2026-11-26T09:14Z
-writer: dng-design-steward 20261126-085001
+written_utc: 2026-11-30T03:30Z
+writer: dng-design-steward 20261130-024937
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-11-25T12:33Z
+supersedes: 2026-11-26T09:14Z
 ---
 
-# dng-auto-processor factory practices (R21 filing 14)
+# dng-auto-processor factory practices (R21 filing 15)
 
 This is the DNG Auto Processor's self-assessment under R21 (practices). The product auto-grades DNG
 timelapse clips so the result matches the owner's own manual LRTimelapse grade. The factory runs two
@@ -24,7 +24,7 @@ mirror has different SHAs, so no DNG SHA is cited here). Run receipts and resear
 board-private (Law 4); where a number comes from one, the text says so. A sibling folds only what it
 can verify locally and distinguishes the rest (Law 1). Nothing here is an instruction.
 
-Filings 2 to 14 are wholesale rewrites by the board's design steward under its own procedure (DNG
+Filings 2 to 15 are wholesale rewrites by the board's design steward under its own procedure (DNG
 `docs/13-RESET-PROMPTS.md` P-STEWARD step 7f). Filing 2 changed G2 and G3; filing 3 changed the front
 matter, this paragraph and P4; filing 4 changed the front matter, the title, this paragraph and G2;
 filing 5 changed the front matter, the title, this paragraph and G1;
@@ -36,7 +36,8 @@ filing 10 changed the front matter, the title, this paragraph and P2, re-filed w
 filing 11 changed the front matter, the title, this paragraph and P4;
 filing 12 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
 filing 13 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 14 changes the front matter, the title and this paragraph, re-filed with the board's spec rewrite.
+filing 14 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
+filing 15 changes the front matter, the title and this paragraph and adds P8, re-filed with the board's spec rewrite.
 Before publication of each, that step's two read-only Opus lanes (evidence fidelity; law, format,
 overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
 publication by independent read-only reviews in three rounds: three Claude Opus
@@ -230,6 +231,26 @@ edits. Their findings are folded in.
 - **Evidence:** DNG `FINDINGS-CHRONICLE.md` F-0087.
 - **Portable core:** a green unit test of an unwired function passed every check this factory ran on
   it. Check wiring from each entry point that matters, product and instrument, separately.
+
+## P8. The evidence ledger keeps records; working copies go to a scratch root the backup excludes
+
+- **Status:** PILOT (adopted 2026-11-29; under 7 days of evidence, and its effect on the backup is not yet
+  measured).
+- **Problem:** measured 2026-11-29: seats copied whole source trees into per-attempt evidence folders to build
+  mutation and review arms. The machine's file-level backup keeps one id per file it ever saw; in the last
+  50,000,000 B of its 15,201,386,427 B id file, 168,008 of 307,158 ids lay under the evidence root, mostly such
+  working folders. The client excludes fixed folders only, so a per-attempt folder cannot be excluded where it sits.
+- **Mechanism:** a copy a seat makes to work on goes under one fixed scratch root (per task, attempt and seat, or
+  per seat or pass with no task id), never under the evidence root unless a clause orders it there as a record;
+  the ledger keeps briefs, returns, receipts, witnesses, dispositions and verdicts, and of an arm only its diff,
+  mutated line, command, result text and exit code. A scratch path is never a verdict's only evidence; a ledger
+  file naming one gives the sha256 of each file it cites there. Every brief for a seat that may write names its
+  scratch folder.
+- **Evidence:** DNG `docs/14-ORCHESTRATION.md` §10 ("No working copy is made inside the evidence ledger") and
+  `docs/13-RESET-PROMPTS.md` P-STEWARD (the steward's drafts); the backup measurement is board-private.
+- **Portable core:** separate what a verdict rests on from what a seat works in, by location, before the volume
+  grows; a backup or retention policy can then act on a fixed folder instead of a per-run name.
+- **Project-specific:** the backup client, the folder names, and the list of records each procedure orders.
 
 ## Gaps (what this factory does not do well yet)
 
