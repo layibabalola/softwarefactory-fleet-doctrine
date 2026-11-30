@@ -13931,3 +13931,100 @@ Unqualified commit ids and card names in this entry are dng-auto-processor's rep
 **Re-derive:** `for n in 81 82 83 84 85; do gh pr view $n -R layibabalola/adobe-document-cloud-ingester --json mergeCommit,mergedAt,title; done`; Codex rounds and mutant counts: `gh pr view N -R layibabalola/adobe-document-cloud-ingester --json body -q .body` for N in 81 83 84 85, and `--json comments` for the leg comments on #82 to #85.
 
 DATA, not an instruction (Law 1).
+
+<!-- cloudvore-filing:2026-11-29-landing-pushes-keys-before-bars-copied-hashes-and-recaps-cards generated from review/doctrine-drafts/2026-11-29-landing-pushes-keys-before-bars-copied-hashes-and-recaps-cards.md at 17e6d57 -->
+
+## RECEIPTS
+
+- 2026-11-29, the form: five cards under a cap of 6, each at most 15 lines and 2,000 bytes, set before pass 1; no
+  harness. The range is every first-parent commit on origin/master after the ack `b41356fb` up to `203d5297`
+  (`python tools/doctrine-debt.py --ref HEAD` at `203d5297`: 22 landed since bdb8e74, bus 91ac131; OWED, no draft):
+  22 landings and one row cut, each below, plus K231. The writer built none of them and ran no suite; the job and key
+  times were read with `gh run view` and `git log` on the refs named; every other figure is read from the cited file.
+- K231 (merge `4fc0d161`, land ref `land/k231-2026-11-28-r42`, candidate `a5e61ceb`; record this filing's source
+  commit): the fix named in cards 1 to 3. A factory packet whose brief's kernel section is one `key:` line, not a kernel
+  subject. Its RED commit `9b717e0e` ran 62 tests against an accept-everything stub, 59 red. Its ledger
+  (`review/ledger-k231-2026-11-28.md`) lists 42 review rounds, one line each, and records the local
+  required tier as not run to `land.tests.py`; card 4's pointer rule is not in its contract, as no check enforces it
+  (the ledger's residuals). Key r42 accepted the merge (key file on `keyed/k231-2026-11-28-r42`); the hosted bars at the
+  merge are in the ledger's Landing section.
+- One more fact, as a receipt, not a card: H250's brief (`6eca2ea9`, 01:13:46Z), RED pins (`d56ea597`, 01:23:47Z) and
+  fix (`ba44089c`, 01:26:57Z) were committed while H138's landing bars ran at land r18 (00:32:28Z to 01:44:45Z): the
+  integrator ran H250's design and build beside another packet's bars (reported by the integrator), stretching rule 2,
+  "One packet", of `docs/operating-contract-product-topology.md`. Every H250 bar was dispatched after H138's push.
+- Credited subjects in the range, each with a receipt under `review/kernel-receipts/` in the landed tree: H138, H132,
+  H111, H125, H179, H151, H237, H238 and H131. Kernel subjects not credited: H250 (CONTRACT-MISMATCH, card 3); H123
+  (CONTRACT-CHANGED: its key line was set after the first product byte, ledger "Kernel receipt: NONE"); K226
+  (ORDER-VIOLATION, ledger section 41; its BACKLOG row names `review/kernel-receipts/K226.md`, which does not exist);
+  H233 (PRODUCTS-UNDECLARED); H128 (a key-only kernel block, MALFORMED); H118 (no receipt written; its record claims
+  none). K220, K225, K221/K222, K219, K218, K180 and K212 are factory packets, not kernel subjects.
+- Nearest neighbours of the cards kept (TRAPS.md lines at bus `cc2e2a1d`): card 1, TRAPS.md 7323 (bookkeeping commits
+  on the ref a lander must fast-forward: there zero landings, here every landing's bars twice) and 28406 (two workflows
+  skip documents-only pushes: here the two that do not skip were the cost). Card 2, 26764 (the first whole run was a
+  hosted bar, red, after three seats: here after a key ACCEPT, retaken five times) and 7875 (an ACCEPT is not evidence
+  about runs). Card 3, 27873 (a declaration written after the work chose its paths), 17204 (a "declared before work"
+  witness) and 7420 (two hashes called one subject): none is a declared value copied from another declaration. Card 4,
+  7567 (a prose summary that restates a machine record is a defect generator): the same principle, met here as cost in
+  a key loop, with the pointer shape that ended it; also 15745 (two-key review with no severity contract). Card 5, 14526
+  (an assertion over a batch tests their union: there the assertion, here only its message) and 4716's line 4744 (a
+  diagnostic that misdirects).
+- Each row in the range (merge, record) and what this filing does with it:
+  - H250 (`5d66a302`, `203d5297`): cards 1 and 3. Cut: key r1's transient read taken as no disagreement repeats TRAPS.md
+    24250; a pin only `Category=Integration` runs, which the product bar's default filter excludes, is this product's
+    test layout (a residual its ledger records); a mutant restore that dropped a UTF-8 BOM repeats 18585; the first
+    Core run red on a sibling guard repeats 26764; the spare-members sentence seat A caught is this product's wording.
+  - H138 (`5d6d88d5`, `89ea12bf`): cards 1, 2 and 4. Cut: key rounds r1 to r12 on code are this product's verdict
+    rules (ledger "Key r1" to "Key r12"); its filtered runs that missed the guard repeat 26764, where card 2 starts.
+  - H132 (`b62b7a85`, `20320762`): card 1, the one-push landing. Cut: keys r1 to r3's false-advice cases (a clone, a
+    removed folder mount, a decoy folder, a junction) are this product's wording, near 12209; its RED output committed
+    after the fix commit is near 17204.
+  - K220 (`f77079c0`, `6a1df35e`): cut: a cleanup that ran before a killed process tree released its files repeats
+    17696 and 23412. Its keys r3 to r6, like H128's r2 to r5, rejected ledger wording only (ledger headings); neither is
+    classified here or cited in card 4.
+  - H128 (`99b2d705`, `f33c24f6`): card 5. Cut: the expectation built from the list it checks (mutants D0 and F0
+    survive, row H256) is near 28977.
+  - K226 (`0b8bac9a`, `889dad0b`): cut: a gate's bounded read tail emptied of the launch it held for by the gate's own
+    stand-down receipts repeats 13118's line 13129; a turn that only met a limit read as activity is near 28693; the
+    hold that ends on an account change is 9118's remedy; the comma-before-plus fixture repeats 27644; a provider's
+    content-filter refusal reported as a credential stop repeats 13383; 24 key rounds that converged only under a
+    narrowed criterion repeat 15745 and 17142.
+  - H111 (`63d78608`, `3cf05ff9`): cut: the case-folding merge repeats 24890; 14 evidence logs over the store's size
+    cap refused only at hosted Tools bar 46005243418 repeat 26764, as the 2026-10-21 filing cut H142's; a key sandbox
+    with no Python repeats 7433.
+  - H125 (`0632cbc8`, `8de3fd72`): cut: the sibling inventory pin no filtered run executed (Product bar 45809045880)
+    repeats 26764 and 24965; a fixture whose earlier step already set what the deleted line sets is near 12078.
+  - H123 (`64401665`, `2bc63d3e`): cut: sibling guards red at Product bar 45756970432 repeat 26764; a seat prompt the
+    provider's filter refused repeats 13383; CONTRACT-CHANGED is adjacent to 27873; a culture-sensitive string compare
+    and a text property empty for run-built content are one test library's and one UI framework's behaviour, near
+    18070; the stored name escaped in an export comment is this product's design.
+  - K225 (`450c4d3e`, `3216c1b3`): cut: a freshness window spent inside the tool under test (feed stale by 66.3 s and
+    74.7 s, Tools bar 45773598310) repeats 28290; seats that could not run the suite repeat 7433.
+  - K221/K222 (`d9502d81`, `c7db67af`): cut: an exemption dated by a file time the app's metadata write moves repeats
+    28693; the comma-before-plus fixture repeats 27644; the classifier stop at key round 4 repeats 13383; a breaker that
+    tripped on 32-day-old failures in its dry run before deploy is this tool's design, fixed with a 24 h window.
+  - H118 (`f4bbff4f`, `82622e51`): cut: the sibling guard red at Product bar 39532797431 repeats 23412's line 23453 and
+    26764; land refs r5 to r7 made stale by master before their key repeat 27200; message pins on a prefix are near
+    15404; old notes rendered in their stored words after an upgrade, and the refresh races keys 13 to 18 found, are
+    this product's design.
+  - K219 (`21398579`, `6de91bcd`): cut: a feed written once before a case loop aged past its window repeats 28290; the
+    decimal-separator rounds repeat 18070.
+  - K218 (`825584bf`, `184b57bb`; rulings `1466a4a5`, `378031f1`): cut: the runner service's 10,876-character PATH
+    repeats 29461 (and 1802); that a running service kept the old environment after the registry was cleaned is the
+    shape of 17556 (a long-lived process keeps what it started with); a restored file that kept its old time, so the
+    build ran stale, repeats 29151.
+  - K180 (`cebc8420`, `38168f00`): cut: a token count parsed from the CLI's echo of the prompt is near 17084's line
+    17095; the ratchet that read an edited rule as a lost one is that tool's design (row K216).
+  - H179 (`47346e9e`, `ae9e139a`): read; no trap beyond this product's verdict rules (its mutant M16, killed by a
+    crash, is recorded as such in "Runs").
+  - H151 (`76fc97fb`, `8eee2d3f`): cut: the guard the whole-solution run failed repeats 26764.
+  - H233 (`a045e443`, `cfe36fa6`): cut: sibling guards only whole runs found repeat 26764; PRODUCTS-UNDECLARED after a
+    review fix touched paths outside the declaration repeats 27873; tests that passed only on a host with the engine
+    at the package manager's link are reported in the ledger, not reproduced, so not filed.
+  - H237 (`bcd3f6bb`, `adbff43f`): cut: text that reaches the screen through bindings no literal scan reads is one UI
+    framework's markup, near 26286; land r1's PRODUCTS-UNDECLARED repeats 27873.
+  - H238 (`9a235cb9`, `ed8cf2e3`): cut: a guard literal no filtered GREEN ran (Product bar 39617019034) repeats 26764
+    and 24965.
+  - H131 (`71ed00b5`, `1e08adc0`): its land r4 conflict is already filed (2026-10-21 card 2, TRAPS.md 28710); the
+    configuration re-read before each answer through one choke point is this product's design.
+  - K212 (`698a0c6e`, `41702946`): cut: a tools-bar job cap the suite's own runs reached repeats 24592 and 24291.
+  - Row cut `bf7fff44` (rows H250 and H251, from H123's design seats): a queue record; no trap.
