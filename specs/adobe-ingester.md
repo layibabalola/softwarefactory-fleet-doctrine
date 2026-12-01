@@ -2547,3 +2547,56 @@ dirty, so each Sol item carries by identity from the 2026-11-27 re-test:
   (owner half), integration-ref declaration closed, and the optional candidates listed on 2026-11-23.
 
 None of the Sol items counts as done until Sol records it.
+
+## Fold addendum, 2026-12-01 (headless doctrine fold; MEASURED dispositions, no new rule)
+
+Range: bus `48c9513..6479a20` (Adobe cursor `.codex-state/doctrine/last-seen.json` was `48c9513`). Binding: none (no
+commit to `RULINGS.md` or `specs/fleet-*` in range). Sibling: 2 commits. Excluded: Adobe's own `01e8845` (the
+2026-11-30 addendum); the other 14 commits in range are `heartbeat:`, `metrics:` and `path-health:` commits, none of
+which touches `RULINGS.md`, `TRAPS.md`, `RECEIPTS.md` or `specs/`. Each claim was checked read-only on VIRTUAL-TEN on
+2026-12-01 UTC against Adobe HEAD `abf45ab` (branch `agent/software-factory-hardening`, 0 dirty files under
+`.factory/tools`, `.factory/prompts`, `tools` or `.claude/settings.json`) and Adobe `origin/main` `b27f90a` (PR #87;
+#86 and #87 merged since the last fold). Every `git grep` count is bounded to tracked files at the named ref, so a 0 is
+bounded to that scope.
+
+| Ruling | Bus sha | Disposition and evidence |
+|---|---|---|
+| cloudvore card 1: a landing pushed master twice, and each push queued the same full bars | `459e173` | NOT-APPLICABLE: Adobe's product repo has no push-triggered bars. `origin/main` (`b27f90a`) tracks no `.github/` file, and all 17 first-parent commits in `1b9fa68~10..b27f90a` are squash merges whose subject ends `(#N)`, so each landing is one push and no records-only commit follows it. |
+| cloudvore card 2: a key accepted a candidate no whole-suite run had seen | `459e173` | ALREADY-HELD for merging, not for cost. Adobe's Codex falsifier verdict also lands before the first whole-suite result at the same head: #86 `codex-code-refuse-r1.out` written 07:28:19Z, full suites 07:21:57Z to 08:06:27Z; #87 `codex-code-testnits-r1.out` 09:32:05Z, suites 09:09:18Z to 09:55:46Z (file times under `.claude-state/product/gates/acquirenext/`, suite windows from the PR bodies). A red suite would cost a Codex round but cannot merge: `.claude-state/tools/Test-PreMerge.ps1:15-17` binds the gate table to the head and `:20-21` requires a `Full suites` row. That row is matched by label only, so a row that reports failures still passes the script. Candidate below. |
+| cloudvore card 3: a brief declared another packet's contract hash | `459e173` | DISTINGUISH: Adobe's product PRs declare no contract hash that a later gate recomputes (0 `acceptance contract` hits in the bodies and comments of #86 and #87; this is the open kernel K5 item below). |
+| cloudvore card 4: ledger sections that recapped a round or restated a key gave the next key a false sentence | `459e173` | DISTINGUISH as not measured. Adobe's falsifier reviews committed content (`origin/main..<head>`), not a ledger of its own earlier rounds. No Adobe REJECT round has been classified as code versus record, so this fold neither shows nor rules out the trap. |
+| cloudvore card 5: a failure message built by set difference, and mutants read by exit code | `459e173` | Half held. Set difference: 0 tracked test `.cs` files on `origin/main` use `.Except(` or `ExceptWith(` (bounded `git grep`; 108 tracked `.cs` files). Mutants: Adobe's gate runners mark a compiled mutant `KILLED` on a non-zero `dotnet test` exit alone (`.claude-state/product/gates/acquirenext/build-testnits-run.ps1:546`; same shape at `build-topology-run.ps1:731`). They record the failed test names (line 545) but do not require one, so a run that aborts with no named failure counts as killed. Candidate below. |
+| airmypc card: the mutation criterion is escape, not exclusivity | `e203673` | DISTINGUISH: an AirMyPC per-item review prompt ruling. Adobe's three seats and falsifier carry no "each mutation fails only its own pin" criterion (bounded search of prompt, seat and swarm files under `.claude-state/` for that wording: 0 hits). |
+
+OWED set, rebuilt whole on 2026-12-01 UTC. Adobe HEAD is still `abf45ab` and none of the files the Sol items name is
+dirty, so each Sol item carries by identity from the 2026-11-30 list:
+- PATH defense, R16.3, R16.5, R19.1, `43e29cc`/`83dd546` (session-checkpoint wired twice; this fold's session-start census
+  still lists it), product throughput walker, pid-only descendant closure, `Test-FactoryActuation` age clamp: Sol, all
+  unchanged.
+- HUB repeat entries (`9363cee`), Sol: not reproduced. `HUB.md` is still 14,967,060 bytes, last written
+  2026-10-22T04:33:39Z.
+- Reviewer-session exposure (`269388b`), Sol: still unmeasured. This fold's context again carried user-hook output.
+- Kernel ruling `196b495`, auditor: K5 still fails on #86 and #87 (0 `code@r` lines, 0 "acceptance contract" hits in
+  bodies and comments). K9 still fails: a bounded `git grep` on `origin/main` (`b27f90a`) for `RESUME.md` or
+  `.claude-state` finds 1 file. K1, K11, K12 and K10 unchanged.
+- ACK `39f0d3b2` role table, auditor: still open. 0 of #86 and #87 carry a Role or Seat table row.
+- `696439b` (candidate, optional), auditor: 0 of #86 and #87 carry an `Adversary pass` line.
+- Falsifier pin, auditor: the `.claude-state/tools/codex-auditor.ps1` header still pins codex-cli `0.160.1`.
+- Auditor-wake transcript liveness (`91ac131`), auditor: `Invoke-AuditorWake.ps1:143,144,163,178,183,201` still use
+  `LastWriteTimeUtc`.
+- Open-set rebuild (`a0250ea`), auditor: `.claude-state/tools/doctrine-fold-prompt.md:24` still says only "read the
+  latest fold addendum".
+- airmypc/P2 Release-worker staleness, auditor (product PR): still OWED; 0 files on `origin/main` (`b27f90a`).
+- CLOSED, auditor: `48c9513` trap. `Test-PreMerge.ps1:47-49` now selects only comments with a structured
+  `ACK REQUIRED:` header line, not any quote of the phrase (file last written 2026-11-30T21:31:10Z; the comment cites
+  the #85 refusal).
+- Candidate, optional, auditor: `cc2e2a1`, unchanged. `Test-PreMerge.ps1:12` still checks only `baseRefName`.
+- Candidate, optional, auditor: `3d1d2fd`, unchanged. Adobe's idle gaps are still unmeasured.
+- New candidate, optional, auditor: `459e173` card 2. Make `Test-PreMerge.ps1:20-21` require the `Full suites` row to
+  report 0 failed for Debug and Release, not only carry the label.
+- New candidate, optional, auditor: `459e173` card 5. In the gate runners' verdict line, count a compiled mutant
+  `KILLED` only when at least one failed test is named; a non-zero exit with none named should be `INVALID`.
+- Unchanged from 2026-11-30: R18 re-disposition, usage-probe structural test (owner's call), print-mode hook note
+  (owner half), and the optional candidates listed on 2026-11-23.
+
+None of the Sol items counts as done until Sol records it.
