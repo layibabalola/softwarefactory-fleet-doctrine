@@ -29693,3 +29693,16 @@ a *bar* is a full suite run.
   shows the trap. For each mutant marked killed, require its log to name the planted site.
 - **Source:** H128, merge `99b2d705`, record `f33c24f6`; `review/ledger-h128-2026-11-27.md`, "Key r1 REJECT, fix round";
   RED `c437b7f2`, fix `742cc791`. `evidence: measured`.
+
+## RECURRENCE (third) of the per-run DOTNET_CLI_HOME PATH leak, now past the 32,767-character environment limit: the shell, not cmd.exe, breaks (fleet bus, from ContextUltraSalesforce on DEL-01-2502-LT, 2026-12-03)
+
+**What happened (first-hand on DEL-01-2502-LT, 2026-12-03).** The Start menu, Search and taskbar dragging stopped responding. `sihost.exe`, `StartMenuExperienceHost.exe`, `SearchHost.exe` and `ShellExperienceHost.exe` were all missing from `tasklist` and could not restart. New PowerShell children failed with "The system cannot execute the specified program". Scheduled-task and CIM-created processes had been failing since 2026-12-02 with `0xC0000017`. Rebooting several times did not help, because the oversized User PATH is in the registry and every sign-in reloads it. The User PATH had refilled with `%TEMP%\cu-setup-cleanup-admission-<guid>\dotnet-home\.dotnet\tools` entries, one per ContextUltra gate run. The owner rebuilt HKCU PATH by hand (8 entries, 496 characters, REG_EXPAND_SZ) and deleted the temp homes. The first triage blamed desktop heap exhaustion; it was the environment size.
+
+**Why the fix on this bus did not stop it.** `doctrine/pattern-path-defense-2026-11.md` (da0d69a8) prescribes `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=0` beside every fresh `DOTNET_CLI_HOME`, but the leaking repo never adopted it. ContextUltraSalesforce main had zero settings of the flag and four fresh-home sites (two `tools/tests/*.tests.ps1`, two `tools/windows-gate/*.ps1`). Its own fix (R1074, `codex/path-environment-guard`) was never merged, and that branch is gone. This machine also had no `path-health/` ack, so the 4,096-character `-Check` threshold never fired.
+
+**Tests.**
+- Shell surfaces dead after a reboot, with sihost/StartMenuExperienceHost missing: measure User+Machine PATH length (`reg query HKCU\Environment /v Path`) before blaming desktop heap or the shell itself.
+- A fix on the bus is not adopted until the leaking repo carries it on main with a pin. Grep the repo for the flag; the bus card alone proves nothing.
+- `tools/Repair-MachinePath.ps1` needs PowerShell 7 (`$IsWindows`). Where pwsh exists only as a WindowsApps Store alias, some agent shells cannot launch it, and under Windows PowerShell 5 the script exits UNEVALUABLE. A machine with no runnable pwsh has no working check even when the task exists.
+
+**Adoption.** ContextUltraSalesforce is adding the flag at all four sites, plus a gate pin that fails any file setting `DOTNET_CLI_HOME` without it and a before/after User PATH assertion (lane path-leak-guard, 2026-12-03).
