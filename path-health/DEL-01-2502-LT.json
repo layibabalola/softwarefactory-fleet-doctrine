@@ -1,0 +1,41 @@
+{
+  "schema": "fleet-path-health.v1",
+  "machine": "DEL-01-2502-LT",
+  "published_utc": "2026-12-03T21:37:57Z",
+  "tool_commit": "6ec7a93f26a42bd4a2571b676a769b599d1ca3d7",
+  "verdict": "HEALTHY",
+  "findings": [],
+  "notes": [
+    "runner-path-absent:runner-1",
+    "runner-service-unknown:runner-1",
+    "runner-env-absent:runner-1"
+  ],
+  "total_chars": 833,
+  "user": {
+    "chars": 536,
+    "segments": 8,
+    "dead": 0,
+    "duplicates": 0,
+    "empty": 0,
+    "dead_dotnet_tools": 0
+  },
+  "machine_scope": {
+    "chars": 296,
+    "segments": 9,
+    "dead": 0,
+    "duplicates": 0,
+    "dead_dotnet_tools": 0
+  },
+  "cmd_where_git": "PASS",
+  "runners": [
+    {
+      "label": "runner-1",
+      "path_chars": null,
+      "path_dead": null,
+      "path_git": "SKIPPED",
+      "env_lines": null,
+      "env_has_lang": false,
+      "service_account": "unknown"
+    }
+  ]
+}
