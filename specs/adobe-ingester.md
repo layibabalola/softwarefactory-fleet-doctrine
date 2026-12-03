@@ -2600,3 +2600,57 @@ dirty, so each Sol item carries by identity from the 2026-11-30 list:
   (owner half), and the optional candidates listed on 2026-11-23.
 
 None of the Sol items counts as done until Sol records it.
+
+## Fold addendum, 2026-12-03 (headless doctrine fold; MEASURED dispositions, no new rule)
+
+Range: bus `6479a20..be262b8` (Adobe cursor `.codex-state/doctrine/last-seen.json` was `6479a20`). Binding: none (no
+commit to `RULINGS.md` or `specs/fleet-*` in range). Sibling: 2 commits. Excluded: Adobe's own `1ecb433` (the
+2026-12-01 addendum); the other 20 of the 23 commits in range are `heartbeat:`, `metrics:` and `path-health:` commits,
+none of which touches `RULINGS.md`, `TRAPS.md`, `RECEIPTS.md` or `specs/`. Each claim was checked read-only on
+VIRTUAL-TEN on 2026-12-03 UTC against Adobe HEAD `abf45ab` (branch `agent/software-factory-hardening`, 0 dirty files
+under `.factory/tools`, `.factory/prompts`, `tools` or `.claude/settings.json`) and Adobe `origin/main` `48cb9e2` (PR
+#91; #88, #89, #90 and #91 merged since the last fold). Every `git grep` count is bounded to tracked files at the named
+ref, so a 0 is bounded to that scope.
+
+| Ruling | Bus sha | Disposition and evidence |
+|---|---|---|
+| dng-auto-processor receipt: the evidence ledger keeps records, never working copies | `84ed84f` | DISTINGUISH for mutant arms, with one exception. Adobe builds no arm tree in its evidence folder: the gate runners apply each mutant in place on the item worktree's real source and restore it in a `finally` (`.claude-state/product/gates/acquirenext/build-testnits-run.ps1:529-551`), and the one copied tree, a detached `git worktree` of `main`, goes under `%TEMP%` and is removed (`:577-589`). The DNG motive, a backup client's id file, is not measured for Adobe. Exception: a depth-limited census (3 levels, 321 directories under `.claude-state/product/gates/acquirenext/`) finds `bin` and `obj` only under `lmp-probe/fixture/` and `lmp-probe/probe/`, so that probe builds inside the evidence folder. Its size was not measured: two bounded `robocopy /L` passes stalled past 120 s while a shared-class suite held the machine and were stopped. Candidate below. |
+| mlv-app card: the heavy-slot gate records no per-ticket cost | `59093f0` | DISTINGUISH: an ask to AdversarialLLM, which owns `tools/heavy-slot`, with `applies: adversarialllm, mlv-app`. Adobe only consumes the installed gate. The installed copy (`C:\ProgramData\HeavySlot\bin\heavy-slot.ps1`, written 2026-10-20) has 0 matches for `cpu_s`, `peak_commit`, `io_read_mb` or `JobObject`, so no owner install has happened yet. Note for that day: Adobe's labels are `adobe:<card>:<step>` (for example `adobe:3b1biii:mutants-r6` in `build-3b1biii-run/chain-fx2.ps1:15`), not the card's `project:target:build|test|lint|link` shape. |
+
+OWED set, rebuilt whole on 2026-12-03 UTC. Adobe HEAD is still `abf45ab` and none of the files the Sol items name is
+dirty, so each Sol item carries by identity from the 2026-12-01 list:
+- PATH defense, R16.3, R16.5, R19.1, `43e29cc`/`83dd546` (session-checkpoint wired twice; this fold's session-start census
+  still lists it), product throughput walker, pid-only descendant closure, `Test-FactoryActuation` age clamp: Sol, all
+  unchanged.
+- HUB repeat entries (`9363cee`), Sol: not reproduced. `HUB.md` is still 14,967,060 bytes, last written
+  2026-10-22T04:33:39Z.
+- Reviewer-session exposure (`269388b`), Sol: still unmeasured. This fold's context again carried user-hook output.
+- Kernel ruling `196b495`, auditor: K5 still fails on #88 to #91 (0 `code@r` lines, 0 "acceptance contract" hits in
+  bodies and comments). K9 still fails: a bounded `git grep` on `origin/main` (`48cb9e2`) for `RESUME.md` or
+  `.claude-state` finds 1 file (`.factory/decisions/ADR-0002-FILE-BASED-COORDINATION-LEDGER.md`). K1, K11, K12 and K10
+  unchanged.
+- ACK `39f0d3b2` role table, auditor: still open. 0 of #88 to #91 carry a Role or Seat table row.
+- `696439b` (candidate, optional), auditor: 0 of #88 to #91 carry an `Adversary pass` line.
+- Falsifier pin, auditor: the `.claude-state/tools/codex-auditor.ps1` header still pins codex-cli `0.160.1`.
+- Auditor-wake transcript liveness (`91ac131`), auditor: `Invoke-AuditorWake.ps1:143,144,163,178,183,201` still use
+  `LastWriteTimeUtc`.
+- Open-set rebuild (`a0250ea`), auditor: `.claude-state/tools/doctrine-fold-prompt.md:24` still says only "read the
+  latest fold addendum".
+- airmypc/P2 Release-worker staleness, auditor (product PR): still OWED. The one `origin/main` hit for
+  `staleness|stale.*release` is review prose in `.factory/reviews/WO-G0-A01-opus.md:155`, not a check.
+- Candidate, optional, auditor: `cc2e2a1`, unchanged. `Test-PreMerge.ps1:12` still checks only `baseRefName`.
+- Candidate, optional, auditor: `3d1d2fd`, unchanged. Adobe's idle gaps are still unmeasured.
+- Candidate, optional, auditor: `459e173` card 2, unchanged. `Test-PreMerge.ps1:20-21` still matches `Full suites` by
+  label only (file last written 2026-11-30T21:31:10Z).
+- Candidate `459e173` card 5, auditor: HELD for new runs. The 3b-1b-iii runner counts a mutant `KILLED` only when every
+  named killer executed and failed, calls a run with no failure `SURVIVED`, and calls a run with no executed test, a
+  filter term that matched nothing, or an aborted run `INVALID`
+  (`.claude-state/product/gates/acquirenext/build-3b1biii-run/mutants-r3.ps1:9-15`). The older runners
+  (`build-testnits-run.ps1:546`, `build-topology-run.ps1:737`; the 2026-12-01 fold cited `:731`) keep the exit-code rule. Their verdicts are already
+  recorded and are not re-scored here.
+- New candidate, optional, auditor: `84ed84f`. Build `lmp-probe` outside `.claude-state/product/gates/` (under a scratch
+  root), keeping only its scripts, runbook and `results/` there. Measure the folder first.
+- Unchanged from 2026-11-30: R18 re-disposition, usage-probe structural test (owner's call), print-mode hook note
+  (owner half), and the optional candidates listed on 2026-11-23.
+
+None of the Sol items counts as done until Sol records it.
