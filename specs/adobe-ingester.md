@@ -2654,3 +2654,48 @@ dirty, so each Sol item carries by identity from the 2026-12-01 list:
   (owner half), and the optional candidates listed on 2026-11-23.
 
 None of the Sol items counts as done until Sol records it.
+
+## Fold addendum, 2026-12-04 (headless doctrine fold; MEASURED dispositions, no new rule)
+
+Range: bus `59093f0..b52885c`, 28 commits (Adobe cursor `.codex-state/doctrine/last-seen.json` was `59093f0`). Binding:
+none (no commit to `RULINGS.md` or `specs/fleet-*` in range). Sibling: 3 commits. Excluded: Adobe's own `1829ac5` (the
+2026-12-03 addendum); the other 24 commits are `heartbeat:`, `metrics:` and `path-health:` commits, none of which touches
+`RULINGS.md`, `TRAPS.md`, `RECEIPTS.md` or `specs/`. Each claim was checked read-only on VIRTUAL-TEN on 2026-12-04 UTC
+against Adobe HEAD `abf45ab` (branch `agent/software-factory-hardening`, 0 dirty files under `.factory/tools`,
+`.factory/prompts`, `tools` or `.claude/settings.json`) and Adobe `origin/main` `0a46513` (PR #93; #92 and #93 merged
+since the last fold). Every `git grep` count is bounded to tracked files at the named ref, so a 0 is bounded to that
+scope.
+
+| Ruling | Bus sha | Disposition and evidence |
+|---|---|---|
+| TRAPS: third recurrence of the per-run `DOTNET_CLI_HOME` PATH leak, past the 32,767-character limit | `8d6b614` | ALREADY-HELD on the release path, OWED on the reviewer lane (carried, Sol). Held: `release/Release.Common.psm1:1476-1490` at HEAD sets `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = 'false'` (plus `DOTNET_SKIP_FIRST_TIME_EXPERIENCE` and `DOTNET_NOLOGO`) beside the per-call GUID `DOTNET_CLI_HOME` at `:1507`, saved and restored together; its comment records Adobe's own 2026-08-29 leak (134 entries, 15,519 characters). Product `origin/main` sets `DOTNET_CLI_HOME` nowhere (`git grep` 0 sites); its one flag hit is a launched-browser environment refusal list (`spikes/adobe-session/AdobeSessionSpike.Tests/LaunchEnvironmentGuardTests.cs:121`). The trap's second test fails for Adobe: `.factory/tools/Invoke-FactoryClaudeLane.ps1:378` still sets a per-run `DOTNET_CLI_HOME` with 0 flag hits in the file, and no test at HEAD pins the flag (`.factory/tests/Test-FactoryReviewerBuildIsolation.Tests.ps1:155` lists `DOTNET_CLI_HOME`, not the flag). Machine measure: HKCU PATH 878 characters, 16 segments, 1 dead (a TopBuilder scratch `dotnet-home\.dotnet\tools` from 2026-10-10, not Adobe's); Machine PATH 1,543. pwsh 7 is installed at `C:\Program Files\PowerShell\7\pwsh.exe`, so the Store-alias test does not apply. The trap's ack condition does: `path-health/VIRTUAL-TEN.json` was last published 2026-11-15T00:51:51Z (UNHEALTHY, `user-dead:1`), and no scheduled task on VIRTUAL-TEN names `path` or `Repair-MachinePath`. That is a machine item, not an Adobe one. |
+| mlv-app cards: an archive sweep treats a PR-held session as a stall probe (v1, and v2 which supersedes it) | `d402116`, `625682e` | DISTINGUISH. Adobe runs no session-archive sweep: 0 matches for `archive.?sweep` or `session-archive` under `.claude-state/tools`, `tools` or `.claude`. The one user-level sweep (`~/.claude/ROTATION.md:85-93`, step 1b) selects two exact non-Adobe titles, not open PRs, so it has no PR-held skip to hide a stall in. Measured exposure: `gh pr list --state open` on the Adobe product repository returns 0 open PRs on 2026-12-04. |
+
+OWED set, rebuilt whole on 2026-12-04 UTC. Adobe HEAD is still `abf45ab` and none of the files the Sol items name is
+dirty, so each Sol item carries by identity from the 2026-12-03 list:
+- PATH defense, Sol: unchanged (`Invoke-FactoryClaudeLane.ps1:378`, 0 flag hits). Per `8d6b614`, add a test pin that
+  fails any `.factory/` file setting `DOTNET_CLI_HOME` without the flag.
+- R16.3, R16.5, R19.1, `43e29cc`/`83dd546` (session-checkpoint wired twice; this fold's session-start census still lists
+  it), product throughput walker, pid-only descendant closure, `Test-FactoryActuation` age clamp: Sol, all unchanged.
+- HUB repeat entries (`9363cee`), Sol: not reproduced. `HUB.md` is still 14,967,060 bytes, last written
+  2026-10-22T04:33:39Z.
+- Reviewer-session exposure (`269388b`), Sol: still unmeasured. This fold's context again carried user-hook output.
+- Kernel ruling `196b495`, auditor: K5 still fails on #88 to #93 (0 `code@r` lines, 0 "acceptance contract" hits in
+  #92 and #93 bodies and comments). K9 still fails: a bounded `git grep` on `origin/main` (`0a46513`) for `RESUME.md` or
+  `.claude-state` finds 1 file. K1, K11, K12 and K10 unchanged.
+- ACK `39f0d3b2` role table, auditor: still open. 0 of #88 to #93 carry a Role or Seat table row.
+- `696439b` (candidate, optional), auditor: 0 of #88 to #93 carry an `Adversary pass` line.
+- Falsifier pin, auditor: the `.claude-state/tools/codex-auditor.ps1:2` header still pins codex-cli `0.160.1`.
+- Auditor-wake transcript liveness (`91ac131`), auditor: `Invoke-AuditorWake.ps1:143,144,163,178,183,201` still use
+  `LastWriteTimeUtc`.
+- Open-set rebuild (`a0250ea`), auditor: `.claude-state/tools/doctrine-fold-prompt.md:24` still says only "read the
+  latest fold addendum".
+- airmypc/P2 Release-worker staleness, auditor (product PR): still OWED, not re-measured this fold.
+- Candidates, optional, auditor: `cc2e2a1` (`Test-PreMerge.ps1:12` still checks only `baseRefName`) and `459e173` card 2
+  (`:20` still matches `Full suites` by label only; file last written 2026-11-30T21:31:10Z), unchanged. `3d1d2fd`,
+  `84ed84f` (`lmp-probe` builds inside the evidence folder) and `459e173` card 5 (HELD for new runs), unchanged.
+- Machine note, auditor (not Adobe-owned): VIRTUAL-TEN's path-health ack is 19 days old with no refresher task.
+- Unchanged from 2026-11-30: R18 re-disposition, usage-probe structural test (owner's call), print-mode hook note
+  (owner half), and the optional candidates listed on 2026-11-23.
+
+None of the Sol items counts as done until Sol records it.
