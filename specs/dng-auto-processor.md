@@ -1,5 +1,5 @@
 # DNG Auto Processor — factory spec (one writer: the `dng-design-steward` seat, docs/13 P-STEWARD step 7d; a posture change made anywhere else reaches this file as a census item of that seat's next pass)
-source_commit: 8bfbaaf15bb35783ae7ce22033eedd281d80bd81
+source_commit: 1eaaf9e1a9696e5e3aad81564f6e49ec220f540f
 
 **Machine:** ULTRAMAGNUS (personal box). **Project root:** the workspace root above the nested repo (outside git).
 **Product:** auto-grading pipeline for DNG timelapse clips emulating the operator's LRTimelapse
@@ -195,7 +195,19 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   verifier deciding an unbounded property of a rich artifact from a lossy proxy — care inside that class does not
   rescue it, and a card of that kind declares bars that are total functions over an enumerable representation, or
   it is not opened in that form. A bar needing a threshold or a heuristic is the warning that the class has been
-  re-entered. **A bar over a set takes the set from the card, never from a new derivation** (§4b): on any card, a
+  re-entered. **Counts that sum to a pinned total EXHAUSTIVELY PARTITION it** (§4b): every outcome the card's own
+  rules can produce for a member has a count, a set with no members is stated as zero with its reason, an
+  unclassified remainder is a failed attempt and not a rounding, the total is never pinned or re-pinned to what
+  the subject produces, and an arm is never invented so the total closes. A bar that must EXCLUDE a pinned member
+  pins the excluded set member by member AT OPEN, each with the exact compiler or tool error that excludes it, and
+  keeps a term that can fail — `|pass| = |pinned| - |excluded|`, where `pass` is the members whose arm reached a
+  verdict the card states as passing — because a bar restated as a bare enumeration, every member named with its
+  arm and its verdict and nothing left that can go RED, is LOOSER than the equality it replaced. The rule binds a
+  card opened after it; a card already open keeps the bars it was opened with, and where such a card's own text
+  already states a bar as the closed set including negatives in place of an unreachable equality, that statement
+  IS the rule applied and is not discharged by it. Restating is an act of the card at open or of a cop or steward
+  disposition, never an executor's; a bar lacking an at-open enumeration is not thereby void; and a member the
+  enumeration did not exclude before the card opened is RED, never a negative. **A bar over a set takes the set from the card, never from a new derivation** (§4b): on any card, a
   bar whose verdict is over a set (a matrix, a census, a list of sites, rows or mutants) draws that set from what
   the card states at open, its members or a lexical rule over named files' text with the total that rule gave on
   the Base; a set a new script derives by meaning (data flow, a syntax tree, a census of deciding clauses,
@@ -1021,7 +1033,7 @@ terminal-release controls; its machine-local SHA-256 is
 `4C668AD38CA249FAB99435F5B5EA6D178D15CDF5011A4BCF24259AC0C8B3A606`.
 
 The pre-existing Codex account-binding hold was closed through governed rotation transaction
-`7b671953-092d-42a4-9f4c-178ab768a8be`; it was not bypassed. The production wrapper SHA-256 is
+`<session id redacted>`; it was not bypassed. The production wrapper SHA-256 is
 `092269055BF7A396A3CF79C6161A18F84295E0FB9D774077767E3330D767E03B`, pinned to native Claude
 SHA-256 `879F0D7E7EEE606095051C0C00772FC1DE41778F34835A9DE43EA8E1CAAD9AFB`.
 
@@ -1093,7 +1105,7 @@ fleet-wide adoption.
   `HEAD` — the main tree usually sits on a work-block branch, and `HEAD` returns an authoritative-looking
   SHA that appears nowhere in the coordination record.
 - Bus canonicality verified on this box: the local clone's origin fetch+push is exactly
-  `github.com/layibabalola/softwarefactory-fleet-doctrine`, in sync with zero unpushed commits, and the
+  `the fleet doctrine repository (account path redacted)`, in sync with zero unpushed commits, and the
   only other local bus artifact is a tombstoned bare repo. No parallel bus exists on ULTRAMAGNUS.
 - Review discipline: batched across defect classes, hard 3-round ceiling, closed sets including
   negatives; every census states its predicate; every green check must be able to fail.
@@ -1168,7 +1180,9 @@ run, no shadow log exists, and no card is open on it. Nothing above is a scorebo
 information test, and items 2 and 3 are measurements of where the error lives, not demonstrations that Jev
 reduces it.
 
-**Law 4.** No credential, transcript or customer data, and no path to any, appears above. Project-scoped
+**Law 4.** No credential, live key, transcript or customer data, and no path to any, appears above; one
+account path and one session id were redacted from the history section by the steward pass that rewrote
+this file, and the machine name this board files under is retained deliberately. Project-scoped
 references are qualified per Law 6.
 
 JEV: DISPOSITION-DISTINGUISH standard=r6@ad426fbec35c57df4bd599216309430ac0a25076 qsv=NONE log=NONE lines=0 asOf=2026-09-20 record=dng-auto-processor:FINDINGS-CHRONICLE.md#F-0054@e8dbb852

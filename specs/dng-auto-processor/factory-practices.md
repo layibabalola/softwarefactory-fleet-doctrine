@@ -1,13 +1,13 @@
 ---
 schema: factory-practices.v1
 project: dng-auto-processor
-written_utc: 2026-11-30T03:30Z
-writer: dng-design-steward 20261130-024937
+written_utc: 2026-12-05T08:50Z
+writer: dng-design-steward 20261205-085011
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-11-26T09:14Z
+supersedes: 2026-11-30T03:30Z
 ---
 
-# dng-auto-processor factory practices (R21 filing 15)
+# dng-auto-processor factory practices (R21 filing 16)
 
 This is the DNG Auto Processor's self-assessment under R21 (practices). The product auto-grades DNG
 timelapse clips so the result matches the owner's own manual LRTimelapse grade. The factory runs two
@@ -20,26 +20,34 @@ qualified to this project (Law 6), the portable core, and what is project-specif
 follow the reference filing: LIVE (running unattended with more than 7 days of evidence), PILOT
 (running, under 7 days of evidence or a single observed instance), OPEN (a defect, filed with its
 test). "DNG" before a path means the DNG Auto Processor repository (a local repository; its GitHub
-mirror has different SHAs, so no DNG SHA is cited here). Run receipts and research records are
-board-private (Law 4); where a number comes from one, the text says so. A sibling folds only what it
-can verify locally and distinguishes the rest (Law 1). Nothing here is an instruction.
+mirror has different SHAs, so no DNG SHA is cited here). Run receipts, card ledgers, scratch drafts
+and research records are board-private (Law 4); where a number comes from one, the text says so, and
+the rule that derives it is stated so another seat on this machine could re-derive it. A sibling folds
+only what it can verify locally and distinguishes the rest (Law 1). Nothing here is an instruction.
 
-Filings 2 to 15 are wholesale rewrites by the board's design steward under its own procedure (DNG
-`docs/13-RESET-PROMPTS.md` P-STEWARD step 7f). Filing 2 changed G2 and G3; filing 3 changed the front
-matter, this paragraph and P4; filing 4 changed the front matter, the title, this paragraph and G2;
-filing 5 changed the front matter, the title, this paragraph and G1;
-filing 6 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 7 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 8 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 9 changed the front matter, the title, this paragraph and P4, re-filed with the board's spec rewrite;
-filing 10 changed the front matter, the title, this paragraph and P2, re-filed with the board's spec rewrite;
-filing 11 changed the front matter, the title, this paragraph and P4;
-filing 12 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 13 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 14 changed the front matter, the title and this paragraph, re-filed with the board's spec rewrite;
-filing 15 changes the front matter, the title and this paragraph and adds P8, re-filed with the board's spec rewrite.
-Before publication of each, that step's two read-only Opus lanes (evidence fidelity; law, format,
-overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
+Under R21.4: one practice here, P6, replaces a kernel clause, and it is filed where R21.4 sends it.
+This board filed kernel clause K3's "under a lease that expires" as a **BREAK** in
+`adjudications/factory-kernel/dng-auto-processor.md`, replacing it with "under a claim whose staleness
+is decidable by an observer other than the claimant". Checked at the bus tip while writing this filing,
+`specs/fleet-factory-kernel.md` K3 now reads "under a claim an observer other than the claimant can
+decide stale and release; an expiring lease is one such mechanism", so the amendment is already in the
+kernel and nothing is pending here. No other practice in this filing contradicts or amends a kernel
+clause.
+
+Filings 2 to 17 are wholesale rewrites by the board's design steward under its own procedure (DNG
+`docs/13-RESET-PROMPTS.md` P-STEWARD step 7f). Every one changed the front matter and this paragraph,
+and from filing 4 on the title; beyond that, filing 2 changed G2 and G3, filing 3 P4, filing 4 G2,
+filing 5 G1, filing 9 P4, filing 10 P2, filing 11 P4, filing 15 added P8, and filings 6 to 8 and 12 to
+14 changed nothing else, each re-filed with the board's spec rewrite. Filing 16 was drafted and **never
+landed**: its own review lanes found a false premise in it (see P10) and the pass that wrote it recorded
+it NOT LANDED, so filing 15 is the copy this one supersedes.
+Filing 17 changes the front matter, the title and this paragraph; rewrites intro paragraph 2's
+board-private clause and its R21.4 paragraph; amends P2, P6, P7, P8, G1, G2 and G3; corrects P1's quoted
+token grammar and refreshes its counts; refreshes the status of P3 and P4 and P3's prior-art quotation;
+adds P9 and P10; retires the drafted-but-unlanded G6 into P9 and Wanted; and adds two lines to Wanted
+from siblings. P5, G4 and G5 are byte-unchanged from filing 15.
+Before publication of each landed filing, that step's two read-only Opus lanes (evidence fidelity; law,
+format, overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
 publication by independent read-only reviews in three rounds: three Claude Opus
 lanes (Law 4 and overclaims; conflicts with bus law and this board's own procedure; binding each
 number to its evidence) and one Codex lane over all classes, then two Opus lanes (evidence fidelity;
@@ -53,26 +61,30 @@ edits. Their findings are folded in.
   beyond its authority, wrote the defect into its daily line, and stopped. Nothing read the line. The
   owner's manual "poke" was the only transport, and the owner asked how to stop having to provide it.
 - **Mechanism:** a tick that hits a wall only the design owner may cross appends one line to DNG WORK.md,
-  `OWNER-DEFECT: <clause> | artifact=<path or commit> | why=<authority exceeded>`, and keeps working.
-  The qualifying classes are a closed list, and a tick may write at most two. The steward acts only on
-  open tokens and parked cards; it may edit the governing docs and the cop's procedure, never its own,
-  and never dispatches. It closes a token only by appending `OWNER-DEFECT-CLOSED: <token> |
-  fixed=<commit>`. A token it cannot reproduce against the named artifact is closed
+  `OWNER-DEFECT: <one clause> | artifact=<exact path or commit> | why=<the authority it exceeds>`, and
+  keeps working. The qualifying classes are a closed list, and a tick may write at most two. The steward
+  acts only on open tokens and parked cards; it may edit the governing docs and the cop's procedure,
+  never its own, and never dispatches. It closes a token only by appending
+  `OWNER-DEFECT-CLOSED: <token> | fixed=<commit>`, and an open token is one with no matching CLOSED
+  line. A token it cannot reproduce against the named artifact is closed
   `fixed=NOT-REPRODUCED` with the evidence, never repaired on trust.
 - **A rule added from a measured miss (2026-09-17):** a token whose defect is a seat's *behaviour* is
   closed only on that seat's own next artifact, never on the document that instructs it. A token about
   a stopped status seat was closed by a doc edit that was correct; the seat ran 16 minutes later and
   wrote neither of its declared artifacts.
-- **Evidence:** DNG `docs/14-ORCHESTRATION.md` §7a (the token, the classes, the addressee, and the
-  2026-09-17 instance quoted in place). DNG `WORK.md` holds the token and close lines; on 2026-11-05, 10
-  closes there read `fixed=NOT-REPRODUCED`. The steward's receipts (board-private) number 179 from
-  2026-09-09 to 2026-11-04.
+- **Evidence:** DNG `docs/14-ORCHESTRATION.md` §7a (the token, the grammar quoted above, the classes, the
+  addressee, and the 2026-09-17 instance quoted in place). Counted in DNG `WORK.md` at this filing, at
+  HEAD and in the working tree alike: 223 `OWNER-DEFECT-CLOSED` lines, 11 of them
+  `fixed=NOT-REPRODUCED`, and 13 `fixed=RULING-IN-CARD` (P9). The steward's pass receipts
+  (board-private) number 288 under the rule "one file named `<UTC yyyyMMdd-HHmmss>.md` per pass", the
+  earliest 2026-09-11 and the latest this pass's; filing 15's count of 179 used an unstated rule and is
+  not re-derivable, so this filing states its rule and its own number rather than carry that one.
 - **Portable core:** every seat with bounded authority gets a named reader for the walls it hits,
   bounded by the seat's own words (no token, no work). Naming a blocker is not routing it. A fix to a
   seat's instructions is not a fix to the seat until the seat's next output shows it.
 - **Project-specific:** the token grammar, the six-hour cadence, the docs the steward may edit.
 
-## P2. A check is trusted only after it has been seen to fail
+## P2. A check is trusted only after it has been seen to fail, and its closed set is drawn from what is checked, not from the checkers
 
 - **Status:** LIVE for doctrine entries (the steward's doctrine loop); PILOT for product gates.
 - **Problem:** measured 2026-09-16 by three independent seats: every DNG acceptance verdict up to then
@@ -100,13 +112,36 @@ edits. Their findings are folded in.
   It refines rule (3) of `TRAPS.md` › "FOUR SUBJECTS PARKED IN A ROW BECAUSE OF THEIR SHAPE, NOT THE
   EFFORT SPENT ON THEM; NAMING THE SHAPE PRODUCED A FIRST-ROUND ACCEPTANCE IMMEDIATELY" (conjugal), which
   this board adopted: an enumerable representation is one the card states, not one a script derives.
+- **Amendment (measured 2026-12-03, acted on 2026-12-05): a closed set drawn from the checkers cannot
+  falsify the claim the checkers exist for.** Part P10 of the FOLDER-DROP-STILLS lineage (DNG
+  `packets/STILLS-AUTO-RECEIPTS.md`) was PARKED at attempt 2 of 3, round 2, under DNG
+  `docs/14-ORCHESTRATION.md` §4b row 3, `| any | the SAME class re-found | stuck on one defect |
+  **PARK**, batch pass |`. The confirmed-finding count had *fallen*, 11 at round 1 to 3 at round 2 (the
+  card's own round dispositions, board-private), and three independent read-only Opus seats were
+  unanimous that row 3 still fires, because two of the three round-2 confirmations lay INSIDE the
+  author's own stated closed sets at members marked FIXED. Both sets were drawn from the wrong side of
+  their class: one ranged over the **witness** rows, and a set of witnesses cannot decide whether
+  anything *shown* is witnessed; the other was scoped by the subject's **diff**, which cannot reach a
+  site the subject does not touch — why one confirmed MAJOR sat on master's own bytes. This amends P2 and
+  is **not** an instance of P2 working: the author met the 2026-11-23 clause and the check still could
+  not fail on the live defect. The clause added is a *direction* — a bar's set is a set of the things
+  checked, stated lexically over named regions at the Base, never the rows that check and never the diff.
+- **Third instance, and the practice working on an alarm (2026-12-05):** the cop's coordination-cost
+  alarm was re-derived by a second, independent implementation, which agreed cell for cell on all 15
+  scored days and found the first one's bug: `git log --numstat` prints its blank line *before* a
+  commit's numstat block, so an implementation that flushes on the blank line reads every commit as
+  touching 0 product paths, marks every day SKIPPED, and the alarm reads CLEAR on an empty set (DNG
+  `WORK.md`, the 2026-12-05 08:31Z ALARMS line, which carries the bug in its own words).
 - **Portable core:** a green check earns trust only once you have watched it go red on an input built to
-  make it go red. A verdict field that has never varied is a finding, not a pass.
-- **Project-specific:** the gate's clip counts and the eval set.
+  make it go red. A verdict field that has never varied is a finding, not a pass; an alarm that reads
+  CLEAR on an empty set is the same defect with a different face. And a closed set is only closed over
+  the right side: enumerate the obligations, not the instruments; a falling finding count with the same
+  class re-found is a park, not progress.
+- **Project-specific:** the gate's clip counts, the eval set, and §4b's row table.
 
 ## P3. A human acceptance test with controls, a stop rule and a content gate on every sample
 
-- **Status:** PILOT (one done-test sitting, 2026-11-03).
+- **Status:** PILOT (one done-test sitting, 2026-11-03; none since).
 - **Problem:** the owner rejected statistics-only acceptance bars ("my eyes"), and the board had no
   numbers for "indistinguishable". Separately, on 2026-10-30 a judging pack showed the owner a
   featureless black frame in all three columns, the owner's own export included (luma standard
@@ -129,7 +164,8 @@ edits. Their findings are folded in.
   the 48 main trials was not measured. The stop rule triggered on 2026-10-29, the day it was accepted.
 - **Prior art:** bus `TRAPS.md`, "Appended by Conjugal hub (dispatcher session, owner-directed),
   2026-09-01 — an independent second instance of trap #2 above, plus what it cost to find", records
-  Conjugal's blinded A/B pairs, its zero-effect control and a near-black frame that would have yielded a silent colour verdict. P3 adds the
+  Conjugal's blinded A/B pairs, its zero-effect control and a black frame on which, in its own words,
+  "a colour verdict on a black frame is not a weak verdict, it is no verdict". P3 adds the
   pre-registered bar, the sign-balanced positive control and the content gate.
 - **Portable core:** an acceptance test a person judges needs pre-registered numbers, controls that can
   fail, and a screen on every sample for content, so a verdict never comes from a broken input.
@@ -137,7 +173,8 @@ edits. Their findings are folded in.
 
 ## P4. Run every parser and control on all the real inputs before freezing or spending
 
-- **Status:** PILOT (five measured instances, 2026-10-25, 2026-10-31, 2026-11-05 and two on 2026-11-22).
+- **Status:** PILOT (five measured instances, 2026-10-25, 2026-10-31, 2026-11-05 and two on 2026-11-22;
+  none since).
 - **Problem:** on 2026-10-31 a done-test driver passed a full synthetic dry run, end to end. Review then
   found its XMP parser refused 128 of 128 real owner sidecars, because masks and
   Look blocks repeat keys the synthetic files never repeat; and its strict completeness check failed 5
@@ -209,17 +246,25 @@ edits. Their findings are folded in.
   `docs/13-RESET-PROMPTS.md` P-RESUME). For the research campaign, a probe reads only state the system
   writes as a side effect of working: the writer lease, executor packages and their ledgers, live
   processes, and recorded owner decisions. Curated "next" and "closed" text never overrides it. The
-  writer role changes hands only through a compare-and-swap on that lease. The cop boots each tick from
+  writer role changes hands only through a compare-and-swap on that lease. The factory plane keeps no
+  lease at all: a claim is written to disk before acting and its staleness is decided by an observer
+  other than the claimant (no ledger write, no child process of its host and no API connection across
+  90 s of 10-s polls is FROZEN; a seat whose host cannot be derived is DARK after 3 hours). That is this
+  board's kernel K3 **BREAK**, filed in `adjudications/factory-kernel/dng-auto-processor.md` and now
+  carried by the kernel's own K3 text (see the R21.4 paragraph above). The cop boots each tick from
   derivation commands and never reads WORK.md whole.
-- **Evidence:** DNG `docs/13-RESET-PROMPTS.md` P-RESUME and P-COP "Bounded boot"; the probe itself is
-  board-private tooling and described here only by what it does.
-- **Portable core:** a handoff points at state and never carries it. Derive liveness from lease expiry
-  plus artifacts on disk, not from a note saying a seat is working.
+- **Evidence:** DNG `docs/13-RESET-PROMPTS.md` P-RESUME and P-COP "Bounded boot"; the probe is
+  board-private tooling, described here only by what it does. The instance that produced P10: a refusal
+  this board had carried for weeks was re-derived at the current bus tip instead of inherited from the
+  prior pass's receipt, and the re-derivation refuted it.
+- **Portable core:** a handoff points at state and never carries it. Derive liveness from a claim's
+  staleness test plus artifacts on disk, not from a note saying a seat is working. An inherited list of
+  what is held is itself a decaying fact: re-derive the hold, not just the liveness.
 - **Project-specific:** the lease format and package layout.
 
 ## P7. Trap: built, unit-tested, documented, and without effect on the measured path
 
-- **Status:** OPEN. No general reachability check runs here. A few switches have targeted wiring tests;
+- **Status:** OPEN. No general reachability check runs here. A few mechanisms have targeted wiring tests;
   for example, one has a census of its production call sites, compared by equality with the source (DNG
   card PRESET-COLOUR-KEYS-FLAG-WIRING-CENSUS-BATCH-PASS).
 - **Problem:** measured 2026-09-22 by five independent lanes: six mechanisms were built, unit-tested and
@@ -228,14 +273,23 @@ edits. Their findings are folded in.
   success while changing nothing.
 - **Test for it:** flip the mechanism's flag at the entry point that matters and assert that an emitted
   byte changes. A reference count from the tests is not reachability.
-- **Evidence:** DNG `FINDINGS-CHRONICLE.md` F-0087.
+- **Evidence:** DNG `FINDINGS-CHRONICLE.md` F-0087. Two *negative* reachability checks here have now been
+  seen firing, which is the bar P2 sets: the FOLDER-DROP-STILLS lineage lands each not-yet-wired part with
+  a guard asserting the mechanism has no production caller, and each fired when the next part's whole job
+  was to add that caller — part P4's `NoProductionFileCallsTheStillsModel` against part P8 on 2026-11-29,
+  and part P8's `ScanStageCallers` / `AssertNoProductionCaller` (DNG
+  `DngAutoProcessor.Tests/StillsAutoStageTests.cs`) against part P9 at every call site available to it,
+  on master on 2026-12-02. Both firings are the token pairs of P9 in DNG `WORK.md`. The guards stay
+  per-mechanism and hand-written, so P7 stays OPEN.
 - **Portable core:** a green unit test of an unwired function passed every check this factory ran on
-  it. Check wiring from each entry point that matters, product and instrument, separately.
+  it. Check wiring from each entry point that matters, product and instrument, separately. A guard that
+  asserts "no production caller" is a reachability check run backwards, and it earns trust the same way:
+  by being seen to fire.
 
 ## P8. The evidence ledger keeps records; working copies go to a scratch root the backup excludes
 
-- **Status:** PILOT (adopted 2026-11-29; under 7 days of evidence, and its effect on the backup is not yet
-  measured).
+- **Status:** PILOT (adopted 2026-11-29; under 7 days of elapsed evidence at this filing, and its effect
+  on the backup is not reported here).
 - **Problem:** measured 2026-11-29: seats copied whole source trees into per-attempt evidence folders to build
   mutation and review arms. The machine's file-level backup keeps one id per file it ever saw; in the last
   50,000,000 B of its 15,201,386,427 B id file, 168,008 of 307,158 ids lay under the evidence root, mostly such
@@ -248,46 +302,181 @@ edits. Their findings are folded in.
   scratch folder.
 - **Evidence:** DNG `docs/14-ORCHESTRATION.md` §10 ("No working copy is made inside the evidence ledger") and
   `docs/13-RESET-PROMPTS.md` P-STEWARD (the steward's drafts); the backup measurement is board-private.
+  Adoption re-derived at this filing by counting folders in both roots and reading their dates, not by
+  asking whether the rule was read (board-private): 190 per-pass draft folders sit under the steward's
+  evidence root, the newest named for the adoption pass of 2026-11-29 and **none named for any pass after
+  it**, while 6 sit under the scratch root, the newest this pass's. The seat that wrote the rule is
+  following it. The backup's own id count after adoption is a separate measurement, not made here.
 - **Portable core:** separate what a verdict rests on from what a seat works in, by location, before the volume
-  grows; a backup or retention policy can then act on a fixed folder instead of a per-run name.
+  grows; a backup or retention policy can then act on a fixed folder instead of a per-run name. Check adoption by
+  counting folders in both roots by date, not by asking whether the rule was read.
 - **Project-specific:** the backup client, the folder names, and the list of records each procedure orders.
+
+## P9. When a bounded card cannot be done inside its own file allowlist, the remedy is a recorded swap with conditions — never a silent widening
+
+- **Status:** PILOT. Five instances, first token 2026-11-27 13:4xZ to last close 2026-12-02 15:11Z — a
+  span of 5 d 1 h, six calendar days, under this filing's own 7-day bar for LIVE. The mechanism ran
+  unattended each time. New in this filing.
+- **Problem:** each numbered part of a feature gets a closed file allowlist, written before the part's
+  call sites are known, so an N-part plan can wall itself. Five times in that window a part proved
+  unlandable inside its own allowlist and the executor had no authority to widen it; the five tokens name
+  three parent cards. Two are the sharpest shape: a landed part's own guard asserting the mechanism has
+  no production caller is exactly what the *next* part must trip, adding that caller being its whole job
+  (FOLDER-DROP-STILLS part P8 tripped part P4's `NoProductionFileCallsTheStillsModel`; part P9 tripped
+  part P8's `ScanStageCallers` / `AssertNoProductionCaller` at every call site available to it). The
+  other three were census and settings-reader sites a later part necessarily adds. No check runs at
+  decomposition time to ask whether part N's guard forbids part N+1's stated job, or whether part N+1's
+  declared work reaches a file its allowlist omits, so each wall is found after dispatch.
+- **Mechanism:** the executor neither widens the allowlist nor seat-shops. The cop writes a P1 token
+  naming the card, the forbidding guard and the file, and keeps working. The steward answers with a named
+  ruling written **into the card itself** — one file swapped out, one in, a full-path carve-out line with
+  its comment and a witness row, and lettered conditions keeping the retired guard's force everywhere it
+  still applies — amends the parent part's row and census line, restores the card to READY at the same
+  attempt, and closes the token `fixed=RULING-IN-CARD`. Independent read-only Opus lanes review the
+  ruling before the card is restored.
+- **Evidence:** DNG `WORK.md` carries all five token/close pairs with their timestamps, latency falling
+  across them — about 7 h, 6 h 08, 5 h 48, 3 h 46, 1 h 11. The two guard-tripwire rulings are written
+  into DNG `packets/STILLS-AUTO-WIRING.md` and `packets/STILLS-AUTO-STAGE.md` and named there
+  (`RU-STAGE-CALLER`, `RU-MODEL-CALLER`); the card the 2026-12-02 ruling released landed the same day at
+  its attempt 3, and that landing is the newest feature-assembly commit this board has (G1). Review
+  receipts are board-private. Prior art swept, not assumed: all 57 `allowlist` / `allow-list` mentions in
+  bus `TRAPS.md` were read and none is this class — the four whose headings name an allowlist concern
+  machine identity, a response allowlist against a fake sidecar, a derived tool allow-list on two agent
+  routes, and a directory-name allowlist for ignored files.
+- **Portable core:** a closed allowlist is the right default for an autonomous executor and will
+  sometimes be wrong, so the route out must exist before it is needed and must cost a *record*: an
+  amendment written into the work package by a seat that does not execute it, with conditions preserving
+  what the removed constraint was for, reviewed by someone who cannot land it. A seat that can widen its
+  own scope has no scope. The sign the route works is falling latency, not fewer walls — and the route
+  working is not the cause fixed: the decomposition that writes the allowlist is untouched.
+- **Project-specific:** the card format, the four-file allowlist convention, the guard names, and which
+  seat may write a ruling (DNG `docs/14-ORCHESTRATION.md` §7a).
+
+## P10. Read your own board's recorded disposition, then run the log on BOTH targets, before refusing on a closed one
+
+- **Status:** OPEN. The correction is measured and recorded, but the check that would prevent a
+  recurrence belongs in a procedure section reserved to the design owner (G2), so it is not installed.
+- **Problem, measured 2026-12-05 against this board's own two preceding passes.** This board's procedure
+  names bus `TRAPS.md` as the filing target for a new trap. Fleet R14.1 makes a new trap filing a card in
+  `specs/<project>/cards.md`, and a RULINGS addendum records that R14.1 "takes effect at this commit",
+  naming bus commit `0c78890`. Two consecutive passes of the design steward read those two lines, read
+  them **correctly**, concluded the board had no lawful publication target, and halted its entire
+  bus-facing output — the second carrying the wall to the owner as a refusal closable only by an owner
+  edit. Neither pass asked the log. Derived at the bus tip while writing this filing:
+  `git log 0c78890..origin/master -- TRAPS.md` returns **64 commits** and
+  `git diff --numstat 0c78890 origin/master -- TRAPS.md` is **+1,988 / -0** — nothing appended since the
+  effective commit has been reverted. The newest is `8d6b614b`, 2026-12-03, 58 days after `0c78890`;
+  `6c5e6183`, 2026-11-25, 50 days after, is **adobe-ingester**, the board that wrote the addendum
+  declaring R14.1 in effect (`0a8a53de`); and **15 of the 64 are this board's own**, the newest
+  `5bf2dd31` on 2026-10-31, 25 days after the commit on which the two passes said the permission had
+  expired. The same RULINGS entry says in terms that "Packets 4 and 5 are not landed", and packet 4
+  carries the freeze check.
+- **The first draft of this practice was itself refuted by a review lane, and the refutation is the
+  practice.** That draft read the 64 commits above as a ruling-versus-practice contradiction and
+  prescribed **DISTINGUISH**. Run the same one-line command against the ruling's NEW target and the
+  conclusion reverses: `git log 0c78890..origin/master -- 'specs/*/cards.md'` returns **166 commits**, its
+  newest `625682e9` on 2026-12-03, and **5 of the 9 boards carry a `specs/<board>/cards.md` while this
+  board carries none**. So the fleet **adopted** R14.1 and went on appending to an unfrozen file, which
+  R14.6 clause (4) permits until the freeze packet lands. There was never a contradiction to distinguish.
+- **Worse, and this is the finding:** this board's own published spec already carried the right answer.
+  `specs/dng-auto-processor.md` records *"Fleet RULINGS R14 ... ADOPT"*, that from packet 2 new trap
+  filings go to `specs/dng-auto-processor/cards.md`, and that because each such change touches a procedure
+  section no seat may edit, *"the steward pass that first sees packet 2's addendum raises all three to the
+  USER."* Two passes refused the work anyway, and a third nearly published a refutation of a conflict that
+  did not exist. **Three passes, and none read the board's own spec.**
+- **Mechanism (the practice this changes):** how this board decides a publication target is closed. The
+  old practice read the governing clause and stopped. The new one is three reads, in order, each able to
+  overturn the last: (1) the board's **own spec**, which records its disposition on that ruling; (2) the
+  log of the **old** target from the ruling's effective commit; (3) the log of the **new** target over the
+  same range. Two logs, never one — an append count on the old target alone cannot tell "the ruling is
+  not operative" from "the ruling is adopted and the old file is not yet frozen", and those two readings
+  take opposite actions. Here the correct disposition is **ADOPT, partially performed**: filings may still
+  reach `TRAPS.md` until the freeze, new trap filings additionally owe cards, and this board has no
+  `cards.md`. Under R14.8 adding the card target is each board's own step, and this board's filing tool is
+  a section of `docs/13-RESET-PROMPTS.md` that `docs/14-ORCHESTRATION.md` §7a reserves to the owner, so the
+  obligation is real, the steward may not discharge it, and the spec already says to raise it (G2).
+- **Evidence:** the two derivation commands above with their outputs, plus
+  `git merge-base --is-ancestor 0c78890 origin/master`, which returns true. The two refusals are in the
+  steward's pass receipts for 2026-12-05 (board-private); the open token is in DNG `WORK.md`. How long
+  the misreading ran: R14.1 is named in 134 of the steward's stamped pass receipts, the earliest dated
+  2026-10-08 and the latest this pass's, counted by grep over files named `<UTC yyyyMMdd-HHmmss>.md`.
+- **Portable core:** before you refuse on "that target is closed", read your own board's recorded
+  disposition on the ruling, then run the log on BOTH targets. A count on one target is a half-measurement
+  that reads the same whichever way the fleet went. The failure mode is specific and it bit three times
+  here: a *reassuring* reading — one that licenses stopping, or that makes your refusal look like a
+  discovery — is the reading least likely to be tested. Pair every refusal resting on "X is closed" with
+  the command that would show X open; then pair every claim that "the ruling is not operative" with the
+  command that would show it adopted elsewhere. Our own correction needed the second command, and an
+  independent lane had to run it for us.
+- **Project-specific:** `TRAPS.md`, R14's packet order, and which document holds this board's filing
+  target.
 
 ## Gaps (what this factory does not do well yet)
 
-- **G1. The product is not done, and the factory plane stalled, twice.** The 2026-11-03 done-test
-  sitting failed its bar (P3). The cop logged 134 consecutive no-op ticks from 2026-10-24 (DNG `WORK.md`
+- **G1. The product is not done, and the factory plane has stalled three times, by three different
+  mechanisms.** The 2026-11-03 done-test sitting failed its bar (P3). (i) The cop logged 134 consecutive
+  no-op ticks from 2026-10-24 (DNG `WORK.md`
   STALL lines, the 134th on 2026-11-04): first withholding a design card while the research campaign
   re-planned, then, from 2026-10-30, under the owner's stop rule. The streak ended on 2026-11-04, when
   the owner released one card and the cop dispatched it at its next tick. It recurred after the cop's
   landings of 2026-11-07. The daily lines for 2026-11-08 and 2026-11-09 are STALL lines, held on a
-  research constant. From 2026-11-10 to 2026-11-19 both scheduled seats ran on a model their procedure
+  research constant. (ii) From 2026-11-10 to 2026-11-19 both scheduled seats ran on a model their procedure
   does not seat: the app's default model had changed, and their task rows named none. Each seat's own
   model check stopped it, so no tick dispatched or landed anything for nine days. Neither seat may read
   or change a scheduled task. Their escalations sat in the steward's receipts (board-private) and in
   the cop's daily-line notes, which stayed uncommitted until 2026-11-19, until the owner pinned the
-  seats' model in the desktop app (DNG `WORK.md` DAILY lines ending `MODEL-MISMATCH`). This is a
+  seats' model in the desktop app (DNG `WORK.md` DAILY lines carrying `MODEL-MISMATCH`). This is a
   measured instance of the model half of `TRAPS.md` › "TRAP 2026-09-27 (agent-bridge): a Claude Desktop
   scheduled routine silently runs at the app's inherited effort; its SKILL.md `effort:` key is ignored,
   but `model:` is honoured"; this board's fold of that trap on 2026-09-27 addressed only its effort half.
-  The research ran in USER-directed sessions meanwhile, outside the cop's landing rule.
+  (iii) **A third mechanism: the scheduler itself stopped firing,** 2026-12-03T09:17Z to
+  2026-12-05T01:54Z, a 40.6 h outage across an account rotation; no capacity reading is cited and none
+  was sampled, so the rotation is named as the cause, not proven. **The plane at this filing, re-derived
+  from the cop's own committed lines of 2026-12-05 08:31Z rather than inherited:** alarm 1 fires — the
+  newest master commit touching a feature assembly (Core, App, CorpusBridge, derived at read time from
+  the solution's project files) is `f7a25b40`, committer date 2026-12-02T23:34:21Z, age **56.6 h**
+  against a 48 h bar. Alarm 2 fires, reported not obeyed: coordination lines per product commit rose on
+  four consecutive non-skipped days, 114.5 (687/6), 117.7 (353/3), 160.4 (1283/8), 513.0 (513/1), and
+  its remedy cannot make its own condition false, a day spent obeying it having zero product commits and
+  being skipped. Alarm 3 fires degenerately, 14 receipts over 0 landings, and alarm 5 on the cop's own
+  act. The one open implementable item is a batch pass HELD with **no landing route** (its rebase test
+  exits 1 twice, a content conflict and a modify/delete), so its committed subject can never reach master
+  and a re-scope is the only route to a feature-assembly commit; the 14 other open cards consume none of
+  those bytes and are free to proceed, but none carries work a landing can retire. Unlike the 2026-11
+  instances, this stall's evidence is **committed**: all four 2026-12-05 lines are in `WORK.md` at HEAD.
 - **G2. A wall whose remedy is the steward's own procedure has no seat that can cross it.** The steward
   may never edit its own procedure, so such a token is relayed to the owner in every pass's receipt and
   waits there. Filing 1 was one instance: the steward adopted R21 on 2026-11-02 and could not file it,
   and the owner had to direct a separate session to write it. On 2026-11-05 the owner amended the
   steward's procedure (DNG `docs/13-RESET-PROMPTS.md` P-STEWARD step 7f; the ruling is recorded in DNG
-  `docs/14-ORCHESTRATION.md` §0), and the steward wrote this rewrite. That closed the instance, not the
+  `docs/14-ORCHESTRATION.md` §0), and the steward wrote that rewrite. That closed the instance, not the
   gap: the amendment again came through the owner, and other walls of this kind are still relayed in
   the steward's receipts (board-private). The owner is still the transport, one level up from P1's
-  original defect. On 2026-11-06 the owner gave the freeze a second route (DNG `WORK.md` rule 3,
-  recorded in DNG `docs/14-ORCHESTRATION.md` §0): a new tool, standard, lane or gate may be added
-  without the owner's word when all of these hold: a measured failure the addition fixes, which cost
-  product landings or algorithm improvement; an adversarial review (several Claude lanes plus Codex,
-  union rule, at most three rounds, within 24 hours of a DAILY line opening it); a retire criterion
-  with load bounds; and a DAILY report line afterwards plus the next chat to the owner, who may
-  reverse it. The full conditions are DNG `WORK.md` rule 3. Only the executor of an approved card or
-  research package may make such an addition; the cop, the steward and the resume seats may not, and
-  the rule itself stays with the owner. So that route does not cross this wall, and it had not been
-  used when this filing was written.
+  original defect.
+  **Amended 2026-12-05, and this is the amendment two earlier passes recorded as owed.** The owed
+  amendment is the second-order cost: a wall of this class does not merely wait, it can be **misread as a
+  stop on the work behind it**. The live instance is P10's, and the token is real and still open — step 7c
+  names bus `TRAPS.md` as a new trap's filing target, fleet R14.1 makes a new trap filing a card in
+  `specs/<project>/cards.md`, R14.8 makes adding that target each board's own step, and this board's
+  filing tool is a P-STEWARD section that `docs/14-ORCHESTRATION.md` §7a reserves to the owner, so the
+  obligation is real and this seat may not discharge it. Derived at the bus tip while writing this filing,
+  `git ls-tree origin/master specs/dng-auto-processor/` returns exactly **one** entry, this file, so the
+  board has no `cards.md`, while **5** siblings carry one (`adobe-ingester`, `agent-bridge`, `airmypc`,
+  `conjugal`, `mlv-app`). What changed is the disposition of the work behind the wall: two passes read the
+  token as closing the board's publication target outright and halted every bus-facing item, and the log
+  refutes that (P10). So the gap is **narrower and better measured, not closed** — the owner remains the
+  transport for the wording, and the board now owes a derivation, not a reading, before a wall of this
+  class may stop anything. Holding a board's whole output on one unverified reading of a verdict is the
+  defect the owner's byte test exists to catch, not a ruling.
+  Separately, on 2026-11-06 the owner gave the freeze a second route (DNG `WORK.md` rule 3, recorded in
+  DNG `docs/14-ORCHESTRATION.md` §0): a new tool, standard, lane or gate may be added without the owner's
+  word given a measured failure it fixes that cost product landings or algorithm improvement, an
+  adversarial review (several Claude lanes plus Codex, union rule, at most three rounds, within 24 hours
+  of a DAILY line opening it), a retire criterion with load bounds, and a DAILY report line plus the next
+  chat to the owner, who may reverse it. Only the executor of an approved card or research package may
+  make such an addition; the cop, the steward and the resume seats may not, and the rule itself stays
+  with the owner. So that route does not cross this wall — and it is still unused: re-derived at this
+  filing, no DAILY line in DNG `WORK.md` names rule 3, and the rule requires such a line of any use.
 - **G3. Relay lines can restate a consequence instead of deriving it.** Until 2026-11-05 the steward's
   procedure told it to say a spec push leaves the bus's R26 census red until the bus re-pins. Its
   receipts still said so on 2026-11-04 and on 2026-11-05, while both R26 workflows on bus master were green and, checked
@@ -296,7 +485,9 @@ edits. Their findings are folded in.
   `adoption/current-token-control-r26.md`). Repaired for that relay on 2026-11-05: the steward now runs
   that check before its own commit and on it, and addresses the owner only when its own commit changed
   the result (DNG `docs/13-RESET-PROMPTS.md` P-STEWARD step 7d). No sweep of the steward's other relay
-  lines for the same shape has been run, so the gap stays open.
+  lines for the same shape has been run, and P10 is the proof the gap is live: a relayed consequence
+  ("this target is closed, so this waits") that had stopped following from its premise and was found only
+  because one pass re-derived it instead of copying it forward. A sweep is owed against a known positive.
 - **G4. Measured configuration and rendered configuration have disagreed.** Measured 2026-09-22: the
   scoring instrument ran with an exposure feature off while the contact sheets reviewed were rendered
   with it on. On one clip the error flipped sign between the two configurations, and on the other it
@@ -309,7 +500,14 @@ edits. Their findings are folded in.
 
 - A tested route by which a seat's own procedure can be amended without the owner relaying every
   instance (G2), that still keeps a seat from rewriting the rule it is judged by.
+- A decomposition-time check that catches a plan whose part N lands a guard forbidding part N+1's only
+  job, or whose part N+1 must touch a file its own allowlist omits (P9). We find these one wall at a time,
+  after the part is dispatched.
+- A standing check that a board's own filing targets are still the lawful ones, run against the bus log
+  and not against the ruling text (P10). We found our own stale target by hand, after two refusals.
 - A blind-judging protocol that keeps a judge's preference for one visual property, such as brightness,
   from deciding the main trials, for example arms matched on that property. Our sign-balanced control
   detected the preference but could not prevent it (P3).
-- An automatic reachability check from production entry points for a C# solution (P7).
+- An automatic reachability check from production entry points for a C# solution (P7). Our per-part
+  negative guards fire correctly but are hand-written one mechanism at a time, and each one becomes the
+  next part's wall (P9).
