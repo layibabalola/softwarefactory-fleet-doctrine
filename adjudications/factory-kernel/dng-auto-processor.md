@@ -1,221 +1,405 @@
 project: dng-auto-processor
-kernel: fleet-factory-kernel r4
-profile: measured-objective@r2
-instance: DngAutoProcessor/docs/14-ORCHESTRATION.md (instance map below; the KERNEL line is DOGFOOD-PENDING because docs/12, docs/13 and docs/14 are steward-only under docs/14 §7a)
-subjects: 0 closed end-to-end. 1 in-flight and claimed for nothing (DNG-SELF-TARGET-BUCKET-TIER, RUNNING, phase APPROACH, dispatched 2026-09-15T19:27:21Z). Retrospective, pre-kernel, NOT counted: S1-S02B-BACKUP-MOVE, Q3-L1A-FALLBACK-TIER-POLICY, Q3-DEFAULT-FLIP-CAP20, T1F1-INPUT-IDENTITY, S3B-SCORE-SEQUENCE-DESTINATION-CONTAINMENT.
-window: 2026-09-12T00:00Z .. 2026-09-15T20:00Z
+kernel: fleet-factory-kernel r5
+profile: code@r11 (primary) + measured-objective@r3 — kernel §6's row as harvested (M1)
+instance: docs/KERNEL-INSTANCE-MAP.md on nested-repo master (written by card KERNEL-DOGFOOD-INSTANCE-MAP under docs/14 §0's kernel entry; KERNEL line DOGFOOD, ## Instance map). The map's own first line still declares code@r10 (## Instance map)
+subjects: 0 end-to-end under the kernel, and 0 declared inside this window — no `k5-declaration.json` was written after 2026-11-27T04:50Z (K5). Reported as mechanism evidence and never counted: 16 landings on this board's own two-key route, none declaring a profile; all 16 receipts are committed on master at the window's end (## Subjects)
+window: 2026-11-27T04:50Z .. 2026-12-05T08:50:11Z (this pass's start; 196.00 h). Window-end nested-repo master is `154296df`, derived as the newest commit whose committer date is at or before the window's end (2026-12-05T08:34:21Z). Master had already moved when this filing was written: `git -C <repo> rev-parse master` printed `8cf47603` (2026-12-05T08:52:51Z, 2 m 40 s after the window closed), and that commit is outside the window and is not measured here
 health: assurance=UNSATISFIED operability=PRESSURED
 providers: none (no lane cleared a sentinel for this filing)
-posture: UNCOMPUTED — model review contributed to this filing (an adversary lane and two census lanes); no R9 tool run produced the required line, and an absent run is not a computed posture
+posture: not computed — CARRIED, naming what is missing. Model review contributed (the route's approach reviews, its keys, the cop's adjudication probes and one three-seat Opus adjudication swarm), and the R9 tool is one PROMPT K names, which docs/13 P-STEWARD step 7e forbids the filing seat to run (U6, ROUTED; HEADER: posture; unchanged). Released only by one R9 run from a register-authorised seat on this window's seat records; no window commit to docs/13 or docs/14 authorises one (`git log -p 9615de06..154296df -- docs/13-RESET-PROMPTS.md docs/14-ORCHESTRATION.md | grep -ciE '^\+.*\bR9\b'` prints 0)
+written: dng-design-steward 20261205-085011 (docs/13 P-STEWARD step 7e), from this board's own cards, receipts and ledgers; it ran no subject
+supersedes: the eleventh filing, blob `b170251fbabd8c53c035e87b66550a20d21a8ae8` on `origin/review/dng-auto-processor-kernel-2026-11-27` (`git rev-parse 74b867d1:adjudications/factory-kernel/dng-auto-processor.md`), answered by the bus's `adjudications/factory-kernel/dng-auto-processor.dispositions.md` (commit `8cfa4ed8`, `filing_blob: b170251f…`)
 
-First filing by this board, and the first exercise of `measured-objective` by any board — every HARVESTS.md row is
-`code@rN` or `hardware-in-loop@rN`. The profile already names this project a bench and its status `BENCHED`; that was a
-forward reference, not a harvested row.
+Twelfth filing by this board. It is a re-run on PROMPT K §6's weekly cadence: the eleventh copy's branch commit `74b867d1`
+is dated 2026-11-27T05:52:39Z, more than a week before this pass, and this pass's census was not empty. The revisions are
+unchanged, read from the three files' own headers on the fetched bus `origin/master` (`1cb552d3`): the kernel's status line
+reads `CANDIDATE r5 — DOGFOODING` at blob `6821c4c3390712522b699e72a1781bc9d89a771a`; `profiles/code.md` reads
+`Profile revision: r11` at blob `a31b27a75d3f6398a2bde3e0a61bab5e888fddc4`; `profiles/measured-objective.md` reads
+`Profile revision: r3` at blob `4e8bcacc3855c8b29cd5f7b161c63c02e3786d77`. The newest bus commit touching any of the three
+is still `a0a1325f` (2026-10-13), so all three blobs are the ones the eleventh filing named. The `KERNEL:` line below is
+byte-identical to the eleventh filing's: md5 `7903cfcfb4f803362cf30685d0879e64` on both.
 
-**It claims nothing from the running card.** One dispatched card is the weakest position on this ledger: two of eight rows
-reached a LATER state (airmypc S2 ACCEPTED; cloudvore S1/S2 DELIVERED) and still scored zero. K1, K5, K6 and K7 therefore
-read UNEXERCISED, on five cited precedents. No retrospective credit is sought for any landed card — refused six times in
-this corpus, and taking it after citing the refusals would be self-refuting.
+**The eleventh filing is answered.** The dispositions file binds `filing_blob: b170251f…`
+(`filing_ref: origin/review/dng-auto-processor-kernel-2026-11-27`, which resolves to `74b867d1`, whose
+`adjudications/factory-kernel/dng-auto-processor.md` blob is `b170251f…`; dispositions commit `8cfa4ed8`,
+2026-11-27T06:54:17Z, harvest run `20261127T063423Z`, and nothing has touched that file since). It holds 78 `§` lines and
+13 `HEADER:` lines, counted on the file itself at the fetched tip (`grep -cE '^§'` → 78; `grep -cE '^HEADER:'` → 13). The
+eleventh filing's whole finding set was enumerated against them — 12 clauses, 9 profile lines, 12 IF status lines carrying
+15 ids, 10 Untested, 10 Subjects assertions, 23 Answers lines, the instance map and the Counts = 78 — and every one has a
+disposition, so **the undisposed set is empty and no finding is carried here as undisposed**. This filing supersedes the
+eleventh and carries no earlier filing verbatim. Every disposition that routes work to this board is answered under
+`## Answers to the eleventh filing's dispositions`. Each clause and profile line cites the § id that ruled it and the ruled
+verdict. Findings new in this window are this filing's own and wait for the next harvest. The seat that writes it is
+`dng-design-steward`; it works from this board's own cards, receipts and ledgers, and it ran no subject.
 
-**The story this board can actually tell is §O1, not the running card:** it has been landing product subjects with
-cross-family acceptance keys all along, and the kernel cannot see them. `S1-S02B-BACKUP-MOVE`, self-labelled "(lane S,
-Product)", landed to master `92e31e27` on 2026-09-09 (3 Core files, +728/-45) with `key1 ACCEPT (codex sol) · key2 ACCEPT
-(opus)` — two families — and a receipt. On its face K1, K6 and K7. It fails exactly one clause, K5, because it landed five
-days before the kernel existed. Cloudvore's situation, reproduced on a second board.
+`assurance=UNSATISFIED` (kernel §4's `SATISFIED|UNSATISFIED|UNEVALUABLE`): no subject was declared or accepted under the
+kernel, and the product's own bar produced no acceptance either — WORK.md's SCOREBOARD has no line inside the window, its
+newest still `20260918-1356`, as at the eleventh filing. `operability=PRESSURED` (`NORMAL|PRESSURED|UNEVALUABLE`), kept, and
+set by measured silence rather than by the landing rate. The factory plane delivered: 16 landings, every receipt and every
+card state line on master at the window's end, 6 of the window's 7 `OWNER-DEFECT:` tokens closed inside it, and every closed
+steward pass of the window carrying a VERDICT line. Against that, master held no commit for three spans longer than 8 h —
+46.55 h (2026-11-30T06:09:33Z to 2026-12-02T04:42:47Z), 40.96 h (2026-12-03T09:17:53Z to 2026-12-05T02:15:39Z) and 8.49 h
+(2026-11-28T10:57:42Z to 19:27:02Z) — **96.01 h of the 196.00 h window**, derived by sorting the window's 91 commit dates
+and the two window boundaries. Two of the three bracket a measured weekly quota exhaustion and none has a park record
+(K8); for the longest, no usage measurement exists at all, the register's usage watch having been dark since
+2026-12-03T00:03:29Z, **56.78 h at the window's end** (K9).
 
-`assurance=UNSATISFIED` is deliberate: the code-review surface is strong and its refusals receipted (§K4), but of ~20
-landing receipts exactly ONE carries a held-out-fold score and it predates this window. `operability=PRESSURED`: 31 cards
-landed or closed against a 57 h product stall (WORK.md:33), five consecutive capacity deaths on one card, and a rotation
-that left both scheduled seats disabled pending a USER step.
-
-Unqualified paths are DngAutoProcessor's (`C:\code\DngAutoProcessor - Claude\DngAutoProcessor`); doctrine paths are
-qualified. Carries forward every undisposed finding from the never-filed 2026-09-14 draft (`5b204ca`, kernel r2 / profile
-r1) per PROMPT K §6. Re-measurement at r4 REFUTED three of them (K2, K10, and the K7 counterexample); each withdrawal is
-stated in its line rather than quietly dropped.
-
-## Census predicate
-
-WORK.md is NOT the card ledger; one card = one file in `packets/`, and its QUEUE says so: "DERIVE the open set, never
-trust this line: it is every card in packets/ whose state is not LANDED, CLOSED, DONE, DONE-FAIL or SPLIT."
-
-`git ls-files packets/ | wc -l` → **39**. First token of each card's first `^state:` line: **17 LANDED, 14 CLOSED, 2 DONE,
-2 PARKED, 2 DONE-FAIL, 1 SPLIT, 1 RUNNING**; LANDED + CLOSED = **31**. Caveat: the mechanical predicate scores
-`Q1-Q01-DECOMPOSITION` DONE because its line reads `state: Q1a DONE ... · Q1b DONE · CLOSED`; corrected by hand to CLOSED.
-Cross-check against WORK.md's own open-set derivation: 39−17−14−2−2−1 = 3 = 1 RUNNING + 2 PARKED, matching its "Measured
-19:29Z it is 3". **A stale 38/30 is in circulation** — WORK.md:41 still says "measured 0 of 38 in packets/", true earlier
-the same day and wrong once card 39 opened.
-
-**Product vs factory — two predicates, because they disagree.** *(a) By card self-label + Core/App touch over the 31
-LANDED+CLOSED:* **8 product, 15 factory, 8 ambiguous**. Three self-label product on line 1: `S2-SAMPLER-SILENT-DROP.md`
-"(lane S, Core product defect)"; `S1-S02B-BACKUP-MOVE.md` "(lane S, Product)"; `Q3-L1A-FALLBACK-TIER-POLICY.md` "(lane Q,
-product)". *(b) By delivered bytes (`git show --stat` per landed SHA) over the 17 LANDED:* **5 product** — Q3-L1A
-`221daf03`, S1-S02B `92e31e27`, S3-SCORE-SEQUENCE-NO-SOURCE-WRITE `7be9d886`, T4-TIMING-DEADLINE-ARMING `ba56fad7`,
-T5-FASTGATE-DETERMINISTIC-SEAM `bee40232`. (b) is stricter because labels over-claim: `S2A-SAMPLER-COUNTS-WITNESSED` is
-titled "Core product" and landed only a test file.
-
-Under either predicate **this board has landed real product work**; any claim it had not is false. Two facts belong beside
-that, against interest: exactly one landed card changed the numbers the grading pipeline emits (Q3-DEFAULT-FLIP-CAP20) and
-it delivered its product bytes OUTSIDE version control; and the one landed Core grading-policy file is inert —
-`RulesEngine.cs:555` reads "nothing calls `Services.FallbackTierExposurePolicy.Resolve` yet".
+Unqualified paths and commit ids are this board's repository. Evidence kept outside it is named by its stamp or its card
+name and lives in a ledger that does not travel (bus law 4); account and organisation identifiers the ledgers record are
+described, never reproduced. Doctrine paths are qualified. At the window's end, by master's own card state lines, 34 cards
+were touched in the window and read: 18 LANDED, 10 CLOSED, 2 `POINTER, OPEN` (`FOLDER-DROP-STILLS`, `STILL-EDIT-MODE`), 1
+MEASURED-NEGATIVE (`packets/SATURATION-OFFSET-FLAG.md`, which was HELD with keys FINAL ACCEPT at the eleventh filing's end),
+1 HELD (`packets/STILLS-AUTO-RECEIPTS-SHOWN-AND-RETAINED-BATCH-PASS.md`), 1 RUNNING and 1 PARKED
+(`packets/STILLS-AUTO-RECEIPTS.md`). The eleventh filing's three PARKED and two HELD cards are all released or closed. The
+main checkout's working copy differs from master at this pass's read on one unstaged project file and 20 untracked
+`metrics/` paths, and a live peer's bookkeeping for the window-end tick was staged and uncommitted in it (K11). This filing
+withholds none of them.
 
 ## Subjects
 
-**S1 `DNG-SELF-TARGET-BUCKET-TIER` — IN FLIGHT. Reported, not counted, and no inference drawn from it.**
-`packets/DNG-SELF-TARGET-BUCKET-TIER.md:2`: `state: RUNNING · attempt 1 of 3 · phase APPROACH · author codex gpt-5.6-sol`.
-Opened `5945e41c` 2026-09-15T18:56:32Z, dispatched 19:27:21Z. It is the third card in a continuing
-`RulesEngine.cs`/exposure-policy line (Q3-DEFAULT-FLIP-CAP20 → Q3-L1A-FALLBACK-TIER-POLICY → this), which is why it is
-reported at all; subject-matter continuity is on disk. It is NOT offered as reform, correction or improvement.
-- **K3 identity** — `git rev-parse <branch>`; `git rev-parse "<sha>^{tree}"`; `git merge-base master <branch>`;
-  `git diff --name-only "<base>..<sha>"` (`tools/ratify.ps1:87-92`, `ratify-subject.v1`). Eval set pinned by repo commit
-  `b8c88dab`; the packet states the gap itself — "metrics/eval-set.json carries no revision field, so the commit SHA is
-  its only identifier".
-- **K5 declaration** — the packet carries `## Acceptance profile — DECLARED BEFORE THE WORK (K5); do not edit after
-  measuring`, pinning control SCOREBOARD line `20260912-2117` and four criteria that must ALL hold (`fit < 0.54`,
-  `shape <= 0.235`, `median|dTemp| <= 587`, `evaluable == 90`), plus a pre-commitment against the losing-arm dodge: "A
-  losing arm is DONE with its numbers recorded." **No acceptance receipt exists and none is claimed.** The declaration
-  also names no profile and no version, so K5's "and profile version" half is unmet in form as well as unreached in fact.
-- **K4 negative check** — the packet refuses two mechanisms in advance on measured grounds: "`ExifWeightMultiplier` is 0
-  and SceneFingerprint.cs:271 multiplies the whole term by it, so populating EXIF alone is a guaranteed no-op. Not this
-  card." Three of docs/12 §5's four premises are recorded REFUTED against the repo before any byte was written.
+**Kernel subjects: none.** No rule, tool or hook reads `k5-declaration.json` (IF13), and none orders one written. In this
+window nobody wrote one (IF15): a case-insensitive file-name search of the board's evidence ledgers (depth 6) for
+`k5-decl*` modified after the window opened returns 0, and 4 older files match. None of the 16 window receipts names
+`code@r`, `measured-objective@r` or the kernel.
 
-**Retrospective landings — labelled RETROSPECTIVE, counted as zero.** S1-S02B-BACKUP-MOVE (`92e31e27`, 2026-09-09, product,
-cross-family keys), Q3-L1A-FALLBACK-TIER-POLICY (`221daf03`, 2026-09-11, product), Q3-DEFAULT-FLIP-CAP20 (`4d9b736b`,
-2026-09-13), T1F1-INPUT-IDENTITY (`a4ce5008`, 2026-09-13), S3B (`3a3c9bf1`, 2026-09-12). All closed under this project's
-own workflow; none declared a profile in the kernel's pre-work form, because for four of the five the kernel did not exist.
-They are cited below only as evidence about MECHANISMS, never as closed subjects.
+**The 16 landings on this board's own route, reported and never counted.** Receipts are
+`metrics/ratify/<task>/attempt<n>/receipt.json`. 18 receipt files were added on master in the window
+(`git log --diff-filter=A --name-only --format= 9615de06..154296df -- 'metrics/ratify/*/*/receipt.json' | sort -u | grep -c .`
+→ 18); **two of them belong to pre-window landings** (`e2ac7add`, `landedUtc` 2026-11-26T13:23:22Z, and `9615de06`,
+2026-11-26T14:05:29Z), and their arrival at 2026-11-27T05:05:55Z in `2b46e2d8` is the repair of the eleventh filing's own
+K11 location failure. The 16 below are the landings inside the window. Models are the receipts' `seats` rows as written
+(aliases kept); a range of more than one commit shows its count. Ordered by the committer date of the landed commit.
+
+| Task / attempt | Landed | Author → approach review → key 1 / key 2 (final round) | Earlier rounds | Receipt `cross_family` |
+|---|---|---|---|---|
+| TWEAK-PROP-BASELINE / 2 | `24881b2b` (2) | claude-sonnet-5-5 `BLOCKED SPLIT`, then claude-fable-5-2 DONE → none recorded → gpt-6.2-sol REVISE 0/1/3 / claude-opus-5-5 ACCEPT 0/0/1 | attempt 1 round 1 | absent |
+| FOLDER-DROP-STILLS-MAINFORM-CI-NONINTERACTIVE / 1 | `d3169480` | gpt-6.2-sol (first APPROACH seat BLOCKED on the allowlist; the cop re-scoped) → claude-fable-5-2 REVISE 0/2/5 → claude-fable-5-2 ACCEPT 0/0/2 / claude-opus-5-5 ACCEPT 0/0/3 | — | absent |
+| STILLS-SKIP-SURFACE-K1B-PUMP-REENTRY-BATCH-PASS / 2 | `ce29504b` (6) | claude-sonnet-5-5 at attempt 1; at attempt 2 a claude-fable-5-2 seat died with its host (`CAPACITY DEATH`, 14:11:29Z, "no attempt, no rung"), then claude-fable-5-2 DONE → gpt-6.2-sol BLOCKER 1/1/1 → gpt-6.2-sol ACCEPT 0/0/2 / claude-opus-5-5 ACCEPT 0/0/1 | round 1: gpt-6.2-sol BLOCKER 3/1/0 / claude-opus-5-5 BLOCKER 1/0/3 | absent |
+| TWEAK-PROP-CORE / 1 | `efa75fc5` | gpt-6.2-sol (APPROACH relaunched once on a receipt-rule BLOCKED; IMPLEMENT twice more, on an allowlist `BLOCKED SPLIT` and a RED-HOOK; committer relaunched once on a RED-HOOK) → claude-fable-5-2 REVISE 0/2/7 → claude-fable-5-2 ACCEPT 0/0/3 / claude-opus-5-5 ACCEPT 0/0/5 | — | absent |
+| STILL-EDIT-README / 1 | `1d26d354` | gpt-6.2-sol → claude-opus-5-5 REVISE 0/1/3 → claude-fable-5-2 ACCEPT 0/0/1 / claude-opus-5-5 ACCEPT 0/0/2 | — | absent |
+| STILLS-AUTO-PUBLISH / 1 | `191f6a6a` | gpt-6.2-sol → claude-fable-5-2 REVISE 0/1/7 → claude-fable-5-2 ACCEPT 0/0/1 / claude-opus-5-5 ACCEPT 0/0/1 | — | absent |
+| STILLS-AUTO-RENDER / 3 | `9a4a052b` (3) | claude-sonnet-5-5 at attempt 1, claude-fable-5-2 at attempts 2 and 3 → gpt-6.2-sol → gpt-6.2-sol ACCEPT 0/0/4 / claude-opus-5-5 ACCEPT 0/0/1 | round 1: 2 BLOCKER + 4 MAJOR confirmed; round 2: gpt-6.2-sol BLOCKER 2/3/1 / claude-opus-5-5 ACCEPT 0/0/3, 1 MAJOR confirmed and 4 refuted | absent |
+| TWEAK-PROP-ANALYZER-BATCH-PASS / 1 | `df4d3e34` (3) | claude-sonnet-5-5 → gpt-6.2-sol BLOCKER 3/5/0 (7 adopted, 1 refuted) → gpt-6.2-sol REVISE 0/4/2 / claude-opus-5-5 ACCEPT 0/0/5 | — | absent |
+| TWEAK-PROP-UI / 2 | `966c156f` (2) | gpt-6.2-sol (IMPLEMENT relaunched once on an allowlist BLOCKED) → claude-fable-5-2 BLOCKER 1/3/3 (its BLOCKER answered by steward ruling RU-WIRING-CENSUS) → claude-fable-5-2 ACCEPT 0/0/1 / claude-opus-5-5 ACCEPT 0/0/1 | round 1: claude-fable-5-2 ACCEPT 0/0/6 / claude-opus-5-5 REVISE 0/1/4, 1 MAJOR confirmed | absent |
+| STILLS-SKIP-README / 1 | `5261d181` | gpt-6.2-sol → claude-opus-5-5 ACCEPT 0/0/5 → claude-fable-5-2 ACCEPT / claude-opus-5-5 ACCEPT | — | absent |
+| STILLS-SKIP-SURFACE-K2-HOLDER-READS-BATCH-PASS / 1 | `f4b6d663` (3) | claude-sonnet-5-5 (IMPLEMENT technical BLOCKED, released by steward ruling RU-SURFACE-KIT, relaunched) → gpt-6.2-sol BLOCKER 1/4/1 → gpt-6.2-sol REVISE 0/2/5 / claude-opus-5-5 ACCEPT 0/0/5 | — | absent |
+| DCRAW-GUARD-FIXTURE-MOVE-FLAKE / 1 | `e0dd84e8` | gpt-6.2-sol → claude-fable-5-2 ACCEPT 0/0/5 → claude-fable-5-2 ACCEPT 0/0/1 / opus (hosted) ACCEPT 0/0/1 | — | absent |
+| STILLS-SURFACE-STUB-REWRITE-FLAKE / 1 | `82069267` | claude-sonnet-5-5 → gpt-6.2-sol REVISE 0/2/2 (all 4 adopted) → gpt-6.2-sol ACCEPT 0/0/2 / **haiku (hosted) REVISE 0/1/1** | — | absent |
+| STILLS-AUTO-STAGE-BATCH-PASS / 1 | `8bd8ab2c` (3) | claude-sonnet-5-5 → gpt-6.2-sol → gpt-6.2-sol REVISE 0/2/1 / opus ACCEPT 0/0/3, a first opus key-2 seat's ACCEPT 0/0/2 having been **VOIDED to UNEVALUABLE** under docs/14 §4a.1 and relaunched | — | absent |
+| STILLS-AUTO-WIRING / 3 | `f7a25b40` (3) | gpt-6.2-sol (IMPLEMENT relaunched once) → claude-fable-5-2 BLOCKER 1/1/3, its confirmed BLOCKER released by steward ruling RU-STAGE-CALLER → claude-fable-5-2 ACCEPT 0/0/3 / opus ACCEPT 0/0/2 | round 1: fable BLOCKER 1/1/3 / opus REVISE 0/1/4 (1 BLOCKER + 2 MAJOR confirmed); round 2: fable ACCEPT 0/0/4 / opus REVISE 0/1/4, 1 MAJOR confirmed by a three-seat Opus swarm, unanimous | absent |
+| STILLS-AUTO-COENABLE / 1 | `d71097a2` | gpt-6.2-sol → claude-fable-5-2 REVISE 0/1/MINORs (all adopted) → claude-fable-5-2 ACCEPT 0/0/0 / opus ACCEPT 0/0/0 | — | absent |
+
+Swept over the 16 receipts as master holds them, each count from one pass of a script that reads the JSON and prints the
+per-task answer beside the total: `surplusProductPaths` is empty on **16 of 16**; `rebase`, `blobIdentity` and
+`patchIdStable` are present on **16 of 16**; `ciReleaseBuild` on **16 of 16**; a mirror sync at exit or rc 0 on **16 of 16**.
+`reviewedSha` equals `landedSha` on **9**; on 4 it differs and the receipt records the rebase; 3 carry `reviewedShas`
+(plural) and no singular field. A secret-gate statement appears in **12 of 16** — absent in
+FOLDER-DROP-STILLS-MAINFORM-CI-NONINTERACTIVE, STILLS-SKIP-SURFACE-K1B-PUMP-REENTRY-BATCH-PASS, TWEAK-PROP-BASELINE and
+TWEAK-PROP-CORE — and `productByteIdentity` in **13 of 16**, absent in TWEAK-PROP-ANALYZER-BATCH-PASS, TWEAK-PROP-BASELINE
+and TWEAK-PROP-UI. `cross_family` is on **0 of 16**: the field the eleventh window carried on 6 of 26 has disappeared.
+**5 of 16** set aside a final-round key verdict other than ACCEPT (below). The daily cop lines' own `landed=` figures sum to
+16 across the window's seven lines, which is the one independent check available on the landing count.
+
+**Off-route landings: none.** The window's master history is 91 commits, all first-parent, none a merge
+(`git rev-list --count --merges 9615de06..154296df` → 0): 43 are cop ticks, 10 are steward chores, 3 are `chore(work)`
+routing commits, 2 are docs commits, and the rest are product and test commits inside the landed ranges. **31** commits
+touch a `DngAutoProcessor.*/` path, and every one of the 31 lies inside one of the 16 landed ranges
+(`git rev-list <landedOnto>..<landedSha>` per receipt, `baseSha` where a receipt has no `landedOnto`); the count of the 31
+that lie outside every range is **0**.
+
+**The window's seams.**
+- *Two quota exhaustions, neither parked.* The register's usage watch wrote 82 receipts inside the window and read the
+  weekly all-models window at **100%** twice: 2026-11-28T12:59Z (preceded by a 98% reading 55 m 00 s earlier) and
+  2026-11-30T06:03Z (preceded by a 98% reading 60 m 00 s earlier). The second is **6 m 26 s before** the 46.55 h commit
+  silence began at 06:09:33Z. The first falls **inside** the 8.49 h silence rather than before it, so it is not that
+  silence's cause and is not claimed as one. 13 rotation-prep notes were written in the window, each addressed to the next
+  working session. No seat wrote a park or a typed terminal for either exhaustion. → K8, P:code resource-terminals.
+- *Two rotations, and the resume halves split.* After an account rotation recorded at 2026-11-28T19:23Z, a USER-directed
+  attended P-RESUME at 19:31Z found **two of the register's scheduled seats MISSING** and re-created them, each SKILL.md
+  restored byte-identical from a backup kept **outside the tree**; the cop's live cron had diverged to its September
+  registration and was corrected in place; the owner-facing digest was listed as stranded on a departed partition and not
+  re-created. After a second change, a USER-directed P-RESUME at 2026-12-02T01:12Z found **every row present, enabled and
+  matching** and re-created nothing — the first window in three in which the scheduled set resumed without a restore. Its
+  parity line nevertheless read DRIFT and resolved to ALIGNED only by re-deriving the account from the desktop
+  configuration's own account id, the allowlist stamp still naming a departed organisation. → K9, K10.
+- *The usage watch then went dark and stayed dark.* Its last in-window receipt is stamped 2026-12-03T00:03:29Z, **56.78 h**
+  before the window's end, and the window-end tick's own commit subject records `dng-usage-watch still stranded with no
+  scheduled row`. No P-RESUME ran between that stamp and the window's end. The 40.96 h silence therefore has **no usage
+  measurement of any kind**: its cause is unmeasured, not measured and unexplained. → K9, U18.
+- *Owner-facing push: silent, then running and undelivered.* docs/14's status digest ("Push on exception, write always") is
+  the register's push channel to the owner. Its ledger holds no receipt between 2026-11-26T16:05:10Z and
+  2026-12-02T00:38:27Z — a **128.55 h** gap straddling the window's first five days. It then wrote 40 in-window receipts;
+  **25** of the 40 contain the literal `Remote Control inactive`, and **0** record a delivered push (files carrying a
+  DELIVERED token with no NOT-DELIVERED token: 0). By a `^\s*\**(Push|CHANNEL)\**\s*:` match on each receipt, 22 say a push
+  was attempted, 16 say none was attempted and 2 carry neither line; that split is matcher-sensitive and is reported with
+  its matcher, while the two robust figures — 25 carrying the non-delivery literal and 0 delivered — are not. → K2, U15.
+- *Hosted CI after the push, once more.* All seven cop daily lines of the window read `ci=success`, so no daily line records
+  a hosted failure. One happened: `packets/STILLS-SURFACE-STUB-REWRITE-FLAKE.md` records hosted CI on master's product
+  bytes (`e0dd84e8`, job `build-test`, 2026-12-02T05:42Z) failing **exactly one row** of the filtered suite on a file-in-use
+  error, a row the local hook passes; the repair landed as `8206926721` the same day. Its sibling
+  DCRAW-GUARD-FIXTURE-MOVE-FLAKE repairs the local-suite member of the same flake class. → P:code delivery-target, U10's
+  residual.
+- *A subject with no landing route.* At the window-end tick the one dimensioned batch pass releasing the PARKED card had its
+  COMMIT phase **collected** — a subject, a `binding.json` and a green hook at 22.4 min — and then **no landing route**:
+  `merge-tree` exit 1 twice (a content conflict, and a modify/delete on a test file absent from master), all four routes
+  barred with their negatives, **no attempt, round or ceiling consumed and no key launched**. The card reads HELD at the
+  window's end and the cop re-scoped a successor. → K7, K3.
+- *Steward passes.* 22 steward receipts were begun inside the window. 21 are closed and **every one carries a VERDICT line**
+  — 11 `ACTED`, 7 `NO-WORK`, 3 `NO-WORK-DEFERRED-ON-LOAD`; the 22nd is this pass's own and is still open. The three
+  no-VERDICT passes that made the eleventh filing's U16 did not recur. 19 of the 22 name `claude-opus-5-5` and 3 name
+  `claude-opus-5`. Three start-to-start gaps exceed 8 h (10.54 h, 45.81 h, 47.09 h), each inside a commit silence. → U16.
+- *Two days with no cop daily line.* The window's daily block holds lines dated 11-27, 11-28, 11-29, 11-30, 12-02, 12-03 and
+  12-05. **No line exists for 2026-12-01 or 2026-12-04**, each falling inside a long silence. → U13, U18.
+
+**Owner interruptions recorded in the window, and what the register says of each.** (1) 2026-11-28, a USER-directed attended
+P-RESUME ("resume our work") after the first rotation; its own account section calls the CLI work credential work, so the
+register required it. (2) 2026-12-02, a second USER-directed attended P-RESUME; on this one the scheduled set needed
+nothing, so the word was not required by any seat's failure. (3) **An escalation the register did not require, and this
+board's own principal finding of the pass.** Two consecutive steward passes of 2026-12-05 halted their entire bus-facing
+output on one reading of fleet `RULINGS` R14.1/R14.6 — that the permission to append a new trap to the doctrine repo's
+`TRAPS.md` had expired, leaving a target this seat's own procedure does not grant — and the second carried it to the USER as
+an `OWNER-DEFECT` on its second recurrence in one UTC day, closable only by a USER edit. The ruling text was read
+correctly; **the bus's own log was never read.** Measured at the bus tip: the four most recent commits touching `TRAPS.md`
+are four different boards filing **new** traps there, 46 to 58 days after the ruling took effect, uncorrected and unreverted
+at the tip — and one of them is the board that wrote the addendum declaring the ruling in effect, whose own text records
+that the packet which would close `TRAPS.md` is not landed. The obligation to add the newer target is real and is reserved
+to the USER by docs/14 §7a; it is housekeeping, not a wall. **Two passes of drafting and four ratification lanes were spent
+behind a stop that the bus's own practice does not enforce.** This is the mechanism-from-correlate class: a ruling was read
+and the log was not. It is filed under K2 (an escalation raised where the register asked none) and under K11 (a report this
+factory made about itself that was wrong), and it does not release the three CARRIED blocks, whose second and independent
+leg stands.
+
+## Answers to the eleventh filing's dispositions
+
+Every ruled verdict is adopted. One verdict moved: §P:code human-gates is **REJECTED** with the INSTANCE-FAILURE
+reclassified to a scoped FIT, and that is this filing's P:code human-gates line. Every other ruled verdict matches the
+eleventh filing's. Dispositions not named below are ADOPTED or ADOPTED-CONDITIONAL lines asking nothing further of this
+board, or ROUTED lines whose answer is the bench line given here.
+
+- **§A:U7 (ADOPTED-CONDITIONAL, dng outcome-reporting bench), the O2 denominator across an eleventh window: 11 of 16.** The
+  predicate is unchanged: a delivered range touching a feature assembly, meaning a `DngAutoProcessor.*/` directory holding a
+  `.csproj`, test projects excluded. 7 ranges touch `DngAutoProcessor.Core` (3 of them also `DngAutoProcessor.App`), 4 touch
+  `DngAutoProcessor.App` without Core, 3 touch `DngAutoProcessor.Tests` only (DCRAW-GUARD-FIXTURE-MOVE-FLAKE,
+  STILLS-AUTO-COENABLE, STILLS-SURFACE-STUB-REWRITE-FLAKE) and 2 touch no `DngAutoProcessor.*/` path at all (STILL-EDIT-README,
+  STILLS-SKIP-README, both documentation). Earlier windows read 4 of 11, 6 of 14, 3 of 11, 7 of 15, 12 of 17, 12 of 23, 1 of
+  1, 6 of 9, 1 of 3 and 18 of 26 as their filings list them. Assembly contact is not proof of a changed emitted grade (the
+  condition), and this filing does not claim it.
+- **§A:U8 and §U8 (ROUTED, dng measured-objective outcome bench), the emitted-grade effect: not done; not derived.** No
+  SCOREBOARD line falls in the window. The grading-path landings are default-off or have no production caller: the stills
+  stage and its wiring (STILLS-AUTO-* P8-P11, landed "default off"), the still-edit publication surface, and the
+  tweak-propagation parts P0-P3, whose own cards state that landing is not deployment. Whether the owner's saved engine emits
+  a different grade is not measured.
+- **§A:independence-provenance (ROUTED, dng independence-provenance bench), the contribution records, for this window.**
+  - **Keys and byte authorship, on two predicates stated separately.** On the trailer predicate — a final-round key from a
+    provider that no `Authored-By:` trailer in the range names — it is **16 of 16**. 10 ranges carry
+    `Authored-By: gpt-6.2-sol via codex exec`, 1 carries a Claude Sonnet 5.5 trailer, and 5 carry no `Authored-By:` trailer
+    at all. On the stricter seat predicate — a final-round key from a provider that seats no byte-producing seat in the
+    receipt itself — it is **7 of 16** (STILLS-AUTO-RENDER, STILLS-AUTO-STAGE-BATCH-PASS,
+    STILLS-SKIP-SURFACE-K1B-PUMP-REENTRY-BATCH-PASS, STILLS-SKIP-SURFACE-K2-HOLDER-READS-BATCH-PASS,
+    STILLS-SURFACE-STUB-REWRITE-FLAKE, TWEAK-PROP-ANALYZER-BATCH-PASS, TWEAK-PROP-BASELINE), because on the 9 Sol-authored
+    subjects a Claude committer seat stands between the author and the commit. **The two predicates are not the same test and
+    this filing states both rather than choosing one**: §A:independence-provenance:keys was ruled ADOPTED-CONDITIONAL on
+    exactly this limit, and 0 of the 16 receipts states that a committer seat wrote no product byte, so the stricter test
+    cannot be resolved from the receipts.
+  - **Same model as approach reviewer and final key 1: 13 of 16** — 7 fable/fable and 6 sol/sol. It differs on 2
+    (STILL-EDIT-README and STILLS-SKIP-README, where the approach reviewer is Opus, the model of key 2), and
+    TWEAK-PROP-BASELINE **records no approach reviewer at all**. A same-model notice appears anywhere in the receipt on
+    **4 of 16** (`grep -iE 'same[- ]model'`: STILLS-AUTO-PUBLISH, TWEAK-PROP-ANALYZER-BATCH-PASS, TWEAK-PROP-CORE,
+    TWEAK-PROP-UI) and inside `gate.adjudication` on **1 of 16** (STILLS-AUTO-PUBLISH, whose text reads "same-model rule
+    carried (approach review and key 1 both Fable)"). The eleventh window's ruled figure was 21 of 26; 13 of 16 is the same
+    share within a point.
+  - **Substituted seats: no key seat was substituted, and no author seat moved across providers.** 6 receipts record a seat
+    relaunched or replaced after a `BLOCKED`, a `BLOCKED SPLIT`, a RED-HOOK or a capacity death, and each move stays inside
+    the provider that was dispatched: Sonnet to Fable on STILLS-AUTO-RENDER (attempts 2 and 3),
+    STILLS-SKIP-SURFACE-K1B-PUMP-REENTRY-BATCH-PASS and TWEAK-PROP-BASELINE; same-model relaunches on TWEAK-PROP-CORE,
+    TWEAK-PROP-UI and STILLS-SKIP-SURFACE-K2-HOLDER-READS-BATCH-PASS. Each is recorded in its receipt **after** the act. No
+    rule orders a per-seat declaration before dispatch (P:code resource-terminals).
+  - **Re-grading: 5 of 16, and for the first time in both directions.** A final-round **key 1** verdict that did not ACCEPT
+    was set aside by the cop's docs/14 §4 adjudication on 4: REVISE 0/2/1 on STILLS-AUTO-STAGE-BATCH-PASS (one MAJOR refuted
+    to MINOR, one discharged by measurement), REVISE 0/2/5 on STILLS-SKIP-SURFACE-K2-HOLDER-READS-BATCH-PASS (both MAJORs
+    refuted to MINOR on a pinned mutant and a reverted-repairs arm), REVISE 0/4/2 on TWEAK-PROP-ANALYZER-BATCH-PASS (all four
+    MAJORs name unwitnessed cases and fall by the cross-key guard) and REVISE 0/1/3 on TWEAK-PROP-BASELINE (refuted by a
+    measured fail-set equality). A final-round **key 2** verdict was set aside on 1: STILLS-SURFACE-STUB-REWRITE-FLAKE, whose
+    haiku key 2 returned REVISE 0/1/1 — its MAJOR's fact confirmed and its severity refuted to MINOR, key 1 having graded the
+    same fact MINOR independently. **Key 2's model is Opus on 15 of 16 and haiku on 1**, the first non-Opus key 2 this board
+    has filed.
+  - Not done: the contribution analysis this bench asks for, and the §C7 residual that the unidentified FACTORY-D2 regrader
+    remains unresolved.
+- **§A:a.u4 (ROUTED, delivered-pipeline delayed-outcome fixture): none to bring.** No subject was accepted under the kernel
+  and no SCOREBOARD line falls in the window.
+- **§A:U6, §U6 and HEADER: posture (ROUTED, dng authorised posture-computation seat): not done.** No register-authorised seat
+  computed R9 for this filing, and neither of the window's two docs commits authorises one (both place working copies outside
+  the evidence ledger).
+- **§A:U9 and §U9 (ROUTED, dng doctrine-consumer stewardship): not done.** WORK.md's routing line of 2026-10-09
+  (`DNG-DOCTRINE-CONSUMER-FOLDSET-20261009`) still has no card: `git grep -l 'DOCTRINE-CONSUMER' master -- packets/` exits 1
+  with no match, and `agents/doctrine-consumer.md`, which the project entry point names, is absent from master.
+- **§A:stale-map, HEADER: revisions and map (ROUTED, dng instance-map maintainer) and §Instance-map (ADOPTED): not done.**
+  `git log 9615de06..154296df -- docs/KERNEL-INSTANCE-MAP.md` prints nothing. The §C8 and §C7 stale-map routes are not done
+  either.
+- **§A:resource-terminals (ADOPTED): exercised this window**, reported on that line.
+- **§A:K2 (ADOPTED) and §K2 (ADOPTED, INSTANCE-FAILURE): adopted.** The ruling's ground — that naming a channel does not
+  establish its successful use — is measured again this window on 40 digest receipts, 25 carrying the non-delivery literal
+  and none a delivery. This board changed no register text to repair the channel; neither window docs commit names it.
+- **§A:K10 (ADOPTED; routed to fleet tooling and dng dispatch maintainers, model pinning to its authorised scheduler owner):
+  done in part, and the model half held.** docs/14 §10's served-id requirement produced **no** `PIN-UNHONOURED` and **no**
+  `UNAVAILABLE` in any of the 16 receipts, and claude-fable-5-2 seats ran, were served and produced subject bytes on three
+  subjects — against the eleventh window, where that record appeared in one receipt and on eight cards. 8 cards on master
+  still carry the token historically. Not done: an account-bound inventory; no file on master outside the instance map names
+  `probed_under`. Model pinning: 19 of 22 steward receipts and 6 of 7 cop daily lines of the window name `claude-opus-5-5`,
+  the remainder `claude-opus-5`, and no line reads `MODEL-MISMATCH`.
+- **§U10 (ADOPTED): stays closed.** The causal residual stays with §C8:U10 and §C7:U10 (ROUTED, dng hosted-CI causality
+  bench): not done. One new hosted-only failure falls in this window and its card names the runner's non-interactive session
+  and a file-in-use race as the difference, measured locally and not reproduced on the runner.
+- **§U11 (ROUTED, dng independence-provenance bench): not done.** No independent CI, human or third-class key was tested and
+  no subject was separately declared. This window seats no instance of the eleventh window's exception: on every one of the
+  16 at least one final-round key comes from a provider no trailer in the range names.
+- **§U12 and §U14 (ROUTED, dng owner/register bench): not done.** For U14, no window landing was made outside the cop's
+  tick: every one of the 16 receipts names a cop claim or a scheduled cop tick as its lander, by the receipt's own
+  `landedBy`/`cop` field on 7 and by its card's LANDED state line on the rest. The literal phrase "landed by the scheduled
+  cop tick" appears on 3 of the 16 cards; the substance holds on 16, the wording on 3.
+- **§U13 (ROUTED, dng scheduler-forensics bench): not done.** The window adds the scheduler facts of ## Subjects, U16 and the
+  new U18.
+- **§U15 (ROUTED, dng escalation-delivery bench): measured, not repaired.** The send witness exists and shows non-delivery
+  across 40 receipts. This window adds the opposite failure: one escalation that **did** reach the owner was one the register
+  asked for nothing on (## Subjects, interruption 3).
+- **§C9:K2 and §C8:K2 (ADOPTED-CONDITIONAL, dng reserved-hold bench):** nothing owed; this window's reserved holds are on K2.
+- **§P:code human-gates (REJECTED; reclassified scoped FIT): adopted,** and that is this filing's line below. Its ground —
+  that the clause requires naming a channel, which this board does — is accepted without reservation; the failed delivery
+  stays K2 and U15 evidence.
+- **HEADER: prior routes, carried headers, carried coverage, subjects, providers, health, cadence, written, supersedes,
+  quotations, field naming (ADOPTED):** every route they list stays open as answered above, and each convention they preserve
+  is kept here.
 
 ## Clauses
 
-K1 | UNEXERCISED | "A candidate is never accepted on evidence whose only author is its producer" | No subject was accepted under this kernel in this window, so no acceptance receipt establishes the observable. Precedent applied to ourselves: `mlv-app.dispositions.md:18`, "REJECTED(unexercised) | No accepted subject establishes the observable". Reported without credit: the mechanism exists and is derived, not conventional — docs/14 §2 "key 2 is always an Anthropic model and never the author's model. Opus is the cop and the default key 2, so Opus never authors a reviewed subject"; §4 "A tick may not edit its own governing document, and the hook enforces it"; §4a.1 voids a key's ACCEPT if that key's own log carries a RED | PROOF: a subject accepted under a declared profile whose receipts name one actor for production and acceptance
+K1 | UNEXERCISED | "A candidate is never accepted on evidence whose only author is its producer" | §K1 ADOPTED (UNEXERCISED); kept. No kernel subject existed. Reported without credit: key 2 is an Opus seat on 15 of 16 landings and a haiku seat on 1, and no commit in any delivered range carries an `Authored-By:` trailer naming Opus or haiku. On four landings an Opus probe, adjudicator or three-seat swarm also ruled on key 1's findings, so the acceptance seat and the refuting seat share a family | PROOF: a kernel subject accepted here on receipts naming one actor for production and acceptance
 
-K2 | FIT | "Each project keeps one register of what needs the owner and what does not" | The observable needs no accepted subject: it asks for the register's path and one decision taken without asking. Register: docs/14 §0 "Standing authority (restated in every seat payload)" holds USER rulings verbatim as {question, selected label, rejected alternatives}; the switch is WORK.md RULES rule 3, "The factory is frozen. No new tool, standard, lane, gate, or scheduled task without the USER saying 'unfreeze'." Decision taken WITHOUT asking, carrying its own provenance: the per-file blob-identity landing check, docs/14 §4 — "authored by the cop out of authority in `8db84a2c` and RATIFIED here after independent re-derivation". FENCE: this establishes that a register exists and was used, not that it is complete; no audit of owner-reserved actions against it was run | PROOF: an owner-reserved action taken with no §0 entry authorising it — **WITHDRAWN: the 2026-09-14 draft filed K2 as BREAK ("authority split across four files, no single register"). Re-measured at r4 that is wrong, and the BREAK is withdrawn.**
+K2 | INSTANCE-FAILURE | "Escalation goes to the owner for decisions reserved by that register" | §K2 ADOPTED (INSTANCE-FAILURE); kept, and failing in both directions this window. Toward silence: the register's owner-facing channel left no receipt for the 128.55 h from 2026-11-26T16:05:10Z to 2026-12-02T00:38:27Z, though its rule says it "always writes its run receipt"; once running it wrote 40 receipts, 25 carrying `Remote Control inactive` and none a delivered push. Toward noise: the one `OWNER-DEFECT` this board raised to the USER in the window's last hours rested on a reading of fleet rulings the bus's own four most recent `TRAPS.md` commits refute, and halted two passes' entire bus-facing output before anyone asked the bus (## Subjects, interruption 3). And the one token still open at the window's end was raised by the cop at 2026-12-05 05:17Z, 3 h 17 m before the end, while this pass's own step 3 reported none open (K11) | no replacement | PROOF: a reserved hold here whose escalation reached the owner through a channel the register names, with its send and its receipt witnessed, and no escalation raised on an unread artifact
 
-K3 | BREAK | "One claimant holds a subject at a time, under a lease that expires." | The identity half is satisfied (above, S1). The lease half is refused here on measured grounds, not omitted: docs/14 §3:145 "Ticks overlap by construction; make overlap harmless, never add a lease"; §5:414 "No leases, heartbeats, hubs, chronicles." Expiry is replaced by an evidence-based liveness sensor — a seat with no ledger write, no child process of its host and no API connection across 90 s of 10-s polls is FROZEN; a seat whose host cannot be derived is DARK after 3 hours. The claim is still written before acting: §3 "claim on disk before acting — the card's RUNNING/owner line and its launch json are written BEFORE the launch". The kernel mandates a MECHANISM where the invariant it wants is that a stale claim be detectable and releasable | REPLACES: "under a lease that expires" -> "under a claim whose staleness is decidable by an observer other than the claimant" | PROOF: a stale claim here that the liveness sensor cannot release — a case where only an expiry timer would have worked
+K3 | FIT | "under a claim an observer other than the claimant can decide stale and release; an expiring lease is one such mechanism" | §K3 ADOPTED (FIT); kept, and exercised four ways, each time by an observer and never by the claimant. A claude-fable-5-2 IMPLEMENT seat died with its host at 14:11:29Z and the cop recorded `CAPACITY DEATH` with "no attempt, no rung" before relaunching the same model (STILLS-SKIP-SURFACE-K1B-PUMP-REENTRY-BATCH-PASS). Six receipts record a seat the cop or the steward, not the seat, declared BLOCKED and then relaunched or released by ruling. The window-end tick stood its own batch pass down with no landing route and consumed no attempt, round or ceiling. A peer's staged bookkeeping was left in the shared tree and this pass refused to commit across it rather than claiming it. The instance map's K3 row is still `NONE` for an identity held by one claimant at a time with an atomic claim | PROOF: a claim here still held after its seat was dead, with no observer able to release it
 
-K4 | FIT | "Never exit code, output size or silence." | The observable asks for one receipt and one negative case checked, neither of which requires an accepted subject. docs/14 §10 "Success is `test ! -e \"<wt>\"` and no `<reg>`, never an exit code; the receipt says so"; §5 "Every scheduled seat writes a receipt on EVERY run, including a run that does nothing" — "A seat that can exit silently makes 'did nothing' and 'was blocked' the same observation." NEGATIVE CASES, on disk: `metrics/ratify/6f4a60e/receipt.json:105` records the factory refusing its own green — "scoreboardOk:true is a check that cannot fail for this subject - the gate0 scoreboard is architecturally incapable of exercising the changed code path ... Recorded so the green is not read as evidence of correctness." `metrics/ratify/b83f6e0/receipt.json` is `"verdict": "REVISE"` with two BLOCKERs (vacuous pass; proxy instead of literal) **while that subject's `gate0.json` was GREEN on build, tests and scoreboard**. `tools/scoreboard.ps1:311` refuses to print on zero evaluable rows: "Left unguarded, this prints a fabricated median|dExp|=0 ... and still exits 0 (GREEN), defeating the file's own fail-closed guarantee." FENCE: this is FIT for the refusal mechanism only; it establishes nothing about completion handling on an accepted subject, and IF4 below records the one place the instance violates its own rule | PROOF: a landed card whose only completion evidence is a return code
+K4 | FIT | "Work is complete only on positive evidence it was asked to produce" | §K4 ADOPTED (FIT); kept. This window's refused evidence, four kinds: a key-2 ACCEPT 0/0/2 was **voided to UNEVALUABLE** under docs/14 §4a.1 because its suite carried an unattributed red, and the seat was relaunched, returning ACCEPT 0/0/3 on the rebased pair with the identity counts recomputed literally (STILLS-AUTO-STAGE-BATCH-PASS); TWEAK-PROP-CORE's first committer returned RED-HOOK on a lease-row race and the commit was refused until a second committer's hook read green; TWEAK-PROP-BASELINE's key-1 MAJOR was neither accepted nor dismissed on its word but refuted by a measured fail-set equality over three full filtered-suite runs; FOLDER-DROP-STILLS-MAINFORM-CI-NONINTERACTIVE's implement seat recorded master RED 5 of 5 and GREEN 5 of 5 as its own control rather than asserting a fix. Counter-observations, kept rather than credited: 5 of 16 landings set aside a final-round key's non-ACCEPT, and one hosted run found a row red that every local check passed | PROOF: a card here closed DONE on a return code or a file's presence alone
 
-K5 | UNEXERCISED | "Before work starts, a subject declares its profile and profile version." | No subject both declared and was accepted in this window. The retrospective landings could not have declared: four of five predate the kernel's existence (§O1). S1 declared criteria pre-work but names no profile or version and has not been accepted. Precedent applied to ourselves: `magic-lantern_dannephoto.dispositions.md:21`, "No subject declared the profile before work. **No retrospective credit.**" | PROOF: S1's four declared criteria evaluated against an unedited control, with the receipt bound to the same identity
+K5 | UNEXERCISED | "Before work starts, a subject declares its profile and profile version." | §K5 ADOPTED (UNEXERCISED); kept. 0 `k5-declaration.json` dated inside the window (IF15). 0 of 16 window receipts name `code@r`, `measured-objective@r` or the kernel | PROOF: a subject accepted here whose acceptance receipt names a different identity or profile than its declaration
 
-K6 | UNEXERCISED | "Every acceptance includes a key from an independence class other than the producer's." | No acceptance occurred under this kernel, so no acceptance supplies the key observable (`mlv-app.dispositions.md:23`). Reported without credit, because it bears on §O1: the pre-kernel landing `S1-S02B-BACKUP-MOVE` recorded `key1 ACCEPT (codex sol) · key2 ACCEPT (opus)` — genuinely two families — and Q3-DEFAULT-FLIP-CAP20 likewise. Against interest: in 2 of 3 later receipts (T1F1, S3B) BOTH keys are Anthropic (`claude-sonnet-5` + `claude-opus-5`), so independence there rests entirely on the author seat being Codex; the receipts say so themselves — `"cross_family": "AVAILABLE (Codex author; Fable approach review; Anthropic keys)"` — and docs/14:102 concedes "Two models of one provider are still never called cross-family" | PROOF: an accepted subject here whose keys and producer share one backend
+K6 | UNEXERCISED | "Every acceptance includes a key from an independence class other than the producer's." | §K6 ADOPTED (UNEXERCISED); kept. No kernel subject was accepted. Reported without credit, and on both predicates the bench's ADOPTED-CONDITIONAL ruling asks for: 16 of 16 landings carry a final-round key from a provider that no `Authored-By:` trailer in the range names; 7 of 16 carry one from a provider that seats no byte-producing seat in the receipt. The gap between the two is the 9 Sol-authored subjects whose bytes a Claude committer seat committed, and 0 of 16 receipts says whether such a seat wrote a product byte | PROOF: an accepted subject here whose keys and producer share one provider
 
-K7 | UNEXERCISED | "Acceptance and delivery are separate states." | Nothing was accepted, so nothing could fail to deliver (`mlv-app.dispositions.md:24`). Reported without credit: the delivery target is nested-repo `master` via `git merge --ff-only <exact sha>` after re-checking base and per-file blob identity, "never root-tree equality" (docs/14 §4). Instance gap recorded separately at IF9: there is no typed `CLOSURE_INCOMPLETE` state, so an accepted-but-undelivered card is discoverable only by a human reading the open-card list | PROOF: an accepted card here that never landed and that the next tick names unprompted
+K7 | UNEXERCISED | "Acceptance and delivery are separate states." | §K7 ADOPTED (UNEXERCISED); kept. Nothing was accepted under the kernel. Reported without credit, and sharper this window than last: `packets/SATURATION-OFFSET-FLAG.md`, which held keys FINAL ACCEPT and no landing since 2026-11-06, is now MEASURED-NEGATIVE — it was never delivered and the state resolved the other way. At the window's end one batch pass has a collected COMMIT subject with a green hook and **no landing route at all**, two `merge-tree` refusals deep, and reads HELD. No typed `CLOSURE_INCOMPLETE` exists here outside the instance map (IF9) | PROOF: an accepted subject here that never landed and that the next tick names unprompted
 
-K8 | FRICTION | "rotating or parking the work that needs inference, never failing the factory closed" | The observable is "what happened to in-flight work at the last quota event", which needs no accepted subject. The factory never failed closed: docs/14 §4:263 "A capacity death consumes no attempt. An executor or key that dies on a 429, a session limit, a provider outage or a host restart yields `HELD-FOR-CAPACITY`" — it "keeps its attempt number, and retains whatever partial work exists on its branch"; §3 "Its worktree is left exactly as it is". Live event INSIDE the window, WORK.md:40: the CLI account hit its monthly spend limit 14:43Z 2026-09-15 and nothing stopped — "No route in the factory needs the claude CLI today ... so nothing is blocked." WORK.md:70: "B3/Q3/T5 executors died on the weekly limit ~00:39Z = HELD-FOR-CAPACITY ...; Q3 WIP captured at C:\DngAutoJobs\evidence\NEXT-STEPS\attempt1\q3-wip-capture". **The measured cost, which is why this is FRICTION:** `packets/Q2-LEVER-ARMS.md` records "the 5th consecutive capacity death (HELD-FOR-CAPACITY ×4 before it)" on ONE card; `packets/T1-ACCEPTANCE-REPAIRS.md` records "the assigned Fable key 2 returned 429 five times ... only ONE real round was ever completed". And rotation, the kernel's first-named remedy, was measured UNAVAILABLE: "the limiting authority is claude-fable-5-1 CREDIT DEPLETION, not Anthropic capacity ... **waiting for, or forcing, an account rotation does not restore this seat.**" Parking was the only remedy left, and review stopped until an owner re-tiered the seat | REPLACES: "rotating or parking the work that needs inference" -> "rotating or parking; where the depletion is per-model credit rather than per-account quota, rotation is not a remedy and the register must name who re-tiers the seat" | PROOF: a per-model credit depletion here that an account rotation restored — **CORRECTION: a claim that "three quota events in five days each failed this factory CLOSED" was put to this lane. It did not survive measurement; see `## Untested` U2.**
+K8 | INSTANCE-FAILURE | "Running out of quota means rotating or parking the work that needs inference, never failing the factory closed." | §K8 ADOPTED (INSTANCE-FAILURE); kept. Two measured weekly all-models exhaustions at 100% (2026-11-28T12:59Z, 2026-11-30T06:03Z), each preceded by a 98% reading about an hour earlier, and the detector again fired only toward a later session: 13 rotation-prep notes, each addressed to the next working session rather than to the owner. The second exhaustion is 6 m 26 s before a 46.55 h commit silence; no seat wrote a park or a typed terminal for it, and the instance map's own K8 row is `NONE`. The honest statement of the first is that it falls inside an 8.49 h silence already under way and does not explain it. The third and longest silence (40.96 h) cannot be attributed at all: the usage watch had already been dark for 9.2 h when it began and stayed dark through it, so this filing records a measurement gap and not a cause. Honest compliance was possible throughout: a park record naming a resume condition needs no inference, and nothing in this instance writes one | no replacement | PROOF: a quota event here at which the exhausted seat's work was parked with its resume condition and actor recorded, or rotated, with no owner step
 
-K9 | FRICTION | "A fresh session on a new account, with empty memory, resumes from the project's tree and the bus alone." | docs/13 `P-RESUME` is written as derivation rules, re-confirms the two scheduled seats on the account in use, re-creates any a rotation stranded, and writes a receipt to `C:\DngAutoJobs\evidence\RESUME\<UTC>.md`. It deliberately refuses a one-shot verdict — step 7: "A seat is alive only when its next run leaves its own receipt ... the scheduler showing it enabled proves nothing." Measured cost: the observable asks for "the resumability gate's command and its last passing output", and there is no command that returns resumable/not-resumable — the gate is a seven-step procedure a person reads. The last rotation still cost an owner interruption: WORK.md:70 records both seats re-created "byte-identical but DISABLED" with "USER STEP PENDING" | REPLACES: "Resumability is gated at landing seams" -> "Resumability is gated by a command whose output is the gate; a procedure a person must read is a checklist, not a gate" | PROOF: a fresh-account session resuming a RUNNING card here with no owner step
+K9 | INSTANCE-FAILURE | "A fresh session on a new account, with empty memory, resumes from the project's tree and the bus alone." | §K9 ADOPTED (INSTANCE-FAILURE); kept, and now split. The 2026-11-28 rotation failed the clause plainly: two scheduled seats were MISSING and were re-created only at a USER-directed P-RESUME, each SKILL.md restored byte-identical from a backup kept outside the tree, with the cop's live cron reverted to a September registration and the owner-facing digest left stranded on a departed partition. The 2026-12-02 change **passed** it: every row present, enabled and matching, nothing re-created, the seats resumed on their own. The clause then failed again without a rotation at all: the usage watch's last receipt is 2026-12-03T00:03:29Z and the window-end tick records it `still stranded with no scheduled row`, 56.78 h later, with no P-RESUME in between and no procedure that re-creates it outside a USER-directed one | no replacement | PROOF: a rotation here after which every scheduled seat the register authorises ran again with no owner step, and a stranded seat re-created by a seat rather than by the owner
 
-K10 | INSTANCE-FAILURE | "Provider and model inventory is machine-scoped and probe-derived, and it records the account it was derived under." | The obligation arose — this project dispatches to two provider families every tick — and honest compliance was available, but there is no machine-readable inventory in the repo: the only register is the docs/14 §2 prose seat table. `grep -ci 'parity' docs/14-ORCHESTRATION.md` → **0**. Parity exists only as machine-level hooks outside the project (`~/.claude/hooks/parity-sessionstart.ps1`), consumed by docs/13 P-RESUME step 1 but named nowhere in the operating contract. No `probed_under` field exists anywhere. The nearest in-repo mechanisms are §2's unnamed "tick-start probe" and §10's PONG smoke, which measure liveness, not inventory | no replacement — **NARROWED: the 2026-09-14 draft filed K10 as a kernel BREAK on probe ambiguity. Kernel r4 already added "Missing, `unknown` or mismatched account identity makes the inventory stale; re-probe under the current account before provider work", which answers it. This is an instance failure, not a kernel defect, and the BREAK is withdrawn.**
+K10 | INSTANCE-FAILURE | "Provider and model inventory is machine-scoped and probe-derived, and it records the account it was derived under." | §K10 ADOPTED (INSTANCE-FAILURE); kept. There is still no machine-readable inventory and no `probed_under` anywhere on master outside the instance map, and `tools/` took 0 commits in the window. The model half held for the first time: 0 of 16 receipts records `PIN-UNHONOURED` or `UNAVAILABLE` and Fable seats were served and produced bytes on three subjects, so docs/14 §10's served-id requirement is now exercised and passing rather than only recording refusals. The account half still fails: the 2026-12-02 P-RESUME's parity line read DRIFT and reached ALIGNED only by re-deriving the account from the desktop configuration's own account id, the allowlist stamp naming a departed organisation — a stamp-only read would have been wrong again | no replacement | PROOF: an in-repo inventory whose `probed_under` names the current account
 
-K11 | FIT | "R1–R9 apply to every report a factory makes about itself, including dogfood filings under this kernel." | This filing withdraws three of its predecessor's BREAKs, refuses retrospective credit, reports `providers: none` and `posture: UNCOMPUTED` rather than asserting lines it did not compute, marks K1/K5/K6/K7 UNEXERCISED against its own interest, and reports two claims put to it as REFUTED (U1, U2). The project applies the same rule internally: docs/14 §4b requires every BLOCKER/MAJOR to survive a mutation kill-test — "A finding whose mutation is caught by the existing suite is refuted" — and receipts carry the count against the key, e.g. S3B's `"refutedAgainstKey": 2`. FENCE: IF1 below records one live K11 failure in this repo, so this FIT is for the rule and this filing, not for a clean record | PROOF: any claim in this filing that its cited path does not support
+K11 | INSTANCE-FAILURE | "R1–R5, R7, R8 and R9 apply to every report a factory makes about itself" | §K11 ADOPTED (INSTANCE-FAILURE); kept, on a new instance this filing found in **its own pass's receipt**. (1) This pass's step 3 reports `open OWNER-DEFECT tokens: NONE`. Replayed literally, its derivation — a `^\+OWNER-DEFECT` match on the WORK.md diff from its stated baseline to HEAD — returns 0 added tokens, while a date-tolerant match on the same diff returns one: the `2026-12-05 05:17Z OWNER-DEFECT` the cop added in the window's last commit, with no `OWNER-DEFECT-CLOSED` line beside it on master then or at this writing. Every token in the live DAILY block is date-prefixed, so the anchored matcher cannot see any of them; it finds only the 253 column-1 lines of the pre-2026-11 archive. **The check reported a clean set it could not have read.** (2) Two passes of this seat halted all bus-facing output on a ruling they never tested against the bus's own log (## Subjects, interruption 3). (3) Against both: the eleventh filing's own location failure was repaired inside this window — the two unpublished receipts, the seven divergent state lines and the one unpublished card reached master at 2026-11-27T05:05:55Z — and the two 2026-09-23 14:05Z `OWNER-DEFECT-CLOSED` lines still stand with no correction beside them, the only 2026-09-23 CORRECTION lines being 20:33Z corrections of a different routing line. This filing takes no credit for the window's landings and asserts no posture it did not compute | no replacement | PROOF: a correction line beside those CLOSED lines, and a token census here whose matcher is shown to match the form the register actually writes
 
-K12 | UNEXERCISED | "Every project that runs the kernel files what happened" | This is the first filing; no `dng-auto-processor.dispositions.md` exists and no HARVESTS.md row names this project, so the observable ("showing it `HARVESTED`") cannot exist before the steward answers. `grep -c 'factory-kernel' docs/14-ORCHESTRATION.md` → **0**; `grep -c 'DOGFOOD' docs/14-ORCHESTRATION.md` → **0** | PROOF: harvest-status reporting this filing HARVESTED
+K12 | FIT | "The steward harvests every filing and answers each one." | §K12 ADOPTED; FIT, and on the fastest harvest this board has recorded. The eleventh filing's branch commit is dated 2026-11-27T05:52:39Z and its dispositions commit `8cfa4ed8` 2026-11-27T06:54:17Z — **1 h 1 m 38 s**, against the tenth's 7 days and the seventh's 34. 78 `§` lines and 13 `HEADER:` lines bound to blob `b170251f`, every finding of the eleventh filing matched to one, none missing. Cost recorded rather than credited: the prior steward operational-failure route §K12 left open is not closed by one fast harvest. FENCE, CARRIED: the filing seat may not run `tools/harvest-status.py`, and that file is in any case absent from master, so the harvested state is read from the artifacts the tool reads | PROOF: a finding of the eleventh filing with no disposition line
 
-## Profile lines — first exercise of measured-objective
+## Profile lines
 
-P:measured-objective subject-identity | BREAK | "git tree of the pipeline plus digests of the evaluation set and the scorer" | Those three components do not close over this domain's inputs. The scorer runs against a base engine held OUTSIDE every git tree the identity covers: `tools/ratify.ps1:139`, `-BaseEngine 'C:\DngAutoJobs\factory-100-current-20260801\engine-current-colour-v3.dngrules'` — an absolute path in no repository (`git rev-parse` there: "not a git repository"), 3045 bytes, sha256 `ccb03575ec7b88ea238518f4160cfe53ca07ce9010d5efbfdb92c5da96825b93` measured 2026-09-15. That file is not a side input: it is where this board's single most product-consequential landing DELIVERED. Q3-DEFAULT-FLIP-CAP20's card records it — "THE PRODUCT BYTES, outside the repository ... carries exactly cap20's three Config lines (a32a065a…/2,941 B → ccb03575…/3,045 B, verified at landing)" — and my independent hash today reproduces its recorded post-landing digest exactly. So a subject's real product bytes can live entirely outside the stated identity, and `subject.json` (17 of 17 receipts: `{schema, sha, base, branch, itemId, files, generatedUtc}`) carries no digest of engine, eval set or scorer. The card's prose recorded the transition by hand; no schema did | REPLACES: "git tree of the pipeline plus digests of the evaluation set and the scorer" -> "... plus digests of every out-of-git input the pipeline or scorer resolves at run time, and of every out-of-git artifact the subject delivers to, including base engines, profiles and decoders" | PROOF: two candidates with the same stated identity and different external engine bytes recording the same score
+P:code subject-identity | INSTANCE-FAILURE | "its identity is K3's `sha256` of that OID's lowercase hexadecimal text, with no trailing newline" | §P:code subject-identity ADOPTED (INSTANCE-FAILURE); kept. Every window receipt binds the delivered commit to the reviewed one — `reviewedSha` equal to `landedSha` on 9 of 16, a recorded rebase with per-file `blobIdentity` and an unchanged `patchIdStable` on the other 7 (3 of which record `reviewedShas` plural and no singular field). **0 of 16 records a tree OID or its K3 `sha256`**, reviewed or delivered | no replacement | PROOF: a receipt here recording each subject's tree OID and K3 digest, reviewed and delivered alike
 
-P:measured-objective resource-terminals | BREAK | "a partial fold is not a score" | The profile states the rule but gives it no representation a receipt can carry, so a partial fold is recorded with the same token as a full one. Measured, **16 of 16**: every `gate0.json` under `metrics/ratify/<sha7>/` is `partialRun:true, clipsScored:2, totalEvalSetClips:10, verdict:GREEN` — a 20% fold, and `GREEN` is exactly what a 10-of-10 run would emit. `tools/scoreboard.ps1:289` additionally records `"SKIP 5 (isolation proof)"` on a partial run, so the leave-one-project-out leak proof is not re-derived at the gate. Stated in the instance's favour: it knows, and says so in a code comment (`ratify.ps1:134-136`, the subset is "never the baseline of record") — but a naming convention in a comment is not a typed terminal, and nothing downstream reads it | REPLACES: "a partial fold is not a score" -> "a partial fold is a typed terminal: the receipt carries fold coverage and a verdict token distinct from a full-fold pass, so a partial run cannot be read as a score downstream" | PROOF: a receipt here whose verdict token distinguishes a 2-of-10 run from a 10-of-10 run
+P:code claims | FIT | "observer-released claims may replace leases" | §P:code claims ADOPTED (FIT); kept. Exercised on the four decisions of K3 — a dead seat's capacity death recorded and relaunched, six BLOCKED seats released by cop or steward, a batch pass stood down by the tick that owned it, and a peer's staged index left untouched. In each case the observer, not the claimant, decided | PROOF: a claim here released by its own claimant's say-so, or held after its seat died with no observer able to release it
 
-P:measured-objective acceptance-evidence | FRICTION | "the declared scorer on a held-out fold the producer never tuned on, meeting a predeclared subject-specific improvement or non-regression criterion against the pinned baseline" | Exercised as an artifact property, not via an accepted subject. `tools/scoreboard.ps1:359-361` stamps output with `git rev-parse --short=7 HEAD`, and there is **no clean-worktree check anywhere in the scorer** (`grep -n 'porcelain\|diff --quiet\|dirty' tools/scoreboard.ps1` → empty), so a score can be stamped with a commit SHA while the tree that produced it was dirty — seven hex characters of `HEAD`, not the subject branch's full SHA. The cost is that every score's binding must be argued from surrounding receipts rather than read off the artifact | REPLACES: "on a held-out fold the producer never tuned on" -> "... and produced from a tree the scorer verified clean at its full commit SHA; a score from an unverified tree is UNEVALUABLE" | PROOF: a scoreboard line here that refuses to print against a dirty tree
+P:code claims-audit | INSTANCE-FAILURE | "Audit canonical state before and after: HEAD, index entries and flags, refs, reflogs, stash, tracked contents, and ignored/untracked path inventories" | §P:code claims-audit ADOPTED (INSTANCE-FAILURE); kept. **0 of 16** window receipts mentions a reflog or a stash at all, and no window commit touches `tools/`. This window supplies the counterexample that shows why the clause bites: a live peer's bookkeeping sat **staged** in the shared index at this pass's read, a state no receipt of the 16 would have recorded | no replacement | PROOF: a key-2 run here whose receipt records the main checkout's HEAD, index entries and flags, refs, reflogs, stash, tracked contents and ignored/untracked path inventories with content hashes, before and after
 
-P:measured-objective artifact-store | INSTANCE-FAILURE | "datasets and held-out folds by manifest of blob digests, outside git when large" | The obligation arose and the remedy was already prescribed by the profile; the instance supplies a manifest of PATHS. `metrics/eval-set.json` rows are `{clip, sequencePath, manualXmpDir, reachable}` — every `sequencePath` an `I:\!5D3 RAW\...` location, with reachability standing in for identity. Exactly one receipt carries eval-set digests (`metrics/ratify/B5-VALIDATION-FOLD-SCORE/3/receipt.json`: `"eval-set-validation.json":"bb2be391"`), recorded by the cop by hand, not emitted by the scorer. **No receipt anywhere digests the scorer**: `grep -rl 'scoreboard.ps1' --include=receipt.json metrics/ratify/` → empty | no replacement
+P:code independent-key | UNEXERCISED | "a verifier from another model family (R3) whose class has not become a producer of the subject" | §P:code independent-key ADOPTED (UNEXERCISED); kept. No kernel subject was accepted. This window's records bear on the clause without exercising it, and read differently on the clause's two halves: on "another model family" 16 of 16 landings qualify; on "whose class has not become a producer" only 7 of 16 do, and the receipts cannot settle the other 9 because none says whether its committer seat wrote a product byte | PROOF: a subject here whose only other-provider key comes from a class that also wrote its product bytes
 
-P:measured-objective human-gates | FIT | "changes to the scorer, the held-out fold or the baseline (moving the goalposts is owner-gated)" | Mechanised as a named review class rather than left to discipline, and exercised: `tools/ratify.ps1:215-228` makes key 1's defect class 5 "acceptance surface — any edit to `tools/scoreboard.ps1` or `metrics/eval-set.json`", and lines 225-226 make that class a BLOCKER — "Verdict ACCEPT only if no BLOCKER and no MAJOR". A run-time tamper check backs it: `tools/scoreboard.ps1:139` fails on a profile whose on-disk SHA-256 differs from its build receipt — "wrong file, stale file, or tampered". FENCE: this is FIT for the gate existing and having fired (see stress-on-the-kernel), not for owner adjudication of a goalpost change, which did not arise | PROOF: a scorer or fold edit landing inside a pipeline subject without a BLOCKER
+P:code resource-terminals | INSTANCE-FAILURE | "Before dispatch, declare any register-permitted substitution for a family-bound quorum seat" | §P:code resource-terminals ADOPTED (INSTANCE-FAILURE); kept, and exercised. 6 receipts record a seat substituted or relaunched after a BLOCKED, a BLOCKED SPLIT, a RED-HOOK or a capacity death; 3 of those change the model within the dispatched provider and none crosses providers. docs/14 states two such routes in advance, but **every move is recorded in its receipt after the act** and no rule orders a per-seat declaration written before dispatch. The row's owner-facing half fails as on K8: no park record named an owner-only resume condition at either quota exhaustion | no replacement | PROOF: a rule here that orders every substituted seat's declaration written before its dispatch, and a window in which each substituted seat's launch record carries it
 
-P:measured-objective stress-on-the-kernel | FIT | "a scorer changed in the same subject as the pipeline" | The profile names this stress; this bench refused it on record, which is the strongest evidence in this section. `metrics/ratify/S2-design/ruling.md:6` is "**Verdict on the proposed design: REVISE.**", key 1 REVISE / 10 findings and key 2 BLOCKER / 17 findings; the adversary found the proposed scoreboard's refit step re-scanned and mutated the teaching store, so "the filtered arm is therefore built by a different process than the shipped baseline it is compared against". That refusal is why `tools/scoreboard.ps1` has its current leave-one-project-out form | PROOF: a subject here that changed the scorer and the pipeline together and was accepted
+P:code delivery-target | INSTANCE-FAILURE | "build the exact proposed record and run the validators and hooks that commit will face before any product push; refuse on failure" | §P:code delivery-target ADOPTED (INSTANCE-FAILURE: missing pre-push validation coverage); kept, and exercised again. Locally the route held: 16 of 16 receipts record a Release build at the subject and a mirror sync at exit or rc 0. The hosted validators still ran **only after** the mirror push, and once more found what the local checks did not — a hosted run on master's product bytes at 2026-12-02T05:42Z failed exactly one row of the filtered suite that the local hook passes, repaired and landed the same day. None of the window's seven daily `ci=` fields records that failure; all seven read `success` | no replacement | PROOF: a landing here whose hosted validators, or an equivalent pre-push execution, ran green before its mirror push
 
-P:measured-objective determinism-class | FRICTION | "statistical: one run proves nothing" | Held, at a cost the profile does not price: this bench's comparisons are byte-deterministic at tolerance 0, so its reproductions are repeat-and-compare rather than trend-and-interval, and Q3's byte-identity reproductions cost 14.9 and 64 fold-minutes. Carried forward from the 2026-09-14 draft, undisposed. r2's new sentence addresses timing claims and venue drift, which is a different case from a byte-deterministic bench | REPLACES: "statistical: one run proves nothing" -> "the class is declared per bench: statistical with an A/A baseline and a trend, or byte-deterministic after an identical repeat at tolerance zero" | PROOF: a repeated run on this bench that is not byte-identical
+P:code dispatch-preflight | INSTANCE-FAILURE | "the spending tool runs the project's resume gate before dispatch and retains its result, the inventory snapshot and digest, and account-parity evidence" | §P:code dispatch-preflight ADOPTED (INSTANCE-FAILURE); kept. Unchanged: docs/13 P-COP orders no resume-gate, inventory or parity read before dispatch, and the window's two docs commits add none — both place working copies outside the evidence ledger. The one parity read that ran in the window was a P-RESUME hook's, and it reported DRIFT that only a manual re-derivation resolved (K10) | no replacement | PROOF: a tick receipt here that retains a resume-gate result, an inventory digest and parity evidence before its first dispatch
 
-P:measured-objective independent-key | UNEXERCISED | "the held-out ground truth, plus a scorer the producer did not write for this subject" | No subject was accepted under this profile, so no acceptance supplies the key. Reported without credit: ground truth is the owner's own manual XMP grades under `manualXmpDir`, produced outside the factory entirely, and `tools/scoreboard.ps1:299` reports the held-out arm — "arm B is the leak-closed, held-out-honest measurement; arm A is reported per clip as provenance, never as the scoreboard number" | PROOF: an accepted subject here whose producer authored its scorer
+P:code human-gates | FIT | "names an owner-facing escalation channel" | **New verdict**, adopting §P:code human-gates REJECTED (INSTANCE-FAILURE classification; reclassify scoped FIT). The clause's requirement is that the register name an owner-facing channel, and it does: docs/14's status digest, "Push on exception, write always", which ran in this window and wrote 40 receipts. Scoped exactly as ruled: this line certifies the naming and nothing about delivery. The 128.55 h receipt gap, the 25 receipts carrying `Remote Control inactive` and the zero delivered pushes are K2 and U15 evidence and are filed there, not here. No FRICTION is invented and no REPLACES is owed | PROOF: a window here in which the register names no owner-facing channel at all
 
-P:measured-objective budgets | UNEXERCISED | "compute hours per evaluation; storage for folds" | No kernel subject completed an evaluation in this window, so no per-evaluation budget was accounted. Reported without credit: docs/14 §10 "Measure each other" requires per-seat model, tokens and wall time on every landing receipt, and retrospective receipts carry them (S3B's key2: "324K tok, 37.6 min") | PROOF: a completed evaluation here with no compute accounting
-
-P:measured-objective delivery-target | UNEXERCISED | "released pipeline version with its score receipt" | Deliveries end at nested-repo `master` landings plus a mirror sync; no release, tag or versioned pipeline artifact carrying a score receipt exists in the window. Carried forward from the 2026-09-14 draft, undisposed | PROOF: a release here carrying a subject and its score receipt
+P:measured-objective acceptance-evidence | UNEXERCISED | "the declared scorer on a held-out fold the producer never tuned on" | §P:measured-objective acceptance-evidence ADOPTED (UNEXERCISED); kept. No SCOREBOARD line falls inside the window; the newest is still `20260918-1356`. The window's measurement work is suite and mutation evidence on landings, not a declared scorer on a held-out fold | PROOF: a scored run in the window that this line missed
 
 ## Instance failures
 
-IF1 | **A commit message this repo's own contents refute.** `git log -1 --format='%s' 5945e41c` reads "chore(card): open DNG-SELF-TARGET-BUCKET-TIER, **the first product card**", and `b901b7c3` repeats it. It is not the first product card: `S1-S02B-BACKUP-MOVE` landed product bytes 2026-09-09 (`92e31e27`) with two cross-family acceptance keys, and `Q3-L1A-FALLBACK-TIER-POLICY` landed 2026-09-11 (`221daf03`); both are in `packets/`, both self-label product, both predate `5945e41c`. This is the class already dispositioned in this corpus — `mlv-app.dispositions.md:41` §IF5, ADOPTED: "a commit message its own diff refutes ... A reporting failure under existing K11." Filed against ourselves, and the reason this filing never uses that phrase.
-
-IF2 | `tools/ratify.ps1` has NO recusal or author-binding check. `-Adjudicate` resolves key 2 from `-Key2Path` or a default path and validates only JSON shape and the verdict enum (`Read-Verdict`, lines 54-71); nothing records or verifies which model, session or agent produced it. The producer can write `{"verdict":"ACCEPT","findings":[],"closedSet":{"examined":[],"clean":[]}}` and the gate accepts it. The receipt's `key2Sha256` binds the BYTES, never the AUTHOR. Recusal exists only as prose inside briefs the script cannot enforce (line 216). Mitigation stated: the live route is the cop route, whose receipts DO name a model per key.
-
-IF3 | The 3-round ceiling is dead code on the route in use. `ratify.ps1:329-331` counts prior receipts by `$_.itemId`; cop-route receipts under `metrics/ratify/<TASK>/<attempt>/` carry `taskId`, so `$priorReceipts.Count` is 0 for every card-named task and `if ($verdict -eq 'REVISE' -and $round -ge 3) { $verdict = 'PARKED' }` at line 332 can never fire. No `PARKED` receipt exists anywhere. The ceiling survives only in prose (docs/13:466), enforced by a human cop.
-
-IF4 | `ratify.ps1:141` sets `$gate0.scoreboardOk = ($LASTEXITCODE -eq 0)`, and the GREEN at line 160 is three exit codes. Lines 145-151 DO read the artifact — loading the scoreboard summary and the master baseline into the receipt — but nothing compares them; the numbers are recorded and never asserted on. The project's own doctrine forbids exactly this (§10, "never an exit code"). Honest compliance was available in the two lines that already parse the JSON.
-
-IF5 | The mechanical gate has never once refused. Verdict census across `metrics/ratify/*/`: key1 6 ACCEPT / 2 REVISE / 5 BLOCKER; key2 4 ACCEPT / 2 REVISE / 3 BLOCKER; **gate0 16 GREEN / 0 RED**. Every refusal on record came from a key. Combined with the 2-of-10 fold, the gate0 score arm is a check that has never discriminated — which the factory wrote down once (`6f4a60e/receipt.json:105`) and did not generalise.
-
-IF6 | Two receipt families under `metrics/ratify/` that cannot read each other: `ratify-receipt.v1` (`<sha7>/`, written by the script — 19 directories but only 3 receipts, so `-Prepare` ran 16 times and `-Adjudicate` never did; newest 2026-09-09) and the cop landing receipt (`<TASK>/<attempt>/`, 20 receipts, all recent work). WORK.md:4 still names `tools/ratify.ps1` as the merge gate.
-
-IF7 | A Stop hook fires on every session end and cannot be doing anything: `C:\code\DngAutoProcessor - Claude\.claude\settings.json` invokes `coordination/tools/resume-seamless-gate.ps1`, which **does not exist on disk** (that directory holds only `driver-wake.ps1`, `realign-cli.ps1`, `run-hidden.vbs`). Bears on K9.
-
-IF8 | docs/14 §2's "Launch route (v1.1)" is written against two files that do not exist: it conditions the route on `tools/claude-review-capture.ps1` and `tools/codex-author-capture.ps1` existing on master, and **both are MISSING**. The ratifier's author-evidence contract (launcher-recorded session id, observed model, raw-output hash) is therefore unsatisfied, and the operating contract describes a route the repo cannot run. Bears on K1 and K6.
-
-IF9 | No typed `CLOSURE_INCOMPLETE` state exists. An accepted-but-undelivered card is discoverable only by a human reading the open-card list. Did not fire in this window (nothing was accepted), but the mechanism is absent rather than untriggered.
-
-IF10 | `ratify.ps1:80` derives `itemId` from the BRANCH NAME, and that is the sole key for round counting. Renaming a branch resets the counter. Identity is a content digest everywhere else in this factory; here it is a name.
-
-IF11 | An allowlist was widened after dispatch: `packets/Q3-L1A-FALLBACK-TIER-POLICY.md` records "**ALLOWLIST WIDENED by the cop:** DngAutoProcessor.Tests/HardenConfigLoadTests.cs". On the test radius, not the acceptance thresholds — but it is a post-dispatch scope change, and the card's pre-declared contract is the thing that makes K5's substance meaningful.
-
-## Mapping correction
-
-M1 | Kernel §6 maps this project to `measured-objective` at HIGH confidence on the bar "auto grade 'matches the manual grade per frame', scored on a held-out fold". That is the PRODUCT's bar and it is correctly stated — but it is not what this factory has been accepting against. Measured: of ~20 landing receipts, ONE carries a held-out-fold score, and only because that card was itself about producing one; the rest are code-gate receipts (build, filtered tests, two review keys), and S3B's says outright `"scoreboard not run (no evaluator change)"`. The accurate mapping is the shape mlv-app was given: **`code` (primary — what the factory actually gates on) + `measured-objective` (the product's bar, exercised at B5 and declared pre-work for the first time by S1)**. Filing it the other way would credit this board with a profile it has barely run.
-
-## Kernel text observations
-
-O1 | **The kernel's clock, and why criterion 1 is 0 — offered with both of its disqualifiers attached.** MEASURED: the kernel first existed at `a0d8d4c` = **2026-09-14T20:49:38Z** (`git log --diff-filter=A -- specs/fleet-factory-kernel.md`, sole adding commit; independently re-derived here). Every first-harvest filing's window OPENS BEFORE that instant — magic-lantern by 14d 20h, adobe-ingester r1 by 7d 20h, cloudvore by 6h 51m, airmypc by 3h 15m, mlv-app by 2h 03m, agent-bridge r1 by 15m. For any subject already in flight at 20:49:38Z, K5's pre-work declaration is not merely unmet, it is **unsatisfiable**, and the arbiters were right to refuse retrospective credit. Cloudvore is the clean case: two subjects DELIVERED, credited zero. **This board is an independent second instance**: `S1-S02B-BACKUP-MOVE` is a product subject, landed to master with two acceptance keys of different families and a receipt, failing exactly one clause because it landed five days early. **Two disqualifiers, stated because omitting either would overclaim.** (a) adobe-ingester r2's window is entirely post-kernel and still returned 0, blocked at acceptance closure on a CRLF-reframed byte binding — so the clock explains the first harvest's zero substantially, not the whole ledger. (b) Grant K5 perfectly and retroactively to all eight ledger rows and **E2E stays 0**: rows 1/3 blocked at acceptance closure, row 2 never accepted, rows 4/7 had no subject, row 5 was already accepted and failed at delivery, row 6 had producer-only acceptance as a second disqualifier, row 8's implementer exited 1. K5 is the FIRST clause each filing fails because it is evaluated at t=0; being first is not being binding, and counting first-failures as blockers is an ordering artifact. The ask is narrow: record in HARVESTS.md, per row, whether the window opened before the kernel existed, so criterion 1's zero is not read as eight independent factory failures.
-
-O2 | **No clause asks whether a factory produces anything outside itself — and the remedy is a reporting line, NOT an admission gate.** Narrowed from a stronger claim that did not survive: the kernel DOES constrain subject PROVENANCE (§184-185, "Only real work counts ... Manufactured subjects are not filed"; PROMPT-K:49-50, "Never create work so you have something to measure"). What it does not constrain is subject DOMAIN. **A domain-admission clause would make things worse, measurably:** applied to the eight rows it refuses agent-bridge r1, airmypc S1 and S2 (the row that reached ACCEPTED), cloudvore S1/S2/S3 and mlv-app S1; those boards then file `subjects: 0` under PROMPT-K:49, E2E stays 0, and the corpus shrinks from 134 verdicts to a remnant. Domain is also not the binding constraint: mlv-app's S2 `PLAY-COUNTERS-CPU` IS a product subject in its mapped profile, was admitted, ran, and closed nothing. So no gate is proposed. What survives is visibility only: a filing should state what fraction of its closed subjects changed the artifact its own profile measures. This board's numbers show why it is cheap and non-punitive — 8 of 31 by self-label, 5 of 17 landed by delivered bytes, and exactly 1 that moved the measured objective.
-
-O3 | **K5 has a form/substance gap that costs the kernel evidence it already has.** K5's observable asks for "the profile line recorded before work". This board pre-declares acceptance criteria as a matter of course and did so long before the kernel existed: 28 of 39 cards carry a pre-declared `## Contract`, `## Exit predicate`, `## Acceptance profile` or `Preregistered predicate` section; docs/14 §5 specifies the card as "≤ 3 KB: allowlist, contract, first command, expected counts, typed returns"; §6 orders "primary metric + guard metrics WITH tolerance" before measuring. Q3-DEFAULT-FLIP-CAP20 carries `Preregistered predicate (tol 0):` naming expected CSV sha256s BEFORE the run. None of it counts, because none names a profile and version. Not filed as a defect — the arbiters' refusal of retrospective credit is correct and this board is not seeking an exception. Filed because the gap is diagnostic: if the observable were "predeclared acceptance criteria bound to the subject before work, in any form", the kernel would already be able to see 28 instances on this board alone, and the zero would be measuring instrumentation rather than discipline. Counter-evidence against ourselves: IF11 records one allowlist widened after dispatch.
-
-O4 | K6 says "at least one independent key" and computes independence against the PRODUCER, so a board can satisfy it while its two reviewers share a backend — which is this board's actual shape in 2 of 3 recent receipts (both keys Anthropic; independence carried by the Codex author seat), and which its own doctrine concedes is "never called cross-family" (docs/14:102). Not filed as a defect: K6 explicitly says "A profile may require more keys". Noted because independence migrating from the key axis to the author axis is probably general, and a profile wanting key diversity must say so itself.
+Status of the earlier fifteen. No new IF number; this window's INSTANCE-FAILURE lines are the K and P lines above.
+- **IF1, IF11** (§IF1+IF11 ADOPTED): historical, unchanged.
+- **IF2** (§IF2 ADOPTED): repaired in the latent script. `tools/ratify.ps1` is present on master and still off the live
+  landing path; no window landing used it, and the window holds 0 commits to `tools/`.
+- **IF3, IF4, IF10** (§IF3+IF4+IF10 ADOPTED): LATENT, as before.
+- **IF5** (§IF5 ADOPTED): repaired in the latent script. No gate0 ran on the live route.
+- **IF6** (§IF6 ADOPTED): LIVE. WORK.md line 4 still reads "Merge: tools/ratify.ps1 (gate 0 + cross-family key + adversarial
+  Claude key). ACCEPT ⇒ git merge --ff-only."
+- **IF7** (§IF7 ADOPTED): resolved at an earlier read, and outside git.
+- **IF8** (§IF8 ADOPTED): unchanged. `tools/claude-review-capture.ps1` and `tools/codex-author-capture.ps1` are both still
+  absent from master (`git cat-file -e` fails on each).
+- **IF9** (§IF9 ADOPTED): unchanged. `git grep -l 'CLOSURE_INCOMPLETE' master` returns the instance map alone.
+- **IF12** (§IF12 ADOPTED): drift stands, and this window shows it splitting into families rather than merely widening. The
+  16 receipts share **15** top-level keys of a **55**-key union, with per-receipt key counts from 22 to 28. The landing time
+  is `landedUtc` on 3 and absent on 13; the mirror record is `mirror` on the same 3 and `mirrorSync` on 13; `landedBy` is on
+  those 3 and no other. A **different** 3 (STILLS-AUTO-COENABLE, STILLS-AUTO-STAGE-BATCH-PASS, STILLS-AUTO-WIRING) carry
+  `reviewedShas` plural and key their `seats` object by launch-record filename, while the other 13 key it by phase — and
+  inside the phase-keyed form a phase's value is a bare string 21 times, an object 16 times and a list 32 times. `cross_family`
+  is now on **0 of 16**, having been on 6 of 26. No schema fixes the set.
+- **IF13** (§IF13 ADOPTED): unchanged. `git grep -l 'k5-declaration' master` returns the instance map and two cards; no rule,
+  tool or hook.
+- **IF14** (§IF14 ADOPTED): resolved, as before. What hosted CI finds is P:code delivery-target.
+- **IF15** (§IF15 ADOPTED): unchanged for this window. 0 declarations dated inside it.
 
 ## Untested
 
-U1 | **A claim put to this lane that did not reproduce, reported against the interest of the lane that supplied it.** The claim: "a sandboxed agent CANNOT COMMIT even in a plain clone (`.git/index.lock` Permission denied)", and therefore a cross-provider fallback orchestrator can dispatch and collect but never land, making K8 undeliverable. **It did not reproduce in this seat.** `git init` + `git add` + `git commit` in a scratch repo: rc=0, commit `b27fbf3`. A plain clone of the doctrine repo: `git add` rc=0, `git commit` rc=0, commit `fa4053f`. Writing `.git/index.lock` directly in the real doctrine checkout: permitted. Three other seats committed to this bus in the same window (`def122e`, `5b204ca`, `3fce283`). The claim may hold for some other seat class, host or permission mode; as stated it is not a property of sandboxed agents here, and **no K8 BREAK is filed on it**. What would settle it: the exact seat type, cwd and permission mode under which the lock denial was observed.
+U6 | §U6 ROUTED (dng authorised posture-computation seat). The `posture:` line, unchanged and CARRIED. The same limit applies to `tools/harvest-status.py`, which is additionally absent from master.
 
-U2 | The paired claim that "three quota events in five days each failed this factory CLOSED" is contradicted by the repo's own record, so no BREAK is filed on it either. WORK.md:40 (monthly spend limit, in-window) records "nothing is blocked"; WORK.md:70 records executors dying on the weekly limit as `HELD-FOR-CAPACITY` with WIP captured to disk; `packets/T1-ACCEPTANCE-REPAIRS.md` records a card proceeding with one key and then parking. Those are K8-conformant parks. The real costs are filed as FRICTION on K8 (five consecutive capacity deaths on one card; rotation unavailable against per-model credit depletion) and as an owner interruption under K9.
+U8 | §U8 ROUTED (dng measured-objective outcome bench). Whether any assembly landing changed the grade the owner's saved engine emits. This window's grading-path landings are default-off or have no production caller, and nothing measured one.
 
-U3 | Whether `tools/ratify.ps1` is on the live path at all. WORK.md:4 names it as the merge gate; no card-named receipt references a `<sha7>` ratify directory; the last one is 2026-09-09. If it is dormant, IF2, IF3, IF4 and IF10 are latent rather than active, and IF6 is the finding that matters. This changes the severity of four findings and could not be settled from the artifacts.
+U9 | §U9 ROUTED (dng doctrine-consumer stewardship). Not tested here; read from master alone. The doctrine-consumer fold-set routing line of 2026-10-09 is still held with no card, and the consumer file the project entry point names is absent from master.
 
-U4 | S1's four declared criteria have not been evaluated, so the thing this filing could most usefully have contributed — a measured-objective subject that declared its profile before work AND closed against it — does not exist. Re-run when S1 leaves APPROACH. Note for the re-run: S1 is the first subject on this ledger positioned to produce one, but airmypc S2 reached ACCEPTED and cloudvore S1/S2 reached DELIVERED and both scored zero, so being dispatched predicts nothing.
+U11 | §U11 ROUTED (dng independence-provenance bench). Whether a subject that both families produced can meet P:code independent-key in this board's two-family seating. No instance falls in this window; the open question is now the narrower one the bench's conditional ruling exposes — whether a committer seat of the opposite family makes its family a producer, which 0 of 16 receipts states.
 
-U5 | Kernel §3 asks that kernel text not assume "a project tree that fleet tooling may write into". This project enforces that from the other side (docs/14 §7a reserves docs/12, 13, 14 to one seat; "`P-STEWARD` is the one section no seat may write"), which is why the KERNEL line is DOGFOOD-PENDING rather than written into the contract. Whether a steward-only contract can ever record an ADOPT without an owner act is untested here.
+U12 | §U12 ROUTED (dng owner/register bench). Whether the owner's 2026-10-29 research definition of done and its stop rule reach a factory design card. Kept; no artifact this filing read records the owner ruling on the reach itself.
+
+U13 | §U13 ROUTED (dng scheduler-forensics bench). Why the design steward's 2026-10-23 19:50Z scheduled run held for 108 h, and who cleared it on 2026-10-28. Kept; no artifact in this window records either. The window adds two days with no cop daily line at all (2026-12-01, 2026-12-04), each inside a long silence.
+
+U14 | §U14 ROUTED (dng owner/register bench). Whether a landing made by an orchestrator session outside the cop's tick, with two keys and an evidence-ledger receipt but no `metrics/ratify/` receipt on master, is a route of this board's register or an exception to it. Kept; no such landing falls in this window.
+
+U15 | §U15 ROUTED (dng escalation-delivery bench). Whether a seat's escalation reaches the owner through any channel the owner reads. Measured again, not answered: 0 of 40 digest receipts records a delivered push. The window adds the symmetric question — the one escalation that reached the owner rested on an unread artifact, so the channel that works is also the one with no gate on whether the escalation was owed.
+
+U16 | §U16 ROUTED (dng scheduler-forensics bench). Why three scheduled steward passes of the previous window ended mid-pass with no VERDICT line. Kept and unanswered; **no recurrence** — all 21 closed steward passes of this window carry a VERDICT. Three start-to-start gaps still exceed 8 h (10.54 h, 45.81 h, 47.09 h), each inside a commit silence, and no artifact records a cause.
+
+U17 | New. Why no step of this seat's own procedure requires reading the **log** of an artifact whose ruling it is about to refuse on, and whether a refusal that halts a pass's entire output owes a negative control before it is written. Measured here as the pass's principal finding: two consecutive passes refused on a correctly quoted ruling, and four peer boards' commits at the bus tip refute the refusal. Belongs with U13's bench only if that bench is the register's; otherwise it needs a self-report bench of its own, which this board does not have.
+
+U18 | New. Why the register's usage watch has had no scheduled row for 56.78 h at the window's end, why no seat's procedure re-creates a stranded row outside a USER-directed P-RESUME, and what the register is supposed to read during a quota blackout once its only quota sensor is the thing that is dark. Belongs with U13's bench.
 
 ## Instance map
 
-KERNEL: DOGFOOD-PENDING fleet-factory-kernel r4 · profile measured-objective@r2 · ratifiers: the USER's word "unfreeze" (WORK.md RULES rule 3), then seat `dng-design-steward` (docs/14 §7a, the only seat that may edit docs/12, 13, 14), routed by an `OWNER-DEFECT:` token · instance home would be `docs/14-ORCHESTRATION.md` · since 2026-09-15
+KERNEL: DOGFOOD fleet-factory-kernel r5 · profile code@r10 + measured-objective@r3 · instance docs/KERNEL-INSTANCE-MAP.md · since 2026-10-02
 
-Not written into the repo: docs/12, docs/13 and docs/14 are steward-only under docs/14 §7a — "`P-STEWARD` is the one
-section no seat may write" — and `specs/dng-auto-processor.md` on the bus is not this lane's to write. PROMPT K §2 covers
-this case; the map lives here instead. NONE is written wherever there is no mechanism; none is invented to fill a row.
+Derived, not assumed: `git -C <repo> cat-file -e master:docs/KERNEL-INSTANCE-MAP.md` **succeeds**, so this is PROMPT K §2's
+`KERNEL: DOGFOOD` form and not `DOGFOOD-PENDING`. The instance map is that file on nested-repo master; this section points at
+it and keeps no table. Its first line reads `kernel: fleet-factory-kernel r5 · profile: code@r10 + measured-objective@r3`,
+and the `KERNEL:` line above copies its kernel revision and its two profiles byte for byte as that line writes them. Its
+`since` is the UTC date that
+`TZ=UTC git -C <repo> log -1 --diff-filter=A --date=format-local:%Y-%m-%d --format=%cd master -- docs/KERNEL-INSTANCE-MAP.md`
+prints: `2026-10-02`. The line is byte-identical to the eleventh filing's (md5 `7903cfcfb4f803362cf30685d0879e64` on both).
+The map is at blob `fbb2842e`, was added by `0a4c568a` and last modified by `db197676`, both 2026-10-02; no commit in this
+window touches it. This seat writes none of its K1-K12 rows.
 
-| Clause | Mechanism in this repo |
-|---|---|
-| K1 roles | docs/14 §2 seat table; key derived from author; §4 "A tick may not edit its own governing document, and the hook enforces it"; §4a.1 voids a key's ACCEPT if its own log carries a RED |
-| K2 authority | docs/14 §0 (USER rulings verbatim) + WORK.md RULES rule 3 (the "unfreeze" switch) |
-| K3 identity | `tools/ratify.ps1:87-92` (`ratify-subject.v1`: sha, tree, base, files); per-path blob identity + `git patch-id --stable` at landing. **Lease: NONE — refused by design** (§3 "never add a lease"); replaced by the FROZEN/DARK liveness sensor |
-| K4 completion | `completion.json`, `return.md`, `binding.json`; §5 receipt on every run; `tools/verdict.schema.json`; `tools/scoreboard.ps1` fail-closed `exit 3` |
-| K5 acceptance | `packets/<ID>.md` contract + `approach.md` pre-code gate; S1's four declared criteria. **Profile name and version field: NONE** |
-| K6 keys | docs/14 §2 (key 1 = family opposite the author; key 2 = Anthropic ≠ author's model); `ratify.ps1:254` codex exec. **Enforced author-binding: NONE** (IF2) |
-| K7 delivery | `git merge --ff-only` to nested-repo master after per-file blob identity, plus a mirror sync. **Typed CLOSURE_INCOMPLETE: NONE** |
-| K8 capacity | docs/14 §4 `HELD-FOR-CAPACITY`; §2 family failover; worktree preserved. **Fallback cop: NONE** (USER chose "Not now"). **Remedy for per-model credit depletion: NONE** |
-| K9 resume | docs/13 `P-RESUME` + receipt to `C:\DngAutoJobs\evidence\RESUME\`. **Resumability-verifying command: NONE**; the hook that would be one points at a missing file (IF7) |
-| K10 inventory | **NONE in repo** — prose seat table only; no `probed_under`; `parity` appears 0 times in docs/14. Parity exists only as machine-level hooks outside the project |
-| K11 honesty | docs/14 §4b mutation kill-test; `refutedAgainstKey` counts on receipts; this filing's own withdrawals. One live failure at IF1 |
-| K12 feedback | This file. **In-repo DOGFOOD/ADOPT declaration: NONE** (`grep -c DOGFOOD docs/14` → 0; `grep -c factory-kernel docs/14` → 0) |
-
-Nine NONEs: K3 lease (by design), K5 profile-version field, K6 author-binding, K7 closure state, K8 fallback cop
-(owner-declined) and per-model-depletion remedy, K9 verifying command, K10 inventory, K12 declaration.
+REPORTED, not refreshed: the map's declared code revision (r10) is older than the fetched profile (r11). The map pins
+`profiles/code.md` at blob `5511ccb3` and the bus tip's blob is `a31b27a7`; its kernel and measured-objective pins,
+`6821c4c3` and `4e8bcacc`, still match the tip. The rows the eighth filing reported as overtaken stay overtaken (§C8 and §C7
+stale-map routes). This filing measures the window against r11 on the lines above. The refresh is routed to the instance-map
+maintainer (HEADER: revisions and map; §A:stale-map) and this seat never performs it. By the map's own rows, 8 of its 12 K
+rows read `NONE` — K3, K5, K6, K7, K8, K9, K10 and K11 — each with its nearest partial mechanism.
 
 ## Counts
 
-Clauses: 3 FIT · 2 FRICTION · 1 BREAK · 0 N/A · 5 UNEXERCISED · 1 INSTANCE-FAILURE
-Profile: 2 FIT · 2 FRICTION · 2 BREAK · 0 N/A · 3 UNEXERCISED · 1 INSTANCE-FAILURE
-Ledger totals (INSTANCE-FAILURE excluded per kernel §5): **5 FIT · 4 FRICTION · 3 BREAK · 0 N/A · 8 UNEXERCISED**
-Plus 11 instance failures, 1 mapping correction, 4 kernel text observations, 5 Untested.
+Clauses: 3 FIT · 0 FRICTION · 0 BREAK · 0 N/A · 4 UNEXERCISED · 5 INSTANCE-FAILURE
+Profile: 2 FIT · 0 FRICTION · 0 BREAK · 0 N/A · 2 UNEXERCISED · 5 INSTANCE-FAILURE
+Ledger totals (INSTANCE-FAILURE excluded per kernel §5): **5 FIT · 0 FRICTION · 0 BREAK · 0 N/A · 6 UNEXERCISED**;
+separately 10 INSTANCE-FAILURE
 
-Three BREAKs, each with a counterexample in this repo: K3 (a lease is mandated; this project refused one on measured
-grounds and replaced expiry with a liveness sensor); P:measured-objective subject-identity (the identity omits the
-out-of-git base engine the scorer resolves and one landed subject delivered to); P:measured-objective resource-terminals
-(a partial fold has no typed representation, and 16 of 16 gate verdicts are GREEN on a 2-of-10 fold).
+Against the eleventh filing **as ruled** (5 FIT · 0 · 0 · 0 · 6, separately 10, per §Counts), **no line moves**: every clause
+and profile line keeps its ruled verdict and names its § id. Against the eleventh filing **as filed** (4 FIT, 6 UNEXERCISED,
+11 INSTANCE-FAILURE) the single move is P:code human-gates, INSTANCE-FAILURE to a scoped FIT, adopting §P:code human-gates's
+REJECTED ruling. No `BREAK` and no `FRICTION` is filed, so no `REPLACES` is owed anywhere above.
+
+The rest of this filing:
+- a status line for each of the fifteen earlier numbered instance failures;
+- answers to every route the eleventh filing's dispositions send to this board's benches, each done, not done or re-answered;
+- 11 Untested: U6, U8, U9, U11, U12, U13, U14, U15 and U16 kept, U10 staying closed, and U17 and U18 new.
