@@ -1,5 +1,5 @@
 # DNG Auto Processor — factory spec (one writer: the `dng-design-steward` seat, docs/13 P-STEWARD step 7d; a posture change made anywhere else reaches this file as a census item of that seat's next pass)
-source_commit: 1eaaf9e1a9696e5e3aad81564f6e49ec220f540f
+source_commit: a144ee416d46d6700b9ec06a9dd4d82aea5e93bc
 
 **Machine:** ULTRAMAGNUS (personal box). **Project root:** the workspace root above the nested repo (outside git).
 **Product:** auto-grading pipeline for DNG timelapse clips emulating the operator's LRTimelapse
@@ -207,7 +207,22 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   already states a bar as the closed set including negatives in place of an unreachable equality, that statement
   IS the rule applied and is not discharged by it. Restating is an act of the card at open or of a cop or steward
   disposition, never an executor's; a bar lacking an at-open enumeration is not thereby void; and a member the
-  enumeration did not exclude before the card opened is RED, never a negative. **A bar over a set takes the set from the card, never from a new derivation** (§4b): on any card, a
+  enumeration did not exclude before the card opened is RED, never a negative. **A term no subject byte can change is not a term** (§4b): the same test reaches every term a bar's verdict is
+  READ THROUGH — a negative or positive control, a closure or reconciliation check, the key a comparator compares
+  on — in two directions. Nothing the subject can do may make it RED: a control perturbs, one at a time, exactly
+  the dimensions the predicate keys on, and the key names exactly the dimensions the card's requirement asserts,
+  so a check whose value is an algebraic identity over its own counters, a control set that probes one dimension
+  of a many-dimension key and leaves the rest unmeasured, and a column written into the instrument's output but
+  excluded from its key are each the vacuous-pass class, asked at OPEN as well as at review; and a comparator
+  takes its two sides from different sources, which the card names, because deriving both from one generator
+  makes an error in any unprobed dimension symmetric, the degenerate case being two byte-identical sides whose
+  GREEN compares a file with itself. Nothing the subject can do may make it GREEN: every member a bar pins
+  carries, AT OPEN, one outcome the card states as passing that an act INSIDE the card's own allowlist, contract
+  and seam budget can reach, discharged by exhibiting that act and never by arguing that none is missing, and a
+  bar that CLOSES a route to a passing verdict names the act that serves the members that route would have
+  served, a member for which it names none being excluded by the rule above or the card not opened in that form.
+  Like the rule above it governs the form a card is OPENED in, binds a card opened after it, and reaches no live
+  bar, control or instrument. **A bar over a set takes the set from the card, never from a new derivation** (§4b): on any card, a
   bar whose verdict is over a set (a matrix, a census, a list of sites, rows or mutants) draws that set from what
   the card states at open, its members or a lexical rule over named files' text with the total that rule gave on
   the Base; a set a new script derives by meaning (data flow, a syntax tree, a census of deciding clauses,

@@ -1,13 +1,13 @@
 ---
 schema: factory-practices.v1
 project: dng-auto-processor
-written_utc: 2026-12-05T08:50Z
-writer: dng-design-steward 20261205-085011
+written_utc: 2026-12-05T15:40Z
+writer: dng-design-steward 20261205-145014
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-11-30T03:30Z
+supersedes: 2026-12-05T08:50Z
 ---
 
-# dng-auto-processor factory practices (R21 filing 16)
+# dng-auto-processor factory practices (R21 filing 17)
 
 This is the DNG Auto Processor's self-assessment under R21 (practices). The product auto-grades DNG
 timelapse clips so the result matches the owner's own manual LRTimelapse grade. The factory runs two
@@ -41,11 +41,20 @@ filing 5 G1, filing 9 P4, filing 10 P2, filing 11 P4, filing 15 added P8, and fi
 14 changed nothing else, each re-filed with the board's spec rewrite. Filing 16 was drafted and **never
 landed**: its own review lanes found a false premise in it (see P10) and the pass that wrote it recorded
 it NOT LANDED, so filing 15 is the copy this one supersedes.
-Filing 17 changes the front matter, the title and this paragraph; rewrites intro paragraph 2's
-board-private clause and its R21.4 paragraph; amends P2, P6, P7, P8, G1, G2 and G3; corrects P1's quoted
-token grammar and refreshes its counts; refreshes the status of P3 and P4 and P3's prior-art quotation;
-adds P9 and P10; retires the drafted-but-unlanded G6 into P9 and Wanted; and adds two lines to Wanted
+Filing 16 changed the front matter, the title and this paragraph; rewrote intro paragraph 2's
+board-private clause and its R21.4 paragraph; amended P2, P6, P7, P8, G1, G2 and G3; corrected P1's quoted
+token grammar and refreshed its counts; refreshed the status of P3 and P4 and P3's prior-art quotation;
+added P9 and P10; retired the drafted-but-unlanded G6 into P9 and Wanted; and added two lines to Wanted
 from siblings. P5, G4 and G5 are byte-unchanged from filing 15.
+**A correction to the paragraph above, derived from the bus and not from a reading.** The sentence called
+that filing 17. The landed title chain on `origin/master` is 1 to 16, gapless and monotone, and the copy
+this filing supersedes is titled 16, so **16 is right and the paragraph was the residual defect** - the pass
+that filed it fixed its title and left this sentence. This filing is 17, and the filings range stated
+above now matches its own title. The retired G6's number is not re-used.
+Filing 17 changes the front matter, the title and this paragraph, and amends P2 and G2. Every other
+practice, gap and Wanted line is byte-unchanged from filing 16. It is filed with this board's spec rewrite,
+as its own step requires, and it adds no practice and no gap: G2 is WIDENED to the class its instances
+share, which replaces a second gap rather than adding one.
 Before publication of each landed filing, that step's two read-only Opus lanes (evidence fidelity; law,
 format, overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
 publication by independent read-only reviews in three rounds: three Claude Opus
@@ -132,11 +141,48 @@ edits. Their findings are folded in.
   commit's numstat block, so an implementation that flushes on the blank line reads every commit as
   touching 0 product paths, marks every day SKIPPED, and the alarm reads CLEAR on an empty set (DNG
   `WORK.md`, the 2026-12-05 08:31Z ALARMS line, which carries the bug in its own words).
+- **Second amendment (measured 2026-12-05, acted on the same day): the class lives in the INSTRUMENT a
+  bar is read through, and it has a second direction - nothing the subject can do makes the term GREEN.**
+  One card of the FOLDER-DROP-STILLS lineage carried both in one day, each reproduced at the artifact by
+  the design steward before any rule was drafted, and each re-measured by two independent read-only lanes.
+  RED direction: the generator of a pinned inventory printed a closure check that is an algebraic identity
+  over its own counters - its loops classify every row of the reference as exactly one of two classes and
+  count the third only in excess of it, so the printed equality holds for every input, which one lane
+  confirmed by brute force over tens of thousands of inputs with no failure. The comparator that reads the
+  bar's verdict keys on five dimensions while its two negative controls perturb a whole row and one
+  dimension's text, so **exactly one of the five is probed and four are never perturbed**, and two further
+  columns are written into the output and excluded from the key, one of them the card's own "occurs exactly
+  once" requirement, which was therefore recorded and never asserted. Both sides of that comparator come
+  from one generator, so an error in an unprobed dimension is symmetric and cancels - and in this instance
+  the two sides were **byte-identical**, so its GREEN restated an identity checked elsewhere rather than
+  the property the bar was written for. GREEN direction: a coverage bar pinned a negative set of exactly
+  five members, said it is "never relabelled", and pinned two further members that bind a composed string
+  no row can read, while the card's own contract barred the one further seam and its allowlist the one
+  further file - so no act inside the card could reach a passing outcome for them, and the bar's only
+  reachable outcome was a stop. The same bar named the serving act for its five pinned negatives and named
+  none for those two, which is what makes the requirement performable at open rather than a universal
+  negative. DNG `docs/14-ORCHESTRATION.md` §4b now states both directions as one rule, **a term no subject
+  byte can change is not a term**, reaching every term a bar's verdict is read through - a control, a
+  closure or reconciliation check, the key a comparator compares on. Like §4b's other bar-form rules it
+  binds a card opened after it and reaches no live bar, so it is the mitigation of two open tokens and not
+  their repair: both are addressed to the owner, because the artifacts are live cards' bars and instrument,
+  which §7a puts outside the steward's reach. This amends P2 and is **not** an instance of P2 working at
+  open: the review seats caught both, each after an attempt had been spent.
+- **Prior art on the bus, cited by heading, and what is new against it:** `TRAPS.md` › "11. VACUOUS-FAIL
+  - A RED THAT CANNOT PASS, AND IT HIDES BETTER THAN A GREEN THAT CANNOT FAIL" holds the GREEN direction as
+  a class, and its entries 10 and 12 reach the instrument. What the amendment above adds against those
+  entries: the two directions stated as DUALS of one test; a closure check that is an algebraic identity
+  over its own counters; and a comparator that takes both sides from ONE generator, so an error in any
+  dimension its controls do not probe cancels, the degenerate case being two byte-identical sides.
 - **Portable core:** a green check earns trust only once you have watched it go red on an input built to
   make it go red. A verdict field that has never varied is a finding, not a pass; an alarm that reads
-  CLEAR on an empty set is the same defect with a different face. And a closed set is only closed over
-  the right side: enumerate the obligations, not the instruments; a falling finding count with the same
-  class re-found is a park, not progress.
+  CLEAR on an empty set is the same defect with a different face; a closure check that is an identity
+  over its own counters, and a control blind to a dimension its own key compares, are that defect inside
+  the instrument rather than inside the gate. And a closed set is only closed over the right side:
+  enumerate the obligations, not the instruments; a falling finding count with the same class re-found is
+  a park, not progress. The dual is worth stating on its own: ask of every term both whether the subject
+  could make it RED and whether the subject could make it GREEN, because a bar nothing can satisfy stops a
+  card exactly as dead as a bar nothing can fail lets one through.
 - **Project-specific:** the gate's clip counts, the eval set, and §4b's row table.
 
 ## P3. A human acceptance test with controls, a stop rule and a content gate on every sample
@@ -444,7 +490,7 @@ edits. Their findings are folded in.
   and a re-scope is the only route to a feature-assembly commit; the 14 other open cards consume none of
   those bytes and are free to proceed, but none carries work a landing can retire. Unlike the 2026-11
   instances, this stall's evidence is **committed**: all four 2026-12-05 lines are in `WORK.md` at HEAD.
-- **G2. A wall whose remedy is the steward's own procedure has no seat that can cross it.** The steward
+- **G2. A wall whose remedy lies outside the crossing seat's authority has no seat that can cross it; the owner is the transport.** Its first measured sub-class is the steward's own procedure. The steward
   may never edit its own procedure, so such a token is relayed to the owner in every pass's receipt and
   waits there. Filing 1 was one instance: the steward adopted R21 on 2026-11-02 and could not file it,
   and the owner had to direct a separate session to write it. On 2026-11-05 the owner amended the
@@ -468,6 +514,18 @@ edits. Their findings are folded in.
   transport for the wording, and the board now owes a derivation, not a reading, before a wall of this
   class may stop anything. Holding a board's whole output on one unverified reading of a verdict is the
   defect the owner's byte test exists to catch, not a ruling.
+  **Second sub-class, measured 2026-12-05, and it is why this gap is widened rather than joined by a new
+  one: a wall whose remedy is a LIVE CARD'S BAR.** The steward may dispose of a PARKED card; a card that is
+  HELD or RUNNING keeps its bars, and §7a's list reaches neither. Two tokens of one day name bars of two
+  such cards, one the other's successor, each reproduced at the artifact, and the cop that filed them had
+  already refused the repair itself on a stated ground - every repair available was LOOSER (relabelling
+  members into a pinned negative set, re-pinning members whose lines the subject never changed, re-pinning
+  an instrument's anchors after seeing which fail), and the same cop had lawfully repaired two bars of the
+  same card hours earlier because those repairs were STRICTER. So the DIRECTION of a repair, not its
+  author, decides who may make it, and when every available direction is looser there is no seat below the
+  owner. The mechanism part of both tokens landed in `docs/14-ORCHESTRATION.md` §4b, which is in the
+  steward's reach; the bars themselves wait on the owner. The gap is therefore the same shape as the
+  sub-class above with a different artifact, and the board records ONE gap for both rather than two.
   Separately, on 2026-11-06 the owner gave the freeze a second route (DNG `WORK.md` rule 3, recorded in
   DNG `docs/14-ORCHESTRATION.md` §0): a new tool, standard, lane or gate may be added without the owner's
   word given a measured failure it fixes that cost product landings or algorithm improvement, an
