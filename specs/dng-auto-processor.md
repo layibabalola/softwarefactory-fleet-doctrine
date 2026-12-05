@@ -1,5 +1,5 @@
 # DNG Auto Processor — factory spec (one writer: the `dng-design-steward` seat, docs/13 P-STEWARD step 7d; a posture change made anywhere else reaches this file as a census item of that seat's next pass)
-source_commit: a144ee416d46d6700b9ec06a9dd4d82aea5e93bc
+source_commit: 5adbe53381e1a2b46608cf56b75cb667e2a0158d
 
 **Machine:** ULTRAMAGNUS (personal box). **Project root:** the workspace root above the nested repo (outside git).
 **Product:** auto-grading pipeline for DNG timelapse clips emulating the operator's LRTimelapse
@@ -205,8 +205,11 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   arm and its verdict and nothing left that can go RED, is LOOSER than the equality it replaced. The rule binds a
   card opened after it; a card already open keeps the bars it was opened with, and where such a card's own text
   already states a bar as the closed set including negatives in place of an unreachable equality, that statement
-  IS the rule applied and is not discharged by it. Restating is an act of the card at open or of a cop or steward
-  disposition, never an executor's; a bar lacking an at-open enumeration is not thereby void; and a member the
+  IS the rule applied and is not discharged by it. Restating is an act of the card at open or of a disposition by a seat
+  whose own authority already reaches that card's bars, never an executor's; **the rule is an acceptance
+  FORM and never an authority**, so whether any seat may replace a LIVE card's bars is decided by the
+  escalation section for the steward and by the cop's own procedure for the cop, and never by this rule,
+  which neither widens nor narrows either; a bar lacking an at-open enumeration is not thereby void; and a member the
   enumeration did not exclude before the card opened is RED, never a negative. **A term no subject byte can change is not a term** (§4b): the same test reaches every term a bar's verdict is
   READ THROUGH — a negative or positive control, a closure or reconciliation check, the key a comparator compares
   on — in two directions. Nothing the subject can do may make it RED: a control perturbs, one at a time, exactly
@@ -531,7 +534,13 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   with none, the tier is dark for that launch. Every launch records its tier beside the resolved id, a resumed
   instrument run keeps the id it recorded, and every seat start names its effort, because a CLI's default effort is
   not high, and a pinned id never moves on its own.
-  Claude seats launch by alias; the Fable pin stays the USER's, and a Fable seat runs only on a launch that names the
+  Claude seats launch by alias, **and the alias is named in the CALL**: a hosted seat whose call omits it is
+  served the parent session's model with nothing erroring, so the served model is read from that seat's own
+  progress line, which already names it, before the seat may write a product byte - compared by the TIER the
+  alias names and never by the resolved id, since an alias resolves to a dated id - and a mismatch is a
+  stand-down that consumes
+  no attempt and no round. A launch record naming a model is evidence of a request, never of a service.
+  The Fable pin stays the USER's, and a Fable seat runs only on a launch that names the
   pin, serves it and grants every tool its deliverable needs, every other launch rule reaching a Fable seat only through that
   one. Any other Fable seat is unavailable for that launch and consumes no attempt and no round: an author or design seat
   falls through as an exhausted top-tier seat does, a key or approach review is re-derived by the seat-pool rules, where
