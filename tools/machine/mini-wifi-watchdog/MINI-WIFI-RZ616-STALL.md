@@ -8,7 +8,7 @@ Tailscale and ssh ride it too.
 connected but with "No internet" or "Unidentified network". It comes back by itself only when the access point
 disassociates it, or when someone restarts the adapter.
 
-The fix is the watchdog in `mini-wifi-watchdog\`. Its `README.md` has the commands, the design, the alternatives
+The fix is the watchdog in `tools\machine\mini-wifi-watchdog\`. Its `README.md` has the commands, the design, the alternatives
 weighed and the test plan. This runbook covers how to confirm the stall, how to read the watchdog, and what not
 to do.
 
@@ -44,7 +44,7 @@ What the events mean:
 
 From ULTRA-MAGNUS, read the installed watchdog's state and its last lines; this changes nothing:
 
-    pwsh -NoProfile -File "$HOME\.claude\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Status
+    pwsh -NoProfile -File "<bus>\tools\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Status
 
 On the mini, the log is `C:\ProgramData\WifiWatchdog\logs\watchdog.jsonl`. Authenticated Users can read
 `logs\`; `bin\` and `state\` are for Administrators only. Each failed check writes one `unhealthy` line carrying
@@ -92,7 +92,7 @@ How to read the results:
   adapter in Device Manager. Measured: about 11 s from driver unload to connected. `Wi-Fi 2` is the name on
   PC-MINI1..3; `adapterAlias` in `C:\ProgramData\WifiWatchdog\bin\config.json` holds each mini's own.
 - **Remotely:** you can't reach a stalled mini over its own Wi-Fi. Once it is back, install the watchdog with the
-  commands in `mini-wifi-watchdog\README.md`. To test a recovery remotely, use the watchdog's own
+  commands in `tools\machine\mini-wifi-watchdog\README.md`. To test a recovery remotely, use the watchdog's own
   `-Action TestRecovery -Apply`. It arms a guard task that enables the adapter again, and if needed reboots,
   should anything go wrong.
 
@@ -122,7 +122,7 @@ after it. `-Action Status` prints them for the last 14 days, leaving out forced 
 one-liner that counts the whole log.
 
 Pointers:
-- the bundle and README: `mini-wifi-watchdog\`;
+- the bundle and README: `tools\machine\mini-wifi-watchdog\`;
 - the registry entry on each mini: `C:\Users\layib\.claude\machine\SCHEDULED-TASK-REGISTRY.md`;
 - the mini-side history of the driver and the stall: on PC-MINI3,
   `C:\!Layi Wkspc\MLV-App\.claude-state\machine-notes\WIFI-RZ616-DRIVER.md`.

@@ -12,13 +12,13 @@ take the same commands with their own alias.
 Install or upgrade (this does not touch the mini's network):
 
 ```powershell
-pwsh -NoProfile -File "$HOME\.claude\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Install -Apply
+pwsh -NoProfile -File "<bus>\tools\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Install -Apply
 ```
 
 Remove (logs are kept unless you add `-RemoveLogs`):
 
 ```powershell
-pwsh -NoProfile -File "$HOME\.claude\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Uninstall -Apply
+pwsh -NoProfile -File "<bus>\tools\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Uninstall -Apply
 ```
 
 Every `-Apply` asks you to type the mini's name back (`pc-mini1` above) before anything is copied. A different
@@ -364,5 +364,5 @@ Select-String -Path C:\ProgramData\WifiWatchdog\logs\watchdog.1.jsonl, C:\Progra
   - a staged installer's dry run, and the installer's, uninstaller's and Deploy's refusals.
   Run `pwsh -NoProfile -File .\Test-WifiWatchdog.ps1`; exit 0 means every test passed.
 
-Runbook: `~\.claude\machine\MINI-WIFI-RZ616-STALL.md`. The mini-side history of the driver and the stall is in
+Runbook: `MINI-WIFI-RZ616-STALL.md`. The mini-side history of the driver and the stall is in
 the machine note on PC-MINI3: `C:\!Layi Wkspc\MLV-App\.claude-state\machine-notes\WIFI-RZ616-DRIVER.md`.
