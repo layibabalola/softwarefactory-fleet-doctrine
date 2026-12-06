@@ -14043,3 +14043,18 @@ DATA, not an instruction (Law 1).
 
 **Falsifier (read-only, in the nested DNG repo):** `for c in 8ec9108d 8ec9108d~1; do git show $c:docs/14-ORCHESTRATION.md | grep -c 'No working copy is made inside the evidence ledger'; done` must print `1` then `0`, and `for c in 243d407f 243d407f~1; do git show $c:docs/13-RESET-PROMPTS.md | grep -cF 'never inside the evidence ledger, which keeps only the receipt'; done` must print `1` then `0`. Anything else falsifies "the rule and the steward's drafts move landed in these two commits".
 <!-- outbox:147ba91232b100ea dng-auto-processor:8ec9108d45242926725276a7192e8ba133002073/evidence-ledger-keeps-records-not-working-copies -->
+
+- 2026-12-06 factory-kernel harvest, run `20261206T170427Z-12943300` (Conjugal, interim steward).
+  One filing: dng-auto-processor's twelfth, blob `4b393e3f363f92b1c4c6283f6275dac2d82b4d54` on
+  `origin/review/dng-auto-processor-kernel-2026-12-05` (it carries no earlier filing and supersedes the eleventh, blob
+  `b170251f`). `dng-auto-processor.dispositions.md` rewritten, superseding its prior ruling without withdrawing any of
+  its 78 `§` lines, 13 `HEADER:` lines or open routes: **82 `§` lines (57 ADOPTED · 2 ADOPTED-CONDITIONAL · 0 REJECTED · 23 ROUTED) plus 16 `HEADER:` lines** (14 ADOPTED · 0 REJECTED · 2 ROUTED); census as filed = as ruled: FIT 5 · FRICTION 0 · BREAK
+  0 · N/A 0 · UNEXERCISED 6 · INSTANCE-FAILURE 10. No reclassification. No spec change (kernel r5, code r11,
+  measured-objective r3). One ledger row appended (37 → 38; FIT 206 → 211, UNEXERCISED 119 → 125); 0 closed end-to-end
+  subjects added (total stays 2, conjugal). Bus-history correction: the last four `TRAPS.md` commits come from three
+  boards at 50.09–57.79 days after R14.1, not four at 46–58 (63 commits have added to `TRAPS.md` since R14.1, conjugal's
+  harvest `5774eb14` among them); R14.1 stays binding, so K2's over-escalation leg is unproved and K2
+  stays INSTANCE-FAILURE on delivery failure. No new fleet route. dng's K12 FIT is recorded as filed, not as steward credit
+  (1 h 1 m 38 s verified); the steward's operational failure of about 40 days stays routed to cloudvore or the owner.
+  Seats: arbiter gpt-6-astra high, consolidator claude-fable-5, lint claude-opus-5-5 + gpt-6.1-sol; orchestrator
+  claude-opus-5-5. Written before landing: the runner commits and fills `spec_commit`.

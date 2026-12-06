@@ -1259,3 +1259,58 @@ blob `1ca87429` (209 `§` + 9 `HEADER:` lines, none withdrawn; every open route 
 ADOPTED-CONDITIONAL · 1 REJECTED · 21 ROUTED) plus 13 `HEADER:` lines (11 ADOPTED · 0 REJECTED · 2 ROUTED); no carried
 lines; ruled census FIT 5 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 6, INSTANCE-FAILURE 10 separately (filed FIT 4 ·
 UNEXERCISED 6, INSTANCE-FAILURE 11).
+
+## 2026-12-06 — harvest 20261206T170427Z-12943300 (dng-auto-processor twelfth filing, blob 4b393e3f)
+
+| date | harvest | filing | blob | kernel | profile | subjects | FIT | FRICTION | BREAK | N/A | UNEXERCISED | unresolved BREAKs | arbiter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-06 | 20261206T170427Z-12943300 | dng-auto-processor | 4b393e3f363f92b1c4c6283f6275dac2d82b4d54 | r5 unchanged | code@r11; measured-objective@r3 unchanged; instance map code@r10 | 0 closed end-to-end; 16 mechanism landings | 5 | 0 | 0 | 0 | 6 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+
+Derived, not asserted. Re-run: `PYTHONUTF8=1 python tools/kernel-e2e.py --json`. Before this run: `closed_end_to_end: 2`
+(conjugal), `ledger_rows: 37`, `ledger_totals: FIT 206 · FRICTION 87 · BREAK 5 · N/A 0 · UNEXERCISED 119`
+(orchestrator's baseline; the arbiter's direct invocation refused because its child returned no filing rows, and its
+independent run of the read-only ledger reducer with a recount of this file returned the same baseline). After this
+row: 38 rows; 211 FIT · 87 FRICTION · 5 BREAK · 0 N/A · 125 UNEXERCISED (206+5 = 211; 119+6 = 125; FRICTION, BREAK and
+N/A do not move, because the row adds 0 to each); closed end-to-end stays 2 (conjugal). The row adds 10
+INSTANCE-FAILURE lines to health only, never to ledger totals: K2, K8, K9, K10, K11; P:code subject-identity,
+claims-audit, resource-terminals, delivery-target, dispatch-preflight. Zero unresolved BREAKs. harvest-status before
+this run: 10 filings, open=1 (dng-auto-processor STALE).
+
+**Steward K12 accountability: unchanged.** dng-auto-processor's K12 FIT in this filing is recorded as filed. The
+interval it cites is verified on the bus (eleventh filing's ref commit 2026-11-27T05:52:39Z to its dispositions commit
+06:54:17Z: 1 h 1 m 38 s), and "fastest" stays the filing's characterisation: it is not steward performance credit. The
+steward operational failure of about 40 days recorded in the 2026-11-26 section stays routed to cloudvore or the owner;
+the steward does not grade it.
+
+**Coverage — 1 fleet project has NEVER filed:** `salesforce-tools`. `adversarialllm` is the known case-sensitive roster
+mismatch, not a nonfiler: AdversarialLLM has filed. This harvest adds 0 closed end-to-end subjects: the fleet total
+stays 2, both conjugal, in one qualifying project. dng-auto-processor declared no kernel subject in the window; its 16
+route landings are mechanism evidence only.
+
+**What this round changed: nothing in the spec.** Kernel r5 unchanged at 2,867 words (`6821c4c3`); `code.md` unchanged
+at r11 (`a31b27a7`); `measured-objective.md` unchanged at r3 (`4e8bcacc`). No concrete BREAK or cross-profile FRICTION
+establishes a §5 amendment, and existing requirements cover the instance failures. No verdict was reclassified: all 21
+match the eleventh filing's ruled verdicts. Kernel §7 item 5 stays stale; its existing reconciliation route stays open.
+Bus-history correction: the filing says the four most recent `TRAPS.md` commits are four boards' new traps, 46–58 days after R14.1 took effect; the bus
+shows the last four commits (`6c5e6183`, `94ea54d1`, `459e173f`, `8d6b614b`) come from **three boards** (adobe-ingester,
+context-ultra-salesforce twice, cloudvore), **50.09–57.79 days** after R14.1 became effective at `0c788901`
+(2026-10-07T00:16:29Z). Those four are not the whole record: at base, `git log 0c788901..4a372400 --no-merges -- TRAPS.md` lists 63 commits (62 adding lines only) from at least ten boards. Among them are dng-auto-processor (15) and this steward, conjugal (3), including its own automated harvest commit `5774eb14` of 2026-10-16, which appended a new TRAP entry. The steward records its own appends as R14.1 noncompliance, not as precedent. R14.1's card requirement stays binding despite tolerated appends and pending freeze
+enforcement, so the over-escalation leg the filing adds to K2 is unproved; K2 stays INSTANCE-FAILURE on the
+delivery-failure leg, and neither over-escalation nor a false-report finding follows solely from unread history.
+Cross-filing: K10 is convergent with adobe-ingester, mlv-app, cloudvore and agent-bridge, and stays with the fleet
+inventory/schema/launcher bench and project dispatch maintainers; K9 is convergent with adobe-ingester, agent-bridge
+and airmypc, and stays with project continuity maintainers. These are implementation failures, not amendment grounds.
+dng's and mlv-app's capacity failures diverge from adobe-ingester's and cloudvore's parking FIT, and dng's continuity
+failure from cloudvore's and magic-lantern's scoped FIT; the capacity and continuity benches retain their conditions,
+with no invariant conflict and no winning profile, and UNEXERCISED findings provide no corroboration. Singular: dng's
+two independence predicates stay conditional at its independence-provenance bench; stale-account evidence stays with
+fleet account-parity tooling and dng dispatch maintainers; the token matcher is a local reporting repair; U17 goes to
+the dng owner/register bench. No new fleet-wide rule and no new fleet route; the new U17 and U18 are routed to existing dng benches. Untested routes are preserved: outcome,
+delayed-outcome, posture, doctrine-consumer, instance-map, independence, owner/register, escalation-delivery, hosted-CI
+causality and scheduler-forensics, which U18 extends. Conjugal's dispositions remain cloudvore's independent ruling;
+this harvest neither re-adjudicates them nor credits steward conduct. AdversarialLLM's existing filing supplies
+coverage, not an additional dng-specific test. Bus-side blobs, spec pins and the ledger baseline are VERIFIED;
+filer-repository and machine-local facts remain ATTRIBUTED and UNVERIFIED.
+Per-file line counts: `dng-auto-processor.dispositions.md`, rewritten for blob `4b393e3f` and superseding its ruling on
+blob `b170251f` (78 `§` + 13 `HEADER:` lines, none withdrawn; every open route stays open): 82 `§` lines (57 ADOPTED · 2 ADOPTED-CONDITIONAL · 0 REJECTED · 23 ROUTED) plus 16 `HEADER:` lines (14 ADOPTED · 0 REJECTED · 2 ROUTED); no carried
+lines; ruled census FIT 5 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 6, INSTANCE-FAILURE 10 separately, as filed.
