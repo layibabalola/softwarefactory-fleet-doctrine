@@ -1,0 +1,22 @@
+{
+  "_about": "Wi-Fi watchdog settings, read on every run (no restart needed). Out-of-range values are clamped and unknown or invalid keys are named in the 'start' line. maxFailedRecoveriesPerDay counts only restarts that did not bring the link back. Install-WifiWatchdog.ps1 keeps an edited copy unless -ResetConfig, and writes the adapter's actual name into adapterAlias when this one is not found.",
+  "adapterAlias": "Wi-Fi 2",
+  "adapterDescriptionPattern": "RZ616|MediaTek|MT79",
+  "failThreshold": 3,
+  "gatewayPings": 2,
+  "pingTimeoutMs": 1000,
+  "fallbackTargets": ["1.1.1.1", "8.8.8.8"],
+  "backoffMinutes": [10, 20, 40, 60],
+  "maxFailedRecoveriesPerDay": 30,
+  "healthyResetMinutes": 30,
+  "bootGraceMinutes": 5,
+  "verifySeconds": 120,
+  "disableEnableGapSeconds": 3,
+  "reenableDisabledAdapter": true,
+  "disabledGraceMinutes": 10,
+  "rebootAfterFailedRecoveries": 0,
+  "rebootMinUnhealthyMinutes": 60,
+  "heartbeatMinutes": 60,
+  "logMaxBytes": 2097152,
+  "forceRequestMaxAgeMinutes": 5
+}
