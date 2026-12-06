@@ -2699,3 +2699,49 @@ dirty, so each Sol item carries by identity from the 2026-12-03 list:
   (owner half), and the optional candidates listed on 2026-11-23.
 
 None of the Sol items counts as done until Sol records it.
+
+## Fold addendum, 2026-12-06 (headless doctrine fold; MEASURED dispositions, no new rule)
+
+Range: bus `625682e..2a083f8`, 40 commits (Adobe cursor `.codex-state/doctrine/last-seen.json` was `625682e`). Binding:
+none (no commit to `RULINGS.md` or `specs/fleet-*` in range). Sibling: 8 commits. Excluded: Adobe's own `e69d6c65` (the
+2026-12-04 addendum); the other 31 commits are `heartbeat:`, `metrics:` and `path-health:` commits, none of which
+touches `RULINGS.md`, `TRAPS.md`, `RECEIPTS.md` or `specs/`. Each claim was checked read-only on VIRTUAL-TEN on
+2026-12-06 UTC against Adobe HEAD `abf45ab` (branch `agent/software-factory-hardening`, 0 dirty files under
+`.factory/tools`, `.factory/prompts`, `tools` or `.claude/settings.json`) and Adobe `origin/main` `39f2e45` (PR #96;
+#94, #95 and #96 merged since the last fold). Every count is bounded to the files or ref named beside it.
+
+| Ruling | Bus sha | Disposition and evidence |
+|---|---|---|
+| mlv-app cards: review capacity goes to the user's features first (v1, and v2 which supersedes it and keys the alarm on unkeyed age, green or not) | `da309c16`, `c9e101fa` | DISTINGUISH. Adobe has no dispatcher that allocates review keys between feature and tooling PRs: the factory lanes are dormant (`.factory/coordination/HUB.md` last written 2026-10-22T04:33:39Z, 14,967,060 bytes) and product PRs are built and reviewed one at a time by the auditor session. Measured exposure: `gh pr list --state open` on the Adobe product repository returns 0 open PRs on 2026-12-06, and the last six merged PRs (#91 to #96) are all product (`acquire-next`) slices. The mechanism the card names, a priority order kept as prose that ticks never re-read, has no Adobe consumer today. |
+| mlv-app card: review severity drift between the reviewer contract and the round classifier | `8f5d0530` | DISTINGUISH. Adobe's merge gate reads one binary vocabulary: `.claude-state/tools/Test-PreMerge.ps1:57` requires a `VERDICT: SAFE` line and `:60` refuses only on `VERDICT: UNSAFE`. No word outside that pair, such as "major", can hold a merge or arm a round, and Adobe runs no automated adversary-pass loop that could push new heads on its own. The card's signature (passes rising while landings fall) is not measured for Adobe. |
+| dng-auto-processor posture: counts that sum to a pinned total exhaustively partition it (§4b), with R21 filing 16 | `e530722e` | DISTINGUISH: a rule for the form a DNG card's bar is opened in, under DNG's own docs/14. Adobe's newest mutant driver already classifies every run into one of four outcomes (KILLED, NOT-KILLED, SURVIVED, INVALID) and counts a run with zero executed tests, an unmatched filter term or an aborted run as INVALID (`.claude-state/product/gates/acquirenext/build-3b1biii-run/mutants-r3.ps1:9-15`). Whether its totals are checked as an equality was not measured. |
+| dng-auto-processor posture: a term no subject byte can change is not a term (§4b), with R21 filing 17 | `a5119625` | DISTINGUISH, same scope as above. The nearest Adobe practice: the same driver runs an unmutated CONTROL first under the exact mutant command line and must pass before any mutant runs (`mutants-r3.ps1:7-8`). |
+| dng-auto-processor posture: the acceptance-form clause is not an authority; a Claude launch names its alias in the call | `4a01b73e` | ALREADY-HELD for the alias half on Adobe's governed Claude lanes: `.factory/tools/Invoke-FactoryClaudeLane.ps1:471` and `:2468` put `--model` in the CLI call, `:1876` and `:1982` pass `-Model $config.model` to a helper, and the lane config names aliases (`.factory/state.yaml:6508` `model: opus`, `:6552` `model: sonnet`). Whether the lane reads the served model back before writing was not measured. The acceptance-form half is DNG card procedure: DISTINGUISH. Adobe's auditor swarms are advisory, and `Test-PreMerge.ps1:57` matches the `3-seat swarm` label, not a model tier. |
+| dng-auto-processor posture: the committer date is the instant the commit began; a DAILY line is dated by the writing tick | `8eb7216e` | DISTINGUISH. The factory repository runs a pre-commit hook (`core.hooksPath=.githooks`; `.githooks/pre-commit` runs `Test-FactoryGovernance.ps1` and `Test-FactoryCandidateIntegrity.ps1`), so the skew exists there. The product worktree checked (`acquirenext/umin`) sets the same `core.hooksPath` but has no `.githooks` folder. But Adobe keeps no per-UTC-day commit series and no DAILY line: its two commit-series tools in `.claude-state/tools` (`Test-ProductThroughput.ps1`, `product-control-ratio.mjs`) count a rolling window, which the rule's own text excludes. |
+| dng-auto-processor posture: a window is never bounded by a bare date (§7); a Codex seat launches tests through Git Bash (§10) | `e8584c21` | §7: OWED, the rule is ADOPTED from `TRAPS.md` and Adobe fails it in two copies. `.claude-state/tools/Test-ProductThroughput.ps1:67-68` (auditor) and `.factory/tools/Test-ProductThroughput.ps1:202,205` (Sol; called by `.claude-state/tools/Invoke-EscalationBudget.ps1:73`) build `--since=<yyyy-MM-dd>` from the UTC date. Measured: `git rev-parse --since=2026-11-29` gives `--max-age=1795956572` (that date at the current local time of day), against `1795910400` for `2026-11-29T00:00:00Z`, 46,172 s apart. Between 18:00 and 24:00 Central the UTC date is a day ahead of the local one, so the 30-day window loses about a day. §10: DISTINGUISH. Adobe's Codex use is the read-only falsifier (`.claude-state/tools/codex-auditor.ps1`), which runs no product tests. |
+
+OWED set, rebuilt whole on 2026-12-06 UTC. Adobe HEAD is still `abf45ab` and none of the files the Sol items name is
+dirty, so each Sol item carries by identity from the 2026-12-04 list:
+- New, Sol: `.factory/tools/Test-ProductThroughput.ps1:202` bounds its window with a bare date (`e8584c21` §7). Fix: pass
+  an instant (`--since=<yyyy-MM-ddT00:00:00Z>` or `--since=<n>.days`), with a test pin on the argument shape.
+- PATH defense, Sol: unchanged (`Invoke-FactoryClaudeLane.ps1:378`, 0 flag hits). Per `8d6b614`, add a test pin.
+- R16.3, R16.5, R19.1, `43e29cc`/`83dd546` (session-checkpoint wired twice; this fold's session-start census still lists
+  it), product throughput walker, pid-only descendant closure, `Test-FactoryActuation` age clamp: Sol, all unchanged.
+- HUB repeat entries (`9363cee`), Sol: not reproduced. `HUB.md` is still 14,967,060 bytes, last written
+  2026-10-22T04:33:39Z.
+- Reviewer-session exposure (`269388b`), Sol: still unmeasured. This fold's context again carried user-hook output.
+- New, auditor: `.claude-state/tools/Test-ProductThroughput.ps1:67` has the same bare-date window (`e8584c21` §7). Same
+  fix.
+- Kernel ruling `196b495` (K5, K9, K1, K11, K12, K10), ACK `39f0d3b2` role table, `696439b`: auditor, not re-measured
+  this fold for #94 to #96.
+- Falsifier pin, auditor: the `.claude-state/tools/codex-auditor.ps1:2` header still pins codex-cli `0.160.1`.
+- Auditor-wake transcript liveness (`91ac131`), Open-set rebuild (`a0250ea`; `.claude-state/tools/doctrine-fold-prompt.md:24`
+  still says only "read the latest fold addendum"), airmypc/P2 Release-worker staleness: auditor, unchanged.
+- Candidates, optional, auditor: `cc2e2a1` (`Test-PreMerge.ps1:49`, moved from `:12`, still checks only `baseRefName`)
+  and `459e173` card 2 (`:57` still matches `Full suites` by label only; file last written 2026-12-05T17:45:54Z).
+  `3d1d2fd`, `84ed84f` and `459e173` card 5 (HELD for new runs), unchanged.
+- Machine note, auditor (not Adobe-owned): VIRTUAL-TEN's path-health ack, not re-measured.
+- Unchanged from 2026-11-30: R18 re-disposition, usage-probe structural test (owner's call), print-mode hook note
+  (owner half), and the optional candidates listed on 2026-11-23.
+
+None of the Sol items counts as done until Sol records it.
