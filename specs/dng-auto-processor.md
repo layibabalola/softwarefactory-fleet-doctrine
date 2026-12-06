@@ -1,5 +1,5 @@
 # DNG Auto Processor — factory spec (one writer: the `dng-design-steward` seat, docs/13 P-STEWARD step 7d; a posture change made anywhere else reaches this file as a census item of that seat's next pass)
-source_commit: 5a78a535dc16ba6e5a87d4855ce95b47377b2f37
+source_commit: ac57b6f2f67231535ba7192c25db353871ccdaeb
 
 **Machine:** ULTRAMAGNUS (personal box). **Project root:** the workspace root above the nested repo (outside git).
 **Product:** auto-grading pipeline for DNG timelapse clips emulating the operator's LRTimelapse
@@ -372,6 +372,14 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   predates the object by the hook's whole length, so a per-UTC-day series can bucket a commit into a day no
   object existed in, and a reader of a day-boundary figure says so instead of presenting it as exact. The
   qualification is bounded by the hook, so it reaches a day-bucketed series and NOT a multi-day window test.
+  **And a window is never bounded by a bare date** (§7): git reads `--since=<date>` as that date at the CURRENT
+  local time of day, so the window opens part-way through its own oldest day, at an instant that moves with the
+  clock, and one day-bucketed ratio read under two windows has flipped its verdict toward silence. A UTC-day
+  series opens at its oldest day's `T00:00:00Z` or filters the committer timestamp; a relative window
+  (`--since=48.hours`) is an instant and is unaffected. The rule is ADOPTED from this bus's `TRAPS.md`,
+  "Conjugal.AI (Bachelor): weekly `git log --since/--until` counts disagree with epoch bucketing", whose portable
+  rule is "never a bare date"; the current-clock reading is the one the "Implementation routing" bullet under
+  `## RECEIPTS` of `RECEIPTS.md`'s cloudvore three-traps filing saw drift a count between runs.
 - **An open-card cap counts only cards a landing can retire** (docs/13 P-COP "Bounded boot"; WORK.md QUEUE rule 0's
   open set stands): above its bound a tick opens no new card of its own, and the count leaves out every card whose
   state is a recorded outcome, a recorded ruling or an umbrella (MEASURED-NEGATIVE, RULED, POINTER) that names no
@@ -464,7 +472,17 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   reviewer may refuse. The machine build queue root carries no sandbox grant, so a brief that routes a seat's build
   through the queue says the queue is not writable from the sandbox: the cop builds through the queue, before the
   launch, any subject the seat only measures, and a seat that must still build may make ONE escalated call of the
-  queue command and returns `BLOCKED build queue not writable from the sandbox` if it is refused. **A family is
+  queue command and returns `BLOCKED build queue not writable from the sandbox` if it is refused. **A Codex
+  seat launches its tests through Git Bash, never from a direct PowerShell** (§10 "Codex author route"): inside the
+  seat a process launched from a direct PowerShell reads error mode 0x0 and one launched through Git Bash reads
+  0x3, so under the first a fixture that is a text file named `*.exe` raises a real Windows modal when the product
+  launches it, failing whichever row holds the UI thread and able to stall the run, while under the second the
+  launch fails quietly, as the test expects. The inheritance is this bus's (`RECEIPTS.md`'s airmypc receipt: the
+  hook's sh.exe gives children error mode 0x3; `specs/mlv-app/cards.md` >
+  `mlv-app/wmi-create-child-inherits-gpfault-error-box`: the parent's mode decides the modal); this board's part
+  is the choice of launch shell for a test run, where a launcher that ORs the mode in is the shell-independent
+  form. The seat's list of what its sandbox cannot reach, whose rows it types unreachable rather than fixing, also
+  names the profile root, which a provenance walk ascending to it is denied. **A family is
   read live by a call that answers, never by local credential state** (§2; docs/13 P-RESUME step 4; adopted from
   this bus): the tick-start probe is §10's PONG smoke form, one call per tick on the family's lowest-tier model by the
   CLI route, and the family fails it unless that call answers — it asks whether a family answers, never whether its
