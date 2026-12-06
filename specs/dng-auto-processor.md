@@ -1,5 +1,5 @@
 # DNG Auto Processor — factory spec (one writer: the `dng-design-steward` seat, docs/13 P-STEWARD step 7d; a posture change made anywhere else reaches this file as a census item of that seat's next pass)
-source_commit: 5adbe53381e1a2b46608cf56b75cb667e2a0158d
+source_commit: 5a78a535dc16ba6e5a87d4855ce95b47377b2f37
 
 **Machine:** ULTRAMAGNUS (personal box). **Project root:** the workspace root above the nested repo (outside git).
 **Product:** auto-grading pipeline for DNG timelapse clips emulating the operator's LRTimelapse
@@ -367,7 +367,11 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   **And it is dated by its committer date, never its author date** (§7): a landing rebased onto the trunk keeps the
   author date it was written under on its task branch and takes a new committer date when it joins, so the author
   date places it at a time it was reachable only from another ref, and on one live series the two fields gave a
-  ratio alarm opposite verdicts.
+  ratio alarm opposite verdicts. **But the committer date is the instant the commit BEGAN, not the instant the
+  commit object appeared** (§7): where a hook runs a build and suite before the object is written, the field
+  predates the object by the hook's whole length, so a per-UTC-day series can bucket a commit into a day no
+  object existed in, and a reader of a day-boundary figure says so instead of presenting it as exact. The
+  qualification is bounded by the hook, so it reaches a day-bucketed series and NOT a multi-day window test.
 - **An open-card cap counts only cards a landing can retire** (docs/13 P-COP "Bounded boot"; WORK.md QUEUE rule 0's
   open set stands): above its bound a tick opens no new card of its own, and the count leaves out every card whose
   state is a recorded outcome, a recorded ruling or an umbrella (MEASURED-NEGATIVE, RULED, POINTER) that names no
@@ -472,7 +476,10 @@ section it cites, or when its `KERNEL:` block differs from the one docs/13 P-STE
   file and a row per seat, with no byte gate; a card points at its ledger and is never the chronicle; caps are
   structural, never byte gates whose last remedy drops evidence (§5). **A DAILY
   line belongs to its own UTC day** (§5; docs/13 P-COP Step 5 points at it): the day is the writing
-  tick's own UTC date, and no tick rewrites, re-dates, folds or carries forward the totals of an earlier day's
+  tick's own UTC date — the instant it WRITES the line and never the instant it fired, governing the whole
+  `<date> <time>Z` prefix rather than the date alone, so that a seat's DAILY line and its own bookkeeping
+  commit fall on the SAME day and a cross-check of the two needs no correction — and no tick rewrites,
+  re-dates, folds or carries forward the totals of an earlier day's
   line, so a new day's first tick starts a new line; a day left with no line stands as a hole, never
   reconstructed into WORK.md, and is read from git and the deferred ticks' notes. **A mirror
   is derived; local master is the authority** (§3): CI speaks for master only when the run's commit carries
