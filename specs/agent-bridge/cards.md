@@ -226,3 +226,61 @@ check: command template: grep -a -E '^- <date-regex> ' <wal> | grep -a -cE 'even
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:566b87f32ae23c7a agent-bridge:e72ed7f5ae75
+
+## agent-bridge/20261207-separate-product-defects-from-test-fixture-blockers
+rule: review verdicts must separate product defects from test-fixture or apparatus-only findings; when a
+  candidate's production code is clear across review keys, a test-wrapper or harness finding routes to a
+  bounded test-fix round and must never trip a product-lineage CLOSE or multi-day cooldown.
+mechanism: Agent Bridge 2026-11-28..12-07: G7 pairing (PAIRING-CODE-2-T1, bank/pairing-code-2-t1-33375a16,
+  2,093 LOC peer_pairing.py) passed SOL Part A CLEAR/APPROVE with 0 product defects yet closed 5 times and
+  locked behind T3 (2026-12-05) over one test-wrapper timing bug (_LeafOpenSwap.before_open in
+  test_peer_pairing.py, DECISION-OWNER-STALL2-20261202-8778b36d.json). G4 relay policy (RELAY-WIRE-3,
+  relay_policy.py blob 91a0000f, 249 LOC) had 0 runtime defects across every key yet closed unmerged on
+  test-side findings (DECISION-OWNER-STALL3-20261203-59757c46.json). Both stalled critical-path MVP gates
+  G4, G6, G7, and G8.
+check: git -C "C:\!Layi Wkspc\agent-bridge" diff --name-only bank/pairing-code-2-d8558635 bank/pairing-code-2-t1-33375a16 (prints only test_peer_pairing.py)
+supersedes: none
+evidence: measured
+
+## agent-bridge/20261207-forbid-open-ended-contracts-and-cap-preflight-rounds
+rule: acceptance contracts must enumerate closed, finite behavioral checks and declared domain mutants;
+  open-ended negative clauses ("no other side effect") and self-referential meta-guards on the test file
+  itself are forbidden, and card-text pre-flight is capped at one round before executing or scoping down.
+mechanism: Agent Bridge 2026-11-20..12-04: three lineages failed to converge because open-ended test
+  contracts let adversarial review invent unbounded synthetic mutants. G10-INSTALL-RUN-1 suffered 6
+  consecutive pre-flight SOL blockers before 1 line of code was written, bloating CARD.md from 48,821 B
+  to 140,470 B with blocker counts 4, 7, 9, 5, 5 (DECISION-G10-INSTALL-RUN-1-ROUTE4-2d619587.json).
+  G10J-HTML-APPROVAL-404-1-N grew to 1,015 test LOC for a 2-line product fix and closed 3-0 on an
+  Accept-Language-triggered synthetic mutant (DECISION-G10J-HTML-APPROVAL-404-1-N-LINEAGE-CLOSED-7e008038.json).
+  RELAY-WIRE-3 closed unmerged on an in-test __builtins__ guard (1,591 test LOC for 249 product LOC).
+check: python -c "import json; d=json.load(open(r'C:\!Layi Wkspc\agent-bridge\.claude-state\coordination\decisions\DECISION-G10-INSTALL-RUN-1-ROUTE4-2d619587.json')); print(d['cause_attribution'])" (shows 48,821 to 140,470 B and 4, 7, 9, 5, 5 blockers)
+supersedes: none
+evidence: measured
+
+## agent-bridge/20261207-throughput-gates-must-not-starve-critical-path-mvp
+rule: a rolling throughput guard (such as a 7-day product-landing floor) must never lock a board out of
+  critical-path release-gate work in favour of low-priority stale audit debt; when rolling acceptance drops
+  below 50% or decision-to-merge exceeds 3.0, recalibrate review rules and prioritize blocked release gates.
+mechanism: Agent Bridge 2026-11-07..12-07: weekly scorecard acceptance collapsed monotonically across 4
+  consecutive RED scorecards: SCORECARD-006 5/5 (100%), SCORECARD-007 4/5 (80%), SCORECARD-008 3/5 (60%),
+  SCORECARD-009 2/5 (40%), SCORECARD-010 1/5 (20%). Decision overhead hit 885 decision files across 162 PR
+  merges (5.46 decisions/merge; 41 RELFORKs, 134 LINEAGE rulings). Because stop-rule closures kept 7-day
+  landings below 10, KR-PRODUCT gate (b) barred critical-path MVP cards and forced RELFORK35..40 to burn
+  97% weekly quota on JOURNEY-HUNT-36..38 (CARDS 0) and October r0 audit micro-bugs (R0-WALK-3,
+  NOLOSS-SOLD1-PICKLE, CBD-B-8).
+check: git -C "C:\!Layi Wkspc\agent-bridge" show github/master:docs/internal/scorecards/SCORECARD-010.json (1 of 5 accepted, 83 decision files)
+supersedes: none
+evidence: measured
+
+## agent-bridge/20261207-account-scoped-pause-and-all-lane-token-receipts
+rule: quota pause markers must bind the signed-in account identity so rotating to a fresh account clears
+  the pause automatically without manual file moves, and every inference lane (including in-session Claude
+  subagents) must emit a per-task token/cost receipt so scorecards measure real spend.
+mechanism: Agent Bridge 2026-10-05..12-07: 12 pause markers had to be moved aside manually after account
+  rotations because the marker held only a timestamp (specs/agent-bridge/factory-practices.md Gap 6), and
+  all 50 tasks across SCORECARD-001.json..SCORECARD-010.json on github/master record usage.measured=false
+  because Claude implementer and A/B/C review subagents write no usage receipt while only Codex SOL writes
+  lane-receipts/*.receipt.json.
+check: python -c "import glob,json; s=[json.load(open(p)) for p in sorted(glob.glob(r'C:\abwt\master-tools\docs\internal\scorecards\SCORECARD-*.json'))]; print(sum(1 for d in s for t in d['tasks'] if not t['usage']['measured']), 'of', sum(len(d['tasks']) for d in s), 'unmeasured')" (prints 50 of 50 unmeasured)
+supersedes: none
+evidence: measured

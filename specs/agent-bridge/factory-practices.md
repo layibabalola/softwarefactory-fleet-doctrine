@@ -421,3 +421,20 @@ CLI; how many of the audit entries' drift attributions are right.
 
 - A measured way to keep a before-and-after audit quiet on a shared checkout.
 - Any record of an independent key that is neither CI nor a model.
+
+---
+
+## Filing 2 addendum (measured 2026-12-07, github/master `66e49c9b`)
+
+**Window:** 2026-10-08 to 2026-12-07 (60 days; 162 first-parent PR merges `5ed58c2e^..66e49c9b`, PRs #209..#418).
+
+### New measured gaps (Gaps 13–16)
+
+13. **Monotonic scorecard acceptance collapse (4 consecutive RED scorecards).** Measured across `docs/internal/scorecards/SCORECARD-001.json`..`SCORECARD-010.json` on `github/master` (`66e49c9b`): acceptance held 5/5 (100%) in `SCORECARD-004..006`, then dropped monotonically across four straight weeks: `SCORECARD-007` 4/5 (80%), `SCORECARD-008` 3/5 (60%), `SCORECARD-009` 2/5 (40%), `SCORECARD-010` 1/5 (20%). Every one of the 50 tasks across all 10 scorecards records `usage.measured: false` because Claude Agent-tool subagents emit no per-task token/cost receipt.
+14. **Governance-to-merge ratio exceeded the board's own stall threshold.** Between 2026-10-08 and 2026-12-07, `.claude-state/coordination/decisions/` accumulated 885 decision files against 162 first-parent PR merges (**5.46 decision files per merge**, exceeding the `KERNEL.md` stall alarm of >5), including 41 `RELFORK` forks, 134 `LINEAGE` adjudications, 37 `CLOSE` records, and 58 `OWNER` relays.
+15. **Test-fixture / open-ended meta-guard blockers closed product-CLEAR critical-path MVP code.**
+    - `PAIRING-CODE-2-T1` (G7, `bank/pairing-code-2-t1-33375a16`): `agent_bridge/peer_pairing.py` (2,093 LOC) passed SOL Part A CLEAR/APPROVE (0 product defects), yet the G7 lineage closed 5 times and time-gated to T3 over one test-wrapper bug (`_LeafOpenSwap.before_open` in `test_peer_pairing.py`).
+    - `RELAY-WIRE-3` (G4, `card/relay-wire-3`): `agent_bridge/relay_policy.py` (249 LOC, blob `91a0000f`) had 0 product defects across every review key yet closed unmerged on self-referential in-test guards (1,591 test LOC).
+    - `G10J-HTML-APPROVAL-404-1-N` (G10j): a 2-line product change in `dashboard_server.py` grew to 1,015 test LOC and closed 3-0 on an `Accept-Language`-triggered synthetic mutant under an open-ended side-effect clause.
+    - `G10-INSTALL-RUN-1` (G10): 6 consecutive pre-flight SOL BLOCKERs before 1 line of code was written, bloating `CARD.md` from 48,821 B to 140,470 B (`DECISION-G10-INSTALL-RUN-1-ROUTE4-2d619587.json`).
+16. **Throughput gate (`KR-PRODUCT` gate (b)) deadlocked critical-path MVP delivery.** When stop-rule closures kept 7-day product landings below 10, `gate (b)` locked the board out of MVP release gates and forced `RELFORK35..40`, `JOURNEY-HUNT-36..38` (`CARDS 0`), and `R0-WALK-3` to burn 97% of weekly Claude capacity on stale October `r0` audit micro-bugs (`NOLOSS-SOLD1-PICKLE`, `CBD-B-8`) while product-CLEAR G7 and G4 branches sat banked. See `specs/agent-bridge/cards.md` (2026-12-07 cards) and `review/agent-bridge-kernel-2026-12-07` (`adjudications/factory-kernel/agent-bridge.md`).
