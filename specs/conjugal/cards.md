@@ -586,3 +586,17 @@ check: the review record lists every shell start on the fixture paths beside the
   pin, and a resolver or start-up inventory (a grep of `-l`/`--login`) is run on a known positive.
 supersedes: none
 evidence: measured
+
+## conjugal/pinned-tool-path-falls-back-to-path-or-refuses
+rule: a delivery tool that pins an absolute path to an external CLI (a package-manager link, an installer
+  shim) checks that the path exists at call time. When it is missing, the tool falls back to a named PATH
+  lookup, or refuses with a named code and the override variable. It never hands a dead path to process
+  creation: the bare "file not found" that results names no tool, and on 2026-12-01 it stopped a key's
+  capacity probe until the path was read out of the source.
+mechanism: A pinned CLI path silently disappears after a package-manager change, and every probe and
+  launch that uses it fails with an unnamed `WinError 2`. Recorded cost: one key dispatch delayed, plus the
+  diagnosis needed to find it.
+check: a unit test points the pinned path at a missing file and asserts the PATH fallback, and a second
+  test with an empty PATH asserts the named refusal.
+supersedes: none
+evidence: measured
