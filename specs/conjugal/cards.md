@@ -673,3 +673,17 @@ check: `grep -nE '\[\[.*==|case .* in|shopt -s (nocasematch|extglob)' <test-scri
   demonstrates case-folding acceptance.
 supersedes: none
 evidence: measured
+
+## conjugal/minimum-text-never-cuts-register-duties
+rule: a minimum-text pass cuts redundant prose, never a duty-bearing sentence required by a K2 register row or
+  key rules (input model, containment/shell starts, fixture helpers, and the no-security-path sentence with
+  changed-path evidence); before declaring, confirm every declared ref resolves on origin and pre-key passes
+  cover both review vendors.
+mechanism: in two Conjugal verification rounds (2026-12-02), every executable bar and mutation arm held, but
+  applying a line cap as a deletion pass stripped required register sentences and scope sections; the verifier
+  enforces the register, not the line cap, so both rounds refused.
+check: `grep -c -F 'touches no security-sensitive path' <declaration>` prints `>=1` when citing a no-security-
+  path row, and `git ls-remote origin <declared-ref>` prints a line per named ref (in Conjugal, `claim-lint.py
+  --decl <declaration>` also exits 0 for `MISSING_K2_SENTENCE` and `MISSING_CLAUSE`).
+supersedes: none
+evidence: measured
