@@ -496,3 +496,11 @@ mechanism: An idle verifier floor committed a heartbeat-only record on every wak
 check: The commit helper's own test runs an idle wake against a fixture repo and asserts HEAD and the commit count are unchanged while the floor's observation of the stamp advances. Over a week, count the floor's idle-subject commits on master; the expected count is 0.
 supersedes: none
 evidence: measured
+
+## conjugal/codex-key-waits-in-one-long-yield
+rule: A Codex seat that waits on a long test run starts it in the background with output redirected to a log, waits with one empty write_stdin at yield_time_ms 300000 per wait, then greps the whole log for result lines, exit codes, failing ids and the lines its grading names, printing at most 300 lines at once.
+mechanism: Every poll turn re-reads the whole context, so short polls on a 10-50 min run multiply input tokens; codex-cli 0.163.0 honours a requested wait exactly and caps one empty wait at background_terminal_max_timeout, default 300000 ms.
+  Measured over 16 consecutive verify-only keys: 130.1M of 217.7M tokens (60%) were empty polls, all at yield_time_ms 60000 or less (130 polls at 60.0 s gaps); "read only the final lines" was rejected in review because it drops grading evidence named elsewhere in a log.
+check: In a key rollout, the share of tokens spent on turns whose only call is an empty write_stdin should fall well below 60%, with poll gaps near 300 s.
+supersedes: none
+evidence: measured
