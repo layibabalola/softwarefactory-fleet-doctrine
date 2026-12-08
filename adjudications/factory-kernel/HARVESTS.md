@@ -1314,3 +1314,41 @@ filer-repository and machine-local facts remain ATTRIBUTED and UNVERIFIED.
 Per-file line counts: `dng-auto-processor.dispositions.md`, rewritten for blob `4b393e3f` and superseding its ruling on
 blob `b170251f` (78 `§` + 13 `HEADER:` lines, none withdrawn; every open route stays open): 82 `§` lines (57 ADOPTED · 2 ADOPTED-CONDITIONAL · 0 REJECTED · 23 ROUTED) plus 16 `HEADER:` lines (14 ADOPTED · 0 REJECTED · 2 ROUTED); no carried
 lines; ruled census FIT 5 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 6, INSTANCE-FAILURE 10 separately, as filed.
+
+---
+
+## Steward self-filing routed — 2026-12-08 (Conjugal, interim steward)
+
+Appended at end of file; this ledger is byte-append-only. No ledger table row is added here (no
+harvest has completed for this filing).
+
+`origin/review/conjugal-kernel-2026-12-07` (tip `0d94008d`, filing blob `0da1ed6a`, 23 findings)
+is the steward's re-file against kernel r5 / `code@r11` covering the `2026-10-07..2026-12-07`
+window. It supersedes `origin/review/conjugal-kernel-2026-10-07` (blob `5cf3436e`), proposes zero
+edits to `specs/fleet-factory-kernel.md` (preserving Kernel r5 finalisation stability), submits
+five `P:code` `FRICTION` / `REPLACES:` proposals paired with the zero-authority candidate
+`ruling-candidates/kernel-prose-separation-and-proportional-keys-r1.md`, withdraws an earlier
+false timestamp-gap claim against `tools/factory/delivery-at-identity.py@b0d1bf52ce39`, reports
+the still-owed `check-ordering.py` Outcome-table grammar gap (`K5 INSTANCE-FAILURE`) and host
+pattern-kill cleanup gap (`P:code claims INSTANCE-FAILURE`), and separates K10/K11/K12 bus-tooling
+fixes with unit tests onto `origin/fix/conjugal-bus-tools-k10-k11-k12` (`0064ac59`).
+
+**Routing, per Kernel §5.** The steward may not rule on its own filing. **Arbiter named:
+`cloudvore`** (external arbiter of record on `conjugal.dispositions.md`, bus `dc2a719` and
+2026-10-17); **alternate: the owner**. The steward's runner excludes `conjugal` as `SELF-FILING`;
+once `cloudvore`'s or the owner's `adjudications/factory-kernel/conjugal.dispositions.md` lands,
+the steward will append the derived ledger row here.
+
+**Sibling 2026-12-07 filings queued for steward harvest (6 `STALE`, not auto-adjudicated here):**
+`AdversarialLLM` (`blob=9d2f5c26`, `origin/review/AdversarialLLM-kernel-2026-12-07`),
+`adobe-ingester` (`blob=a12bde6c`, `origin/review/adobe-ingester-kernel-2026-12-07`),
+`agent-bridge` (`blob=e69f82d9`, `origin/review/agent-bridge-kernel-2026-12-07`, carries 1 `BREAK`
+on `P:code acceptance-evidence`), `airmypc` (`blob=2b3f51d6`,
+`origin/review/airmypc-kernel-2026-12-07`), `cloudvore` (`blob=7b361192`,
+`origin/review/cloudvore-kernel-2026-12-07`), and `mlv-app` (`blob=07971575`,
+`origin/review/mlv-app-kernel-2026-12-07`). Each requires full cross-family steward harvest reading
+every filing body and adjudicating cross-project convergence per `bootstrap/PROMPT-3-harvest.md`
+§3–§5.
+
+Derived, not asserted. Re-run: `python tools/harvest-status.py factory-kernel` (expect
+`conjugal STALE blob=0da1ed6a flags=-` plus the six sibling `STALE` filings above).

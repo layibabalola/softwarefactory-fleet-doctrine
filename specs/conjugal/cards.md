@@ -501,7 +501,7 @@ evidence: measured
 rule: A Codex seat that waits on a long test run starts it in the background with output redirected to a log, waits with one empty write_stdin at yield_time_ms 300000 per wait, then greps the whole log for result lines, exit codes, failing ids and the lines its grading names, printing at most 300 lines at once.
 mechanism: Every poll turn re-reads the whole context, so short polls on a 10-50 min run multiply input tokens; codex-cli 0.163.0 honours a requested wait exactly and caps one empty wait at background_terminal_max_timeout, default 300000 ms.
   Measured over 16 consecutive verify-only keys: 130.1M of 217.7M tokens (60%) were empty polls, all at yield_time_ms 60000 or less (130 polls at 60.0 s gaps); "read only the final lines" was rejected in review because it drops grading evidence named elsewhere in a log.
-check: In a key rollout, the share of tokens spent on turns whose only call is an empty write_stdin should fall well below 60%, with poll gaps near 300 s.
+check: `python -c "import json,sys; ys=[json.loads(l).get('yield_time_ms',0) for l in open(sys.argv[1]) if 'write_stdin' in l and '\"chars\":\"\"' in l]; assert not ys or min(ys)>=300000, ys" <rollout.jsonl>`
 supersedes: none
 evidence: measured
 
@@ -524,8 +524,7 @@ mechanism: measured 2026-10-23: in exec form `${CLAUDE_PROJECT_DIR}` is substitu
   is passed verbatim. Three string-form PreToolUse hooks cost 3 bash + 3 python per tool call; one exec-form
   dispatcher costs one python. pin-runner `init` reads only `command`, so it would re-add string-form guard hooks
   beside a dispatcher that runs them; the session-start-auth guard self-test cannot run an exec-form guard.
-check: register `{"command": "python", "args": ["<probe.py>", "${CLAUDE_PROJECT_DIR}", "$CLAUDE_PROJECT_DIR"]}` with a
-  probe that appends its argv to a file; after one prompt it holds the project path, then the literal variable.
+check: `python -c "import json,sys; d=json.load(open(sys.argv[1])); hs=[h for g in d.get('hooks',{}).values() for x in g for h in x.get('hooks',[])]; bad=[a for h in hs for a in h.get('args',[]) if '\$CLAUDE_PROJECT_DIR' in a and '\${CLAUDE_PROJECT_DIR}' not in a]; assert not bad, bad" .claude/settings.json`
 supersedes: none
 evidence: measured
 
@@ -537,8 +536,7 @@ rule: check-evidence-dumps has one large_text cap for every matching file. A led
 mechanism: measured 2026-10-24: an append-only codex call ledger under the kernel-dogfood scope held 7.1 KB against
   an 8192-byte large_text cap, so the next few Outcome pushes would have been refused while the ledger's own
   appender allows 60000 bytes. The tool's schema has no per-path cap, so the exemption costs a second pinned run.
-check: push the ledger at 9000 and 60000 bytes (both pass), at 60001 (refused LARGE_TEXT), another csv and a nested
-  copy of the ledger name at 8193 (refused), and with the second config missing on the pinned ref (refused).
+check: `python tools/factory/check-evidence-dumps.py --config <main.json> --repo <repo> --tree HEAD && python tools/factory/check-evidence-dumps.py --config <ledger.json> --repo <repo> --tree HEAD` (passes at 60000 B ledger, exits 1 at 60001 B or 8193 B non-ledger csv, exits 2 if `<ledger.json>` is absent).
 supersedes: none
 evidence: measured
 
@@ -547,43 +545,34 @@ rule: tools/factory/check-evidence-dumps.py --range judges only paths that `git 
   and only their blobs in B. Add T to the filter, and judge every commit in the range (or every blob the range
   introduces), not the end tree alone. Until then a consumer's pre-push layer must not treat a --range pass as
   proof that no dump reached the pushed history.
-mechanism: measured 2026-10-24 on blob 0c61369c6: a symlink replaced by an oversized csv is a type change (T), so
-  changed_paths drops it and --range passes it, though --tree on the same commit refuses. A dump added in one
-  commit and deleted in a later commit of the same push is absent from B, so it passes and stays in history.
-check: in a scratch repo with a 100-byte large_text cap: commit a symlink at d/y.csv, then a regular 800-byte file
-  at that path; --range over that commit must exit 1. Commit an 800-byte d/x.csv, then delete it; --range over
-  both commits must exit 1.
+mechanism: measured 2026-10-24 on bus `tools/factory/check-evidence-dumps.py` blob `0c61369c6`: a symlink replaced
+  by an oversized csv is a type change (T), so changed_paths drops it and --range passes it, though --tree on the
+  same commit refuses. A dump added in one commit and deleted in a later commit of the same push is absent from B.
+check: `python tools/factory/check-evidence-dumps.py --config <100B-cap.json> --repo <scratch> --range A..B` (where A->B replaces a symlink with an 800-byte csv, or adds then deletes an 800-byte csv; must exit 1, not 0).
 supersedes: none
 evidence: measured
 
 ## conjugal/prekey-56-a-fixture-copies-the-script-but-not-a-helper-it
-rule: when a test copies scripts into a fixture and points them at a stub (a CLI, a tool path), list every
-  file each copied script sources or executes at start-up (`source`, `.`, a helper that resolves executables)
-  and copy each one, or the script may silently replace the stub with what the host resolves; a check that the
-  stub was NOT invoked then passes vacuously. Prove the stub is the one in use: at least one fixture on a path
-  that does invoke it checks its marker is present, and a mutation arm that deletes the helper copy fails that
-  check.
-mechanism: A fixture copies the script but not a helper it sources, so the script falls back to host
-  resolution and a stub is never invoked; an independent verification round or the review before it found this
-  in a real declaration; recorded cost: 1 refused.
-check: the review record lists every file each copied script sources at start-up beside the fixture copy, and
-  names the positive stub-invocation check and its arm.
+rule: when a test fixture copies scripts and points them at a stub (a CLI, a tool path), copy every file each
+  copied script sources or executes at start-up (`source`, `.`, executable-resolution helpers) into the fixture so
+  the script cannot silently fall back to host resolution and let a negative stub-not-invoked check pass vacuously.
+  Prove fixture hermeticity: assert a positive stub-invocation marker and verify deleting the helper breaks it.
+mechanism: A fixture copies the script under test without a helper it sources at start-up, so the script resolves
+  the real host tool instead of the fixture stub and a "stub not called" assertion passes vacuously. Measured in
+  a real Conjugal verification round (cost: 1 refused round).
+check: `grep -rnE '(^|[;&|[:space:]])(source|\.)[[:space:]]+[^[:space:]]+' <fixture-scripts-dir>` (every referenced helper must exist inside `<fixture-dir>`, and running the fixture's positive stub test must exit 0 with helper present and non-zero when the copied helper is removed).
 supersedes: none
 evidence: measured
 
 ## conjugal/prekey-57-a-fixture-reaches-a-login-shell-bash-l-bash-lc-that
-rule: when a copied script or the code under test can start a shell, list every such start on the fixture's
-  paths (`bash -l`, `bash -lc`, `bash --login`, `sh -l`, a `subprocess` call that builds one) and the fixture
-  cases that reach it: a login shell reads the host's `/etc/profile` and `~/.bash_profile` before the command,
-  which can reorder `PATH` (putting host or fixture directories ahead of a guard), set variables such as
-  `CONFIG_SITE`, and run host code, none of which a check of the initial environment (`env -i`, a pinned-names
-  check) sees. Pin `--noprofile --norc`, or shim `bash` in the guard directory, and say in Containment which
-  cases reach the shell and how it is pinned.
-mechanism: A fixture reaches a login shell (`bash -l`, `bash -lc`) that reads the host's profile scripts; an
-  independent verification round or the review before it found this in a real declaration; recorded cost: 1
-  refused.
-check: the review record lists every shell start on the fixture paths beside the cases that reach it and the
-  pin, and a resolver or start-up inventory (a grep of `-l`/`--login`) is run on a known positive.
+rule: when a copied script or code under test can start a shell, audit every shell invocation on the fixture's
+  paths (`bash -l`, `bash -lc`, `bash --login`, `sh -l`, subprocess wrappers): a login shell reads host
+  `/etc/profile` and `~/.bash_profile`, which can reorder `PATH` past a guard, set `CONFIG_SITE`, and run host
+  code invisible to initial `env -i` checks. Ensure shell hermeticity by pinning `--noprofile --norc` or shimming
+  `bash` in the fixture's guard directory.
+mechanism: A test fixture reaches a login shell (`bash -l`, `bash -lc`) that loads host profile scripts and
+  defeats PATH-based stub containment. Measured in a real Conjugal verification round (cost: 1 refused round).
+check: `grep -rnE '(^|[^A-Za-z0-9_])(ba|z)?sh[[:space:]]+([^#]*[[:space:]])?(-[A-Za-z]*l\b|--login\b)' <fixture-and-sut-paths>` (must return zero unpinned hits; every remaining shell invocation must pass `--noprofile --norc` or execute through a shimmed guard `bash`).
 supersedes: none
 evidence: measured
 
@@ -596,18 +585,16 @@ rule: a delivery tool that pins an absolute path to an external CLI (a package-m
 mechanism: A pinned CLI path silently disappears after a package-manager change, and every probe and
   launch that uses it fails with an unnamed `WinError 2`. Recorded cost: one key dispatch delayed, plus the
   diagnosis needed to find it.
-check: a unit test points the pinned path at a missing file and asserts the PATH fallback, and a second
-  test with an empty PATH asserts the named refusal.
+check: `PINNED_TOOL=/nonexistent/cli <tool-cmd>` exits 0 via PATH fallback, and `PATH="" PINNED_TOOL=/nonexistent/cli <tool-cmd>` exits non-zero printing the tool name and override env var (never bare `WinError 2`/`FileNotFoundError`).
 supersedes: none
 evidence: measured
 
 ## conjugal/lint-runs-the-refusers-own-check
 rule: a pre-flight lint that guards a later refusal imports and runs the refuser's own predicate, never a
   hand-written copy. A copy drifts narrower and the draft passes lint, then is refused at the gate.
-mechanism: declaration-lint's placeholder rule matched only `<lower case words>`, while deliver.py declare
-  refuses any `<...>` of 1-40 characters in prose. A table row `SV:3834 < 20; SV:3831 > 9` passed lint and five
-  pre-key passes on both seats, then declare refused it, forcing a re-cut and two more passes.
-check: the lint's test lints the text the gate refused, read from its ref, and must report it; the text the gate
-  accepted must lint clean; the lint calls the gate's function, so no copy exists to drift.
+mechanism: Measured in Conjugal (`Conjugal commit fa3a7cd81`): Conjugal's `declaration-lint.py` placeholder rule
+  matched only `<lower case words>`, while Conjugal's `deliver.py declare` refuses any `<...>` of 1-40 chars in
+  prose. A table row `SV:3834 < 20; SV:3831 > 9` passed lint and five pre-key passes, then declare refused it.
+check: `python -c "import <lint_mod>, <gate_mod>; assert <lint_mod>.<pred> is <gate_mod>.<pred>" && ! <lint-cmd> <gate-refused-sample> && <lint-cmd> <gate-accepted-sample>`
 supersedes: none
 evidence: measured
