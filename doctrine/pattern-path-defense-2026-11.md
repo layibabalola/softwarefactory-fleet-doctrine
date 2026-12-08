@@ -6,8 +6,9 @@ machine acks it separately (section 5), because PATH belongs to a machine, not t
 the fleet. Have every machine ack."* (Layi, 2026-11-14, in chat; relayed from the AdversarialLLM
 controller session on VIRTUAL-TEN to a bus session, which authored this file.)
 **Evidence:** `TRAPS.md`, the entry "An overlong Windows PATH can break shell-string child commands
-while direct executables still work" (AdversarialLLM, 2026-08-17), and its recurrence entry of
-2026-11-14 from ULTRA-MAGNUS.
+while direct executables still work" (AdversarialLLM, 2026-08-17), its recurrence entry of
+2026-11-14 from ULTRA-MAGNUS, and its third recurrence entry of 2026-12-03 from DEL-01-2502-LT
+(`context-ultra-salesforce`, past the 32,767-character environment limit).
 **Instruments:** `tools/Repair-MachinePath.ps1` (check, repair, publish),
 `tools/Get-FleetPathHealthStatus.ps1` (reader), `tools/Repair-MachinePath.tests.ps1`.
 **Relationship to existing doctrine:** extends `SELF-HOSTED-WINDOWS-RUNNER.md` step 4 (host
@@ -22,6 +23,28 @@ Both incidents on the bus had PATH over 8,191 characters, the limit Microsoft do
 (2026-11-14). In both, any child that went through `cmd.exe` could no longer find tools by name,
 while pwsh, bash and direct executable calls still worked. That includes npm install scripts,
 `actions/setup-go`'s `go env`, and Node's `execSync('git …')`. The exact threshold was not isolated.
+
+Past **32,767 characters** (Windows' single environment-variable ceiling), the failure mode changes
+from `cmd.exe` lookup loss to whole-session breakage. Measured first-hand on DEL-01-2502-LT
+(2026-12-03, User PATH at 34,041 characters across 279 entries, 266 of them dead
+`...\Temp\cu-setup-cleanup-admission-<guid>\dotnet-home\.dotnet\tools` entries; an earlier
+255-entry overflow on 2026-11-09 is recorded in `context-ultra-salesforce docs/ROADMAP.md`):
+
+- **User environment dropped at logon:** Windows could not apply the user environment block, so new
+  shells received only the Machine PATH (296 chars, losing user-scoped tools like `git`) and `TEMP`
+  fell back to `C:\Windows\TEMP`.
+- **Child-process startup failures (`0xC0000017`):** scheduled tasks, CIM-created processes, and
+  children launched with an augmented PATH (e.g., Claude Desktop) died during startup with
+  `0xC0000017` or "The system cannot execute the specified program".
+- **Shell surfaces dead across reboots:** Start menu, Search, and taskbar dragging stopped
+  responding (`sihost.exe`, `StartMenuExperienceHost.exe`, `SearchHost.exe`,
+  `ShellExperienceHost.exe` missing and unable to restart). Rebooting does not clear it because the
+  oversized User PATH is persisted in `HKCU\Environment` and reloads on every sign-in. First triage
+  easily misblames desktop heap exhaustion; check `reg query HKCU\Environment /v Path` length first.
+- **Manual registry repair detail:** when repairing by hand (while `-Apply` is held), write
+  `HKCU:\Environment` `Path` with `Set-ItemProperty -Type ExpandString` (`REG_EXPAND_SZ`), not
+  `[Environment]::SetEnvironmentVariable` in Windows PowerShell (which writes `REG_SZ` and stops
+  `%USERPROFILE%` references from expanding), then sign out and back in.
 
 The growth on ULTRA-MAGNUS has a cause we can read in source. The .NET CLI's first-run step adds the
 global-tools folder to the **persisted User PATH** (registry, `CurrentUser`) unless
@@ -95,7 +118,12 @@ is the adoption step. **The bus never installs it.** Two shapes that fit:
   (alert: repair due), and anything else (1, 2, 4, or 5 if `-NoPush` slipped in) means no ack was published (alert). Do not
   alert on "non-zero" here: a successful ack is never 0.
   Launch it through a hidden-window shim, not a bare `pwsh.exe` under an Interactive principal
-  (see the 2026-08-30 TRAPS entry on console windows).
+  (see the 2026-08-30 TRAPS entry on console windows). Set `GCM_INTERACTIVE=never` and
+  `GIT_TERMINAL_PROMPT=0` in the task wrapper so a missing git credential fails fast (exit 4)
+  instead of hanging on a hidden prompt. Resolve an explicit 64-bit PowerShell 7 `pwsh.exe` path
+  (e.g., `%ProgramFiles%\PowerShell\7\pwsh.exe`): `Repair-MachinePath.ps1` requires PowerShell 7
+  (`$IsWindows`), Windows PowerShell 5.1 exits 2 (`UNEVALUABLE`), and a `WindowsApps` Store alias
+  can fail to launch from some agent shells.
 
 A capability with no caller protects nothing (`heartbeats/README.md`). One fixed PATH that nobody
 rechecks just restarts the same slow growth.
