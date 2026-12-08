@@ -541,3 +541,17 @@ check: push the ledger at 9000 and 60000 bytes (both pass), at 60001 (refused LA
   copy of the ledger name at 8193 (refused), and with the second config missing on the pinned ref (refused).
 supersedes: none
 evidence: measured
+
+## conjugal/evidence-dumps-range-skips-type-changes-and-transients
+rule: tools/factory/check-evidence-dumps.py --range judges only paths that `git diff --diff-filter=AM A B` lists,
+  and only their blobs in B. Add T to the filter, and judge every commit in the range (or every blob the range
+  introduces), not the end tree alone. Until then a consumer's pre-push layer must not treat a --range pass as
+  proof that no dump reached the pushed history.
+mechanism: measured 2026-10-24 on blob 0c61369c6: a symlink replaced by an oversized csv is a type change (T), so
+  changed_paths drops it and --range passes it, though --tree on the same commit refuses. A dump added in one
+  commit and deleted in a later commit of the same push is absent from B, so it passes and stays in history.
+check: in a scratch repo with a 100-byte large_text cap: commit a symlink at d/y.csv, then a regular 800-byte file
+  at that path; --range over that commit must exit 1. Commit an 800-byte d/x.csv, then delete it; --range over
+  both commits must exit 1.
+supersedes: none
+evidence: measured
