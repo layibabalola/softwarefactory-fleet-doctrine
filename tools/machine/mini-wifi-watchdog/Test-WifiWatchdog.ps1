@@ -896,6 +896,9 @@ try {
         $do = ('' | & $pw -NoProfile -NonInteractive -File $depFile -Target pc-mini1 -Action Install -Apply 2>&1) -join "`n"
         $dc = $LASTEXITCODE
         Assert ($dc -eq 3 -and $do -match 'result=REFUSED-NO-CONSOLE') "deploy: -Apply is refused when input is redirected, as in an agent's shell (exit $dc)"
+        $do = ('' | & $pw -NoProfile -NonInteractive -File $depFile -Target pc-mini1 -Action Install -Apply -Yes 2>&1) -join "`n"
+        $dc = $LASTEXITCODE
+        Assert ($dc -eq 3 -and $do -match 'result=REFUSED-NO-CONSOLE') "deploy: -Apply -Yes is still refused when input is redirected (exit $dc)"
         $do = (& $pw -NoProfile -NonInteractive -File $depFile -Target 'a;b' -Action Status 2>&1) -join "`n"
         Assert ($do -match 'has characters this script does not pass to ssh') 'deploy: a target with shell characters is refused before ssh'
     } finally {

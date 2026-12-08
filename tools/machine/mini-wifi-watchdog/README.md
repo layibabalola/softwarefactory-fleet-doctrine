@@ -21,9 +21,10 @@ Remove (logs are kept unless you add `-RemoveLogs`):
 pwsh -NoProfile -File "<bus>\tools\machine\mini-wifi-watchdog\Deploy-WifiWatchdog.ps1" -Target pc-mini1 -Action Uninstall -Apply
 ```
 
-Every `-Apply` asks you to type the mini's name back (`pc-mini1` above) before anything is copied. A different
-answer prints `NOT-CONFIRMED` and changes nothing. Deploy refuses `-Apply` outright when its input is redirected,
-as it is in an agent's shell: it prints `REFUSED-NO-CONSOLE` and exits 3.
+Every `-Apply` asks you to type the mini's name back (`pc-mini1` above) before anything is copied, unless you add
+`-Yes` at an interactive terminal. A different answer prints `NOT-CONFIRMED` and changes nothing. Deploy always
+refuses `-Apply` (even with `-Yes`) when its input is redirected, as it is in an agent's shell: it prints
+`REFUSED-NO-CONSOLE` and exits 3.
 
 Every run prints the bundle hash: SHA-256 over the six files' hashes, first 16 hex digits. The installer on the
 mini prints the same value for the files that arrived. To install exactly the bundle a dry run showed you, add

@@ -15,8 +15,9 @@
     It prints the bundle hash (SHA-256 over the sorted file hashes, 16 hex digits); the installer on the mini prints
     the same value for what arrived, and -ExpectBundleHash refuses to send anything else.
 
-    -Apply is for the owner at a console: it asks for the target name to be typed back, and it refuses when input is
-    redirected, as it is in an agent's shell. Agents run -Action DryRun and -Action Status only.
+    -Apply is for the owner at a console: it asks for the target name to be typed back (or add -Yes at an interactive
+    console to skip typing the name), and it always refuses when input is redirected, as it is in an agent's shell.
+    Agents run -Action DryRun and -Action Status only.
 
     Actions:
       DryRun        (default) the installer's dry run; the watchdog in dry-run mode, once with a real probe, then
@@ -47,6 +48,7 @@ param(
     [string]$Target,
     [ValidateSet('DryRun', 'Install', 'Uninstall', 'Status', 'TestRecovery', 'Stage')][string]$Action = 'DryRun',
     [switch]$Apply,
+    [switch]$Yes,
     [switch]$RemoveLogs,
     [switch]$NoGuardReboot,
     [switch]$ResetConfig,
@@ -121,15 +123,17 @@ $Noise = 'post-quantum|store now, decrypt later|openssh\.com/pq\.html'
 
 function Write-Result([string]$Result) { Write-Output "DEPLOY-RESULT target=$Target action=$Action apply=$([bool]$Apply) result=$Result" }
 
-# The owner's go-ahead, typed at a console. An agent's shell has redirected input and is refused.
+# The owner's go-ahead, at an interactive console. An agent's shell has redirected input and is always refused.
 if ($Apply -and $Action -ne 'Status' -and $Action -ne 'DryRun') {
     if ([Console]::IsInputRedirected) {
-        Write-Output "REFUSED: -Apply changes $Target and asks the owner to type its name back, but input is redirected here. Agents run -Action DryRun or -Action Status; the owner runs -Apply in a terminal."
+        Write-Output "REFUSED: -Apply changes $Target and requires an interactive console, but input is redirected here. Agents run -Action DryRun or -Action Status; the owner runs -Apply in a terminal."
         Write-Result 'REFUSED-NO-CONSOLE'
         exit 3
     }
-    $typed = Read-Host "-Action $Action -Apply changes $Target. Type '$Target' to go ahead"
-    if ($typed.Trim() -ne $Target) { Write-Output 'Not confirmed: nothing changed.'; Write-Result 'NOT-CONFIRMED'; exit 3 }
+    if (-not $Yes) {
+        $typed = Read-Host "-Action $Action -Apply changes $Target. Type '$Target' to go ahead"
+        if ($typed.Trim() -ne $Target) { Write-Output 'Not confirmed: nothing changed.'; Write-Result 'NOT-CONFIRMED'; exit 3 }
+    }
 }
 
 function Invoke-Bounded([string]$Exe, [string[]]$ArgList, [int]$Timeout) {
