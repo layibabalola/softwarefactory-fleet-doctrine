@@ -504,3 +504,14 @@ mechanism: Every poll turn re-reads the whole context, so short polls on a 10-50
 check: In a key rollout, the share of tokens spent on turns whose only call is an empty write_stdin should fall well below 60%, with poll gaps near 300 s.
 supersedes: none
 evidence: measured
+
+## conjugal/msys-taskkilled-child-reads-rc-zero
+rule: On MSYS/Git Bash, a parent's wait reads a child killed by TerminateProcess (taskkill /F) as rc=0; a
+  test runner must confirm the Windows exit code before trusting 0.
+mechanism: measured with a child that taskkills its own winpid: the MSYS parent's wait reports status 0, so a
+  runner that trusts that 0 reports the killed test as passed. Measured in a shared test runner and its
+  aggregate before the fix; the fix holds a Windows handle on the leaf and reads its Windows exit code.
+check: in Git Bash, `bash -c 'taskkill //F //PID $(cat /proc/$$/winpid) >/dev/null 2>&1; exit 7'; echo $?`
+  prints 0, while the same line without the taskkill prints 7.
+supersedes: none
+evidence: measured
