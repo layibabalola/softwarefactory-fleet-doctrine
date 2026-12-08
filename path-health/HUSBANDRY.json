@@ -1,8 +1,8 @@
 {
   "schema": "fleet-path-health.v1",
   "machine": "HUSBANDRY",
-  "published_utc": "2026-12-07T16:20:13Z",
-  "tool_commit": "e4ef4b68178c175f2289cb6df55898d22e7a8905",
+  "published_utc": "2026-12-08T16:20:14Z",
+  "tool_commit": "b2e621c19205296dbf6230085314eb35082b7684",
   "verdict": "HEALTHY",
   "findings": [],
   "notes": [],
