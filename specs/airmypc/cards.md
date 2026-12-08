@@ -185,3 +185,17 @@ mechanism: Bus tools/kernel-e2e.py (2026-12-07, after 38 harvests across 10 proj
 check: python tools/kernel-e2e.py (bus 446754d5: 1/5 projects with >=1 closed subject across 38 harvests)
 supersedes: none
 evidence: measured
+
+## airmypc/20261208-round-cap-2-and-baseline-parity-stop
+rule: enforce ROUND-CAP-2 + BASELINE-PARITY-STOP: hard-cap reviews at 2 design and 2 code rounds
+  (plus a narrow fix-attestation check if needed), include an explicit "Accepted Baseline Residuals"
+  block in every review prompt, and never add multi-hop retry/appeasement loops for pre-existing
+  master interleavings—adjudicate baseline parity and record residuals instead.
+mechanism: AirMyPC 2026-12-07..08: [1754] unmute-restores-sent-level spiraled through 19 Sol rounds
+  adding six 4-hop chasing loops for pre-existing reconnect races until trimmed and landed (4d692c13).
+  [1755] firewall-helper-failure-isolation spent 6 design rounds that trapped single-user legacy
+  cleanup in disable-only bit-16 orphans; restoring safe post-disable removal landed [1755] (e6199a6b)
+  and [1756] public-network-opt-in (2242cc01) in 2 bounded rounds each while catching real P1/P2 bugs.
+check: git -C C:\temp\AirMyPC log 4d692c13^..2242cc01 --oneline ([1754], [1755], [1756] landed)
+supersedes: none
+evidence: measured
