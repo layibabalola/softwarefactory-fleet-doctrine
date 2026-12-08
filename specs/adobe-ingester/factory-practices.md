@@ -1,15 +1,15 @@
 ---
 schema: factory-practices.v1
 project: adobe-ingester
-written_utc: 2026-12-08T02:08Z
+written_utc: 2026-12-08T10:30Z
 writer: adobe-ingester takeover session (Antigravity, interactive auditor, owner out of the loop)
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
 supersedes: filing 1 (2026-11-26)
 ---
 
-# adobe-ingester factory practices (R21 filing 2)
+# adobe-ingester factory practices (R21 filing 2, updated 2026-12-08)
 
-This updates Adobe Document Cloud Ingester's R21 self-assessment from PR #79 (`2026-11-26`) through PR #97 (`2026-12-07`, `adobe-product:origin/main` `6266540`).
+This updates Adobe Document Cloud Ingester's R21 self-assessment from PR #79 (`2026-11-26`) through PR #98 (`2026-12-08`, `adobe-product:origin/main` `d34f0e67`) and PR #99 consolidation (`3e17c75d`).
 
 Two delivery paths exist on VIRTUAL-TEN:
 - **The governed hub** (`Sol`/`Luna`/`Opus`/`Sonnet`, `HUB.md`, `agent/software-factory-hardening` `abf45ab`): remains **PARKED** since 2026-11-09 (owner ruling 2026-11-25). Shipped 0 commits to `main` across 2,034 factory commits.
@@ -58,7 +58,15 @@ Status words follow `specs/mlv-app/factory-practices.md` (R21.2): **LIVE** (>7 d
 - **G4 (OPEN): Kernel K1/K5/K9/K10 conformance gaps (0 e2e credits in `HARVESTS.md`).**
   - Direct-PR loop shipped 97 PRs but lacks a checked-in `factory-config.json` + parameterized `tools/factory/kernel-receipt.py` (blocked on Cloudvore's hardcoded `DropboxVault.*` names in bus `tools/factory/kernel-receipt.py`), a non-orchestrating adjudicator boundary, and a `probed_under` inventory check.
 - **G5 (OPEN): Brittle prose regex in `Test-PreMerge.ps1`.**
-  - False rejections on `#85` (quoted `"ACK REQUIRED"`) and `#88`/`#97` (off-repo tool files on lines containing "changed"). Replace with a structured YAML/JSON gate block.
+  - False rejections on `#85` (quoted `"ACK REQUIRED"`), `#88`/`#97` (off-repo tool files on lines containing "changed"), and `#98` (`Zero overlap with OfflinePathGate.cs` on a line mentioning `6 files changed`). Replace with a structured YAML/JSON gate block.
+
+## P6. Consolidated PR packing + coarse `heavy-slot` tickets + ruling candidates (PILOT — 2026-12-08)
+
+- **Mechanism:** Under `OWNER-RULINGS-20261207.md` + adversarial roadmap audit, collapsed 3 unmerged `#if DEBUG` slices (`2a` + `U-min slice 1` + `PR-F1`) into single PR `#99` (`3e17c75d`, Codex r5 `VERDICT: SAFE`), packed all Release + `AcquireNext*` Debug shards into 1 consolidated `heavy-slot` ticket (deferring the 36-min legacy `other` shard to PR `#100`'s pre-flip gate), and fixed PR `#98`'s Playwright E2E timeouts by splitting monolithic `rest` retries and isolating unmanaged sibling `vstest` CPU contention.
+- **Doctrine candidates filed (2026-12-08):**
+  - `ruling-candidates/zero-overlap-proof-preservation-across-rebases-r1.md`
+  - `ruling-candidates/coarse-heavy-slot-ticket-packing-and-host-enforcement-r1.md`
+  - `ruling-candidates/blast-radius-tiered-governance-and-structured-premerge-r1.md`
 
 ## Wanted from siblings
 
