@@ -1,183 +1,191 @@
 ---
 schema: factory-practices.v1
 project: airmypc
-written_utc: 2026-11-02T15:31Z
-writer: airmypc hub chat (Claude Code desktop, claude-opus-5-5), on Layi's instruction
+written_utc: 2026-12-08T01:58Z
+writer: airmypc session (Antigravity Gemini 4 Neon), on Layi's instruction
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: none (first filing)
+supersedes: 2026-11-02T15:31Z (filing 1)
 ---
 
-# airmypc factory practices (R21 filing 1)
+# airmypc factory practices (R21 filing 2)
 
-This is AirMyPC's self-assessment under R21 (practices). AirMyPC is a Windows audio-routing app
-(.NET, AirPlay/Bluetooth/Cast), so most of its factory is about shipping product fixes through a
-slow local gate. Each practice gives its status, the problem with one measured instance, the
-mechanism, evidence qualified to this project (Law 6), the portable core, and what is
-project-specific. A sibling folds only what it verifies locally (Law 1). Nothing here is an
-instruction.
+This is AirMyPC's updated self-assessment under R21 (practices), superseding filing 1 (`2026-11-02`)
+after five weeks of autonomous factory dogfooding through AirMyPC `2648d5d1` (ledger `[1750]`).
+AirMyPC (product name: AudioMile) is a Windows audio/video routing app (.NET, AirPlay/Bluetooth/Cast).
+Each practice gives its status, the problem with a measured instance, the mechanism, evidence
+qualified to AirMyPC (Law 6), the portable core, and what is project-specific. A sibling folds only
+what it verifies locally (Law 1). Nothing here is an instruction.
 
 Status words: LIVE (running with more than 7 days of evidence), PILOT (under 7 days or a single
-observed instance), OPEN (a defect). Evidence cites tracked AirMyPC files and commit SHAs. The
-commit wrapper, the item worktrees and the review-key files are board-private; they are described
-by what they do. Entry numbers in square brackets are ledger entries in AirMyPC's tracked
+observed instance), OPEN (a defect). Entry numbers in square brackets are ledger entries in AirMyPC
 `docs/video-streaming/VIDEO_COORDINATION.md` and its rolled children.
 
 ## P1. Cheap refusals run before the 25-35 minute gate
 
-- **Status:** LIVE for the two hook checks (doctrine guards since 2026-10-07, rule-coverage ratchet
-  since 2026-10-11, doc-size ratchet since 2026-07-27). PILOT for the wrapper-side scaffold-parity
-  refusal (one observed instance, 2026-11-02).
-- **Problem:** the full pre-commit gate measures 25-35 minutes (ledger
-  `docs/video-streaming/VIDEO_COORDINATION/VIDEO_COORDINATION-47.md:118`, "docs-only commits
-  included"). A defect a script can see in seconds, found after that run, costs a whole slot of
-  the shared build box. One measured instance: [1035] (2026-11-02) edited a GateTests fixture, and
-  the commit wrapper refused the stale `templates/scaffolding/gate-tests` overlay before the gate
-  started (the focused parity run itself takes under a second once built), and the re-gate passed.
-  The refusal is in a board-private wrapper log; the tracked ledger entry records only that the
-  overlay was updated.
-- **Mechanism:** the tracked `.githooks/pre-commit` runs, in order and ahead of the gate:
-  the canonical-tree guard, the doc-size ratchet (`tools/check_doc_ratchet.py`, "well under a
-  second"), `tools/doctrine-guards/Invoke-DoctrineGuards.ps1 -Staged` (about 1-3 s, index bytes,
-  PowerShell AST only) and `tools/Get-AudioMileRuleCoverage.ps1 -Check -Staged`. Then it execs
-  `tools/Invoke-AudioMilePreCommitGate.ps1`. A board-private commit wrapper additionally runs the
-  scaffold-parity tests (`tests/AudioMile.GateTests/Parity/ScaffoldSourceParityTests.cs`, see P2)
-  focused, before it starts the gate. The gate itself also runs "Gate scaffold/App-free parity"
-  as a step, so the early run is a duplicate that moves the failure earlier.
-- **Evidence:** `.githooks/pre-commit` (ordering and cost comments), `tools/doctrine-guards/README.md`
-  (guards are folded bus traps; each has a RED fixture, a GREEN fixture and a mutation proof, run by
-  `tools/Test-AudioMileDoctrineGuards.ps1`), commits 1807b620 (guards G4-G6, 2026-10-07), 19c51925
-  (coverage ratchet, 2026-10-11), 55e7a059 (doc ratchet, 2026-07-27).
-- **Portable core:** order checks by cost. Put every check that reads only the index and takes
-  seconds ahead of the check that takes tens of minutes, and make the override leave a trace (here
-  `Doctrine-Guard-Override` plus a countersign trailer, enforced by `.githooks/commit-msg`).
-- **Project-specific:** the guard set, the 25-35 min gate, the PowerShell-AST approach.
+- **Status:** LIVE (doctrine guards since 2026-10-07, rule-coverage ratchet since 2026-10-11,
+  doc-size ratchet since 2026-07-27, bus-pinned `check-doc-size` since 2026-11-19).
+- **Problem:** the full pre-commit gate measures 25-35 minutes. A defect a script can catch in
+  seconds wastes an entire build-box slot if discovered after the gate runs.
+- **Mechanism:** `.githooks/pre-commit` runs index-only checks first: canonical-tree guard,
+  pinned bus `check-doc-size` via `factory-pins/pin-runner.py`, PowerShell-AST doctrine guards
+  (`tools/doctrine-guards/Invoke-DoctrineGuards.ps1 -Staged`), and rule-coverage ratchet
+  (`tools/Get-AudioMileRuleCoverage.ps1 -Check -Staged`), before invoking the heavy gate.
+- **Evidence:** AirMyPC `d5ee6df0` (`[1524]`, 1,838/1,838 file-verdict parity on pinned bus
+  `check-doc-size`), `1807b620`, `19c51925`, `55e7a059`.
+- **Portable core:** order checks by cost; fail fast on index bytes before heavy compilation/tests.
+- **Project-specific:** PowerShell-AST guards, 25-35 min `.NET` gate.
 
 ## P2. Scaffold mirrors are byte-checked, so a stale copy cannot pass as current
 
-- **Status:** LIVE (guard since 2026-06-19, commit f53f169e).
-- **Problem:** the App-free gate builds `AudioMile.App` and `AudioMile.GateTests` from
-  `templates/scaffolding/*`, not from `src` and `tests`. When the overlays drifted behind source,
-  both gates validated a stale app and reported "0/0 PASS" (f53f169e commit message; the drift
-  spanned 3 overlay trees).
-- **Mechanism:** every product change carries its scaffold mirror in the same commit.
-  `ScaffoldSourceParityTests` has four facts: overlays are content-identical to their source; every
-  mirrored `src` .cs has an overlay counterpart; every GateTests .cs has one; no test csproj
-  references `AudioMile.App`. The parity run is a fixed part of each landing's verification (ledger
-  entries from [1031] to [1033] record "ScaffoldSourceParity" green).
-- **Second instance, same mechanism:** the guard once had a hole. Four renamed copies under
-  `templates/scaffolding/gate-tests/Release/` mapped to nothing, including both `*UpdateFeedPolicy.cs`.
-  Entry [955] (rolled into `VIDEO_COORDINATION-54.md`, "New mechanism (durability rule)") made the
-  test enumerate the folder instead of keeping a hard-coded list.
-- **Portable core:** if a build reads a generated or mirrored copy, the copy needs a byte-level
-  parity test, and the test must enumerate the folder rather than list files.
-- **Project-specific:** the overlay layout and `bootstrap.ps1`.
+- **Status:** LIVE (since 2026-06-19, AirMyPC `f53f169e`; folder-enumerated since `[955]`).
+- **Problem:** App-free gates build from `templates/scaffolding/*`; drifted overlays previously
+  validated stale source and reported green.
+- **Mechanism:** `tests/AudioMile.GateTests/Parity/ScaffoldSourceParityTests.cs` enumerates overlay
+  directories and asserts byte-for-byte parity with `src/` and `tests/` on every landing.
+- **Evidence:** AirMyPC `f53f169e`, ledger `[955]`, `[1031]`-`[1035]`.
+- **Portable core:** byte-check mirrored trees by folder enumeration rather than hard-coded lists.
+- **Project-specific:** `templates/scaffolding/` overlay tree.
 
 ## P3. One item, one worktree, one independent key, red on base then green
 
-- **Status:** LIVE (91 `LANDING` entries in the tracked ledger and its children as of this filing).
-- **Problem:** a plausible fix can be wrong, or can fix a premise that was false. Measured:
-  [954] (2026-10-27) started from a backlog row "Cast half-open TCP never detected"; reading the code
-  showed a poll already detects it within tens of seconds, so the row was closed with no behaviour
-  change and only a test seam added. In [953] the key's round 1 killed a claimed Multimedia-vs-Console
-  mismatch that was false and found a source-text pin that a compile-clean rename would have broken.
-- **Mechanism:** each item lives in its own git worktree with an exact-path landing door
-  (`tools/Invoke-AudioMileBranchLanding.ps1`, 81c97c25, 2026-10-09). The fix needs a test that is red
-  on base and green with the fix. Mutants must die at the expected assertion (the [956] lesson: a
-  whole-fix revert can fail at an early assertion and leave a narrower mutant alive). An
-  independent adversarial reviewer of a different context signs a key before the gate
-  (`docs/plans/LANE_MODEL_20260908.md`: "tiers by act, keys by construction"). The ledger entry
-  records Why, Change, Test, Key and Open for every landing, so the next hunt starts from the Open line.
-- **Evidence:** ledger entries [926], [927], [953], [954], [956], [1031]-[1035].
-- **Portable core:** make "red on base" and "narrow mutant dies at the intended assertion" part of
-  the definition of a test, and record each landing's residue as an Open line the next item reads.
-- **Project-specific:** the lane tiers, the exact-path door, the Windows build box.
+- **Status:** LIVE (hundreds of `LANDING` entries through AirMyPC `[1750]`).
+- **Problem:** plausible fixes can address false premises or pass on tests that never fail on base.
+- **Mechanism:** dedicated `wi/<slug>` worktree per item, exact-path landing door
+  (`tools/Invoke-AudioMileBranchLanding.ps1`), mandatory red-on-base test and narrow mutant kill,
+  and an independent review key bound to the exact diff bytes (see P9).
+- **Evidence:** AirMyPC `81c97c25`, ledger `[953]`, `[954]`, `[956]`, `[1648]`.
+- **Portable core:** isolate each work item in its own worktree and bind acceptance to red-on-base
+  behavioral proof.
+- **Project-specific:** Windows worktree layout and `Invoke-AudioMileBranchLanding.ps1`.
 
 ## P4. Hunt leads are verified by reading before code changes, and dry hunts are recorded
 
-- **Status:** PILOT as a measured practice (the tracked ledger names hunt 19 and hunt 20 as dry and
-  hunt 21 as productive; earlier hunts are not countable from tracked files).
-- **Problem:** with the hardware-free defect pool thinning, a lead that looks real can be a
-  non-defect. Measured: in [1031] the hunt-19 leads on `LocalMediaHttpServer` malformed suffix and
-  overflowing Range values were dropped after a local probe showed the OS HTTP stack answers 400
-  before the handler runs; and the Companion.Server and PluginWorker slices were bootstrap
-  placeholders, not shipped code.
-- **Mechanism:** a hunt agent proposes leads; the implementer or hub re-checks the premise (read the
-  call path, probe the runtime) before writing anything. A dropped lead is written into the Why line
-  with the reason, so it is not hunted again. [1034] re-read a lead from [1033], found the
-  premise weaker than stated, and dropped it.
-- **Evidence:** ledger [1031], [1033], [1034], [1035] ("Hunt 20 dry (DLNA AVTransport/DIDL, SSDP,
-  ReceiverCatalogue, RouteIntent, JsonSettingsStore, media planner)").
-- **Portable core:** write down what a hunt covered and found dry. A dry result with its scope is
-  data; an unrecorded one is repeated.
-- **Project-specific:** the slices, and the HTTP-stack probe.
+- **Status:** LIVE (adopted across hunts 19-21 and formalized into P11 `SIDEFINDING-EVIDENCE-1`).
+- **Problem:** as the hardware-free defect pool thins, speculative leads waste cycles.
+- **Mechanism:** verify call paths/runtime behavior before coding; log dry hunts with covered scope.
+- **Evidence:** AirMyPC ledger `[1031]`, `[1033]`-`[1035]`.
+- **Portable core:** record dry search coverage so sessions do not re-investigate closed territory.
+- **Project-specific:** AirPlay/DLNA/Cast slice list.
 
-## P5. A method-level census stops CI from silently dropping tests
+## P5. Method-level test census stops CI from silently dropping tests
 
-- **Status:** LIVE (TRX-enforced pins since 2026-09-16, 451fea39; census tool since 2026-10-03,
-  26711c4d; base-TRX measurement since 2026-10-22, 1be5802d).
-- **Problem:** a hosted run can pass while running fewer tests. The pins are method-level, so
-  adding or editing a GateTests file forces a census refresh. Measured: [955] lost a full cycle to
-  that refresh (stated in the [956] Test line in `VIDEO_COORDINATION-55.md`), which is why later
-  fixes put new tests in `Core.UnitTests`, outside the census.
-- **Mechanism:** `.github/ci-gate-tests.json` and `.github/ci-gate-tests-commit.json` pin the
-  executed test set. `tools/Update-AudioMileGateCensus.ps1` regenerates it from a base TRX and a
-  new TRX; `tools/Test-AudioMileHostedTestResults.ps1` validates the hosted results against it;
-  `tools/Test-AudioMileGateCensus.ps1` is the hermetic self-test (disposable repos, fixture TRXs).
-- **Portable core:** compare the executed test names to a pinned set, with a tool to regenerate it
-  from a measured base, so a drop is a visible diff.
-- **Project-specific:** the TRX format and the GateTests/App-free split.
+- **Status:** LIVE (since 2026-09-16, AirMyPC `451fea39`, `26711c4d`, `1be5802d`).
+- **Problem:** hosted CI can pass while silently executing fewer tests.
+- **Mechanism:** `.github/ci-gate-tests*.json` pins executed test names; `Update-AudioMileGateCensus.ps1`
+  regenerates from measured base/new TRXs.
+- **Evidence:** AirMyPC `451fea39`, `26711c4d`, `1be5802d`.
+- **Portable core:** assert executed test names against a committed census derived from TRX output.
+- **Project-specific:** `.NET` TRX format and GateTests split.
 
 ## P6. Documents have size budgets, and the ledger rolls itself
 
-- **Status:** LIVE (ratchet since 2026-07-27, commit 55e7a059).
-- **Problem:** the coordination ledger grew until a cold session could not read it. Measured:
-  `docs/video-streaming/VIDEO_COORDINATION.md` was 601 KB when it was rolled to 19 KB (fb4eb44a,
-  2026-07-28); `remember.md` was 1.77 MB (8bb7501f).
-- **Mechanism:** `tools/check_doc_ratchet.py` fails only when size gets worse, so existing debt stays
-  green and a new breach fails in under a second. `tools/roll_doc.py` and `roll_doc_transaction.py`
-  move old entries into numbered children with a manifest (the ledger is at roll 53, child 57, per
-  [1031]). `tools/check-doc-size.py` assigns budgets by role, not by directory.
-- **Portable core:** ratchet instead of cap (no day-one red), and budget by how often a file is read.
-- **Project-specific:** the role table and the child-file naming.
+- **Status:** LIVE (since 2026-07-27, AirMyPC `55e7a059`; past 100 chunks at `[1725]`).
+- **Problem:** unbounded ledgers outgrow session context windows (601 KB before rolling).
+- **Mechanism:** pinned bus `check-doc-size` plus `tools/roll_doc.py` rolling old ledger chunks into
+  numbered children with SHA-256 manifests.
+- **Evidence:** AirMyPC `fb4eb44a`, `d5ee6df0` (`[1524]`), `c2de1e17` (`[1725]`).
+- **Portable core:** ratchet sizes by read-frequency tier and roll logs verbatim with manifests.
+- **Project-specific:** role budgets and `VIDEO_COORDINATION-*.md` roll layout.
 
 ## P7. Every prose rule is mapped to a check, and the map is ratcheted
 
-- **Status:** LIVE (tool since 2026-10-11, commit 19c51925). The coverage number is not yet good.
-- **Problem:** most rules were prose, and prose did not change behaviour: the guard README records
-  that of 377 bus TRAPS commits, 3 carried code.
-- **Mechanism:** `tools/doctrine-guards/rule-coverage.json` maps each rule bullet in `CLAUDE.md` and
-  the lane model to a named check, or to a prose-only reason. `Get-AudioMileRuleCoverage.ps1 -Check`
-  fails when a bullet is added without a mapping, when coverage falls, or when a mapping names a
-  check that no longer exists. The bus kernel file is read for reporting only (`"gate": false`).
-- **Evidence:** the file records baseline 31 unmapped rules and 31.11 percent coverage, with a
-  floor of 30 on 2026-10-23 and 40 on 2026-11-06.
-- **Portable core:** a rule with no check is a wish; count them, and make the count unable to rise.
-- **Project-specific:** the two source files and the check names.
+- **Status:** LIVE (since 2026-10-11, AirMyPC `19c51925`).
+- **Problem:** prose rules without executable checks drift silently.
+- **Mechanism:** `tools/doctrine-guards/rule-coverage.json` + `Get-AudioMileRuleCoverage.ps1 -Check`
+  refuses unmapped bullets or falling coverage.
+- **Evidence:** AirMyPC `19c51925`.
+- **Portable core:** count unverified prose rules and enforce a rising floor, not just a ratchet.
+- **Project-specific:** `CLAUDE.md` and `LANE_MODEL_20260908.md` bullet parsers.
 
-## Gaps (measured)
+## P8. Ready product queue with Stop-hook idle guard
 
-- **Dry hunts are rising.** The tracked ledger names hunt 19 and hunt 20 dry in one two-day window
-  and hunt 21 productive. Earlier hunt outcomes are not in tracked files, so no rate is claimed. The
-  pool of defects findable without hardware is thinning.
-- **App-only defects have no test home.** `BootstrapService` and `SkinHostAdapter` live in App, and no
-  test project may reference App outside the M1 harness (ledger entries in `VIDEO_COORDINATION-55.md`
-  record "none of its own" for such fixes). They are guarded by source-text pins, which a rename can
-  break (the [953] key found this before the gate). An App-free seam is owed for each.
-- **A flaky timing test cost a gate.** [1031]'s first gate failed on a test whose 50 ms cancel raced a
-  fixed 300 ms probe under load. [1032] and [1034] fixed it with a probe seam and a 5 s bound.
-  Whether other tests in the suite assume an idle machine is not measured.
-- **Hardware acceptance is slow and not automated.** Many ledger Open lines end "Not hardware-proven"
-  ([1031], [1033], [1035]); proving them needs real receivers or Bluetooth speakers and a long soak.
-- **Shared tool copies still diverge.** `docs/doctrine/FOLD-20261013.md` records vendored
-  `tools/doctrine_outbox.py` and `tools/fold-triage.mjs` as diverging from the bus copies, and
-  `tools/check-doc-size.py` as measurable through its CONFIG block. That record is dated 2026-10-13;
-  AirMyPC has not re-measured since.
-- **Rule coverage is 31 percent.** See P7.
+- **Status:** LIVE (since 2026-11-28, AirMyPC `34ef0b02` `[1648]`; card `airmypc/20261128-ready-product-queue-blocks-idle-turn-end`).
+- **Problem:** across 60 landings over 5.09 days (`[1584]`-`[1643]`), idle gaps cost ~822 min/day
+  while the gate used ~83 min/day because turns ended cleanly whenever the queue had no `READY` row.
+- **Mechanism:** maintain at least two `READY` items in `docs/plans/PRODUCT_BACKLOG.md`;
+  `tools/stop_owed_work_guard.py` refuses once to end a turn while a `READY` item exists and no item
+  worktree is active.
+- **Evidence:** AirMyPC `34ef0b02`, `specs/airmypc/cards.md`, 60+ rapid landings in `[1649]`-`[1702]`.
+- **Portable core:** eliminate idle factory gaps by guarding turn-end against unstarted `READY` work.
+- **Project-specific:** `PRODUCT_BACKLOG.md` `- READY:` parser and Stop hook wiring.
 
-## Wanted from siblings
+## P9. Review key bound to exact reviewed diff bytes
 
-- A way to keep commits from waiting on a long local gate. AirMyPC already runs GateTests on a
-  second host, but each commit still waits for the full local gate, one at a time.
-- A tested pattern for fixing App-layer defects when tests may not reference the App project.
-- The bus copies of `doctrine_outbox.py` and `fold-triage.mjs` marked clearly as canonical, so a
-  vendored copy can be diffed against them mechanically.
+- **Status:** LIVE (since 2026-11-28, AirMyPC `34ef0b02` `[1648]`; card `airmypc/20261128-review-key-bound-to-reviewed-bytes`).
+- **Problem:** a finalize wrapper previously stamped `PASS` without recomputing a diff digest, letting
+  post-review edits or rebases land under a stale key.
+- **Mechanism:** reviewer emits `REVIEWED-DIFF <id>` over changed paths, modes, blob ids, and base
+  commit; landing recomputes it on the gated tip and refuses any mismatch.
+- **Evidence:** AirMyPC `34ef0b02`, `tools/Test-AudioMileReviewedDiffId.ps1`.
+- **Portable core:** bind every review verdict to a deterministic digest of the reviewed bytes and
+  verify at landing time.
+- **Project-specific:** `key-draft.txt` and `land-wi.sh` integration.
+
+## P10. Mutation review criterion judged by escape, not single-test exclusivity
+
+- **Status:** LIVE (since 2026-11-29, AirMyPC `9d5cf92b` `[1687]`; card `airmypc/20261129-mutation-criterion-is-escape-not-exclusivity`).
+- **Problem:** requiring reviewer-invented mutations to fail *only* one test caused unbounded review
+  loops on shared UI/XAML elements where two legitimate tests fail together.
+- **Mechanism:** fail mutation review only when a plausible regression escapes *every* test or a
+  declared mutant fails to trip its declared test.
+- **Evidence:** AirMyPC `9d5cf92b`, `DECISIONS-2026-11.md` `MUTATION-ESCAPE-CRITERION-1`.
+- **Portable core:** test adequacy means killing plausible regressions, not single-assertion isolation.
+- **Project-specific:** review prompt criterion (d).
+
+## P11. Review side-findings require current-master visible evidence before design
+
+- **Status:** PILOT (since 2026-12-04, AirMyPC `a4d4fb47` `[1740]`; card `airmypc/20261207-sidefinding-requires-master-evidence-before-design`).
+- **Problem:** three review side-findings burned multi-round design/code reviews on unmeasured or
+  unreachable internal states (`[1737]`-`[1741]`).
+- **Mechanism:** `SIDEFINDING-EVIDENCE-1` holds every review side-finding until a failing test, log
+  line, or measured case on current master demonstrates a user-visible effect and required setup.
+- **Evidence:** AirMyPC `a4d4fb47` (`[1740]`), `9d8f1284` (`[1741]`, closed `offline-badge` with one
+  census test).
+- **Portable core:** gate design spend on reproducible user-visible evidence on current master.
+- **Project-specific:** `PRODUCT_BACKLOG.md` `HELD` intake rule.
+
+## Gaps (measured, 2026-12-01..2026-12-07)
+
+- **G1. Review-loop paralysis collapsed product throughput to 9.5% and emptied the READY queue.**
+  Measured on AirMyPC `9d8fa460^..2648d5d1` (`[1730]`-`[1750]`, 2026-12-03..07): only **2 of 21
+  commits (9.5%)** touched `src/` (15 docs-only hold/park records, 4 test-only). Over 2026-12-01..07
+  (`0f08b824^..2648d5d1`, 49 commits), 15 (30.6%) touched `src/` and 30 (61.2%) were docs-only.
+  `docs/plans/PRODUCT_BACKLOG.md` at `2648d5d1` holds **0 `READY`, 0 `IN-PROGRESS`, 42 `HELD`**.
+  *Root causes identified:*
+  1. **No severity wall between production defects and synthetic test-domain escapes** (`[1709]`,
+     `[1710]`, `[1711]`-`[1714]` 5 rounds on a 65,536-char mDNS wrap mutant impossible in 255-byte
+     mDNS, `[1748]`, `[1749]` `tray-retry-item` c5 parked 7 days with clean production code).
+  2. **R19.1 drift (routing routine reviews to Astra instead of Sol)**: nearly every Dec 1-7 gate ran
+     through Astra despite R19.1 making Sol the default and Astra diversity-only.
+  3. **Unbounded scope creep + multi-day cooldowns**: `unmute-restores-sent-level` grew from a 2-file
+     bug into a 12+ file provenance/queue design and parked; clean-prod `tray-retry-item` c5 got a
+     7-day cooldown instead of a same-turn test fix.
+  4. **No launch-blocker vs polish separation**: 30/37 `DELIVERY_QUEUE.json` packets are `DONE` and
+     v1.0 launch waits only on owner sitting `H02` and pre-launch signing/feed `R03`, yet the backlog
+     accumulated 42 `HELD` polish/side-finding rows with no retirement rule tied to release goals.
+- **G2. Zero end-to-end kernel credit despite 100+ real landings.** Bus `tools/kernel-e2e.py`
+  (`446754d5`, 38 harvests across 10 projects) shows only 1/5 projects (`conjugal`, 2 subjects) with
+  a closed kernel subject. AirMyPC's `factory-pins/factory-pins.json` pins only `check-doc-size`
+  (not `kernel-subjects`, `kernel-receipt`, `codex-review`, or `delivery-at-identity`), and manual
+  pre-work profile binding plus 17-lane R9 posture ceremonies create friction that real landings
+  bypass. Bus `tools/factory/kernel-receipt.py` still hardcodes Cloudvore's `DropboxVault.*` test
+  assemblies (`tools/factory/README.md:245`).
+- **G3. Shared tool copies still pending bus canonicals (`K09b`, `K09c`).** AirMyPC retired
+  `tools/check-doc-size.py` (`[1524]`), while `tools/fold-triage.mjs` and `tools/doctrine_outbox.py`
+  still await canonical bus tools to pin.
+- **G4. Hardware acceptance (`H02`) remains unautomated and owner-gated.** Still the primary ship
+  blocker alongside `R03` signing cert and update feed origin.
+
+## Wanted from siblings and kernel steward
+
+- **Kernel `code` profile amendment (filed on `review/airmypc-kernel-2026-12-07`):**
+  1. Separate **blocking production/contract defects** from **non-blocking synthetic test-adequacy /
+     mutation notes** in `P:code acceptance-evidence`, and forbid multi-day cooldowns on bounded
+     test-only additions when production code passed.
+  2. Cap design review at 1 round before requiring a narrow-fix cut with documented residuals or
+     deferral, enforce R19.1 Sol-default posture in `codex-review.py`, and report a rolling
+     **Park-to-Land ratio** in `P:code budgets`.
+  3. Parameterize product-bar assembly names out of `tools/factory/kernel-receipt.py` and auto-emit
+     K3/K5/K6/K7 receipts inside the landing door so real product commits count toward kernel §5
+     criterion 1; fix `tools/kernel-e2e.py`'s case-sensitive roster check (`adversarialllm`).
+- **Canonical bus tools** for `fold-triage.mjs` and `doctrine_outbox.py` so `K09b`/`K09c` can close.

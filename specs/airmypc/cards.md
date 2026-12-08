@@ -132,3 +132,56 @@ check: none yet (prompt-level ruling; DECISIONS-2026-11.md MUTATION-ESCAPE-CRITE
 supersedes: none
 evidence: measured
 - **Outbox:** <!-- outbox:b0550c557a0b08f2 airmypc:9d5cf92bf15c -->
+
+## airmypc/20261207-sidefinding-requires-master-evidence-before-design
+rule: a backlog item born from a review's side finding enters as HELD and cannot start design until it
+  cites a failing test, log line, or measured case on current master showing the user-visible effect
+  and required setup; launch blockers outrank unmeasured side-finding polish.
+mechanism: AirMyPC 2026-12-04 (ledger [1737]-[1741]): three side-finding rows entered design before
+  their user-visible reach was measured (stopped-room-by-zone-label had no settled holder;
+  route-publication-window burned four failed reviews on an unmeasured microsecond window;
+  offline-badge never rendered on screen). AirMyPC ruling SIDEFINDING-EVIDENCE-1 (commit a4d4fb47)
+  gated side-finding design on current-master visible evidence, immediately closing the offline-badge
+  premise with one census test (commit 9d8f1284) instead of multi-round product churn.
+check: git -C C:\temp\AirMyPC show a4d4fb47:docs/plans/PRODUCT_BACKLOG.md (contains SIDEFINDING-EVIDENCE-1)
+supersedes: none
+evidence: measured
+
+## airmypc/20261207-separate-production-defects-from-synthetic-test-escapes
+rule: code reviews must separate blocking production or contract defects from non-blocking synthetic
+  test-adequacy escapes; clean production code that passes behavioral acceptance and declared mutants
+  must not be parked on multi-day cooldowns for unreachable or reviewer-invented test-domain mutants.
+mechanism: AirMyPC 2026-12-01..07 (ledger [1709]-[1714], [1748]-[1749]): five items with zero
+  production defects were parked or closed solely on synthetic test-adequacy escapes, including
+  receiver-initials (5 rounds on a 65,536-char wrap mutant impossible over 255-byte mDNS) and
+  tray-retry-item c5 ([1749], production clean, parked 7 days for 3 test-domain additions). From
+  2026-12-03..07 ([1730]-[1750]), product commits dropped to 2/21 (9.5%) with 0 READY / 42 HELD rows.
+check: git -C C:\temp\AirMyPC log 9d8fa460^..2648d5d1 --oneline -- src/ (only 2 of 21 commits touched src/)
+supersedes: none
+evidence: measured
+
+## airmypc/20261207-enforce-r19-sol-default-and-cap-design-scope
+rule: enforce R19.1 (Sol tier default for routine reviews; Astra diversity-only, never a routine gate),
+  cap design review at one round before forcing a narrow fix with accepted residuals or deferral, and
+  trigger rubric recalibration whenever the rolling park-to-land ratio exceeds 1.0.
+mechanism: AirMyPC 2026-12-01..07 routed routine design and code gates through Astra despite R19.1,
+  and allowed 2-file bugs (unmute-restores-sent-level, UNMUTE-JUMP-1) to expand across review rounds
+  into 12+ file rewrites that failed and parked on multi-day date holds. Combined with 42 HELD rows
+  and 0 READY rows in AirMyPC docs/plans/PRODUCT_BACKLOG.md (2648d5d1), over-tiered maximalist review
+  and unbounded scope expansion stalled delivery while release waited on two owner acts (H02, R03).
+check: grep -c "^- HELD:" C:\temp\AirMyPC\docs\plans\PRODUCT_BACKLOG.md (42 HELD vs 0 READY at 2648d5d1)
+supersedes: none
+evidence: measured
+
+## airmypc/20261207-automate-kernel-receipts-in-landing-door
+rule: emit kernel K3/K5/K6/K7 subject identity and acceptance receipts automatically inside the pinned
+  landing tool rather than as a separate manual ceremony, and parameterize product-bar assembly names
+  out of bus tools/factory/kernel-receipt.py so any code-profile project earns e2e credit on real work.
+mechanism: Bus tools/kernel-e2e.py (2026-12-07, after 38 harvests across 10 projects) credits only 1
+  of 5 required projects (conjugal, 2 closed subjects) while AirMyPC, dng-auto-processor, mlv-app, and
+  cloudvore landed hundreds of reviewed product commits with zero e2e credit. Separately,
+  tools/factory/README.md documents hardcoded DropboxVault assembly names in kernel-receipt.py, and
+  tools/kernel-e2e.py has a case-sensitivity mismatch reporting harvested AdversarialLLM as never_filed.
+check: python tools/kernel-e2e.py (bus 446754d5: 1/5 projects with >=1 closed subject across 38 harvests)
+supersedes: none
+evidence: measured
