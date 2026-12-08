@@ -611,3 +611,15 @@ applies: adobe-ingester
 check: grep -n -E "gpt-[0-9.]+-(sol|luna)" .factory/tools/Test-FactoryActuation.ps1 (in adobe-ingester repo) prints nothing
 supersedes: none
 evidence: measured
+
+## conjugal/model-posture-1022-adversarialllm
+rule: amend the adversarialllm tier sentence to the 2026-10-22 owner posture (ruling-candidates/codex-sol-default-and-capacity-routing-r1.md, proposed): the
+  Sol tier resolved at launch (R16.2; gpt-6.1-sol on 2026-10-22) is the default Codex seat, keys and review included; the Luna tier (gpt-6-luna) takes
+  mechanical work; Astra is an occasional diversity seat, never a default or a gate; its high-risk class rule (wait for a dark family) is its own and is
+  unchanged.
+mechanism: the adversarialllm spec keeps the 2026-09-08 tier roles, "Fable and Astra for judgement only; Opus and Sol run the loops". On 2026-10-22 the owner
+  made the Sol tier the default Codex seat for judgement too and demoted Astra to an occasional diversity seat, superseding those 09-08 model roles.
+applies: adversarialllm
+check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/adversarialllm.md (in bus clone) prints an ADOPTED or DISTINGUISHED line
+supersedes: none
+evidence: measured
