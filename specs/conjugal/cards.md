@@ -623,3 +623,15 @@ applies: adversarialllm
 check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/adversarialllm.md (in bus clone) prints an ADOPTED or DISTINGUISHED line
 supersedes: none
 evidence: measured
+
+## conjugal/model-posture-1022-agent-bridge
+rule: replace the agent-bridge 2026-09-08 Codex directive with the 2026-10-22 owner posture (ruling-candidates/codex-sol-default-and-capacity-routing-r1.md,
+  proposed): the Sol tier resolved at launch (R16.2; gpt-6.1-sol on 2026-10-22) is the default Codex seat, keys and review included; the Luna tier
+  (gpt-6-luna) takes mechanical work; Astra is an occasional diversity seat, never a default or a gate; the cross-family key runs on the Sol tier, and
+  Astra is no longer reserved for governance, storage/security subjects or the hub audit.
+mechanism: the agent-bridge spec still names "GPT-5.6 Sol high" as the cross-family key and reserves GPT-6 Astra for governance, storage/security and the hub's
+  documentation audit. R16.1 moved Sol to gpt-6.1-sol on 2026-10-12, and on 2026-10-22 the owner rated Sol above Astra and made it the Codex go-to.
+applies: agent-bridge
+check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/agent-bridge.md prints a line and grep -n -i "GPT-5.6 Sol" specs/agent-bridge.md prints nothing (in bus clone)
+supersedes: none
+evidence: measured
