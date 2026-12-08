@@ -570,3 +570,19 @@ check: the review record lists every file each copied script sources at start-up
   names the positive stub-invocation check and its arm.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-57-a-fixture-reaches-a-login-shell-bash-l-bash-lc-that
+rule: when a copied script or the code under test can start a shell, list every such start on the fixture's
+  paths (`bash -l`, `bash -lc`, `bash --login`, `sh -l`, a `subprocess` call that builds one) and the fixture
+  cases that reach it: a login shell reads the host's `/etc/profile` and `~/.bash_profile` before the command,
+  which can reorder `PATH` (putting host or fixture directories ahead of a guard), set variables such as
+  `CONFIG_SITE`, and run host code, none of which a check of the initial environment (`env -i`, a pinned-names
+  check) sees. Pin `--noprofile --norc`, or shim `bash` in the guard directory, and say in Containment which
+  cases reach the shell and how it is pinned.
+mechanism: A fixture reaches a login shell (`bash -l`, `bash -lc`) that reads the host's profile scripts; an
+  independent verification round or the review before it found this in a real declaration; recorded cost: 1
+  refused.
+check: the review record lists every shell start on the fixture paths beside the cases that reach it and the
+  pin, and a resolver or start-up inventory (a grep of `-l`/`--login`) is run on a known positive.
+supersedes: none
+evidence: measured
