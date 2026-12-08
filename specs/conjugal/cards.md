@@ -648,3 +648,15 @@ applies: airmypc
 check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/airmypc.md prints a line and grep -n -E "^[|] (Judgment|Loop|Bounded) .*(gpt-5[.]6|gpt-6-astra|[(]xhigh[)]|[(]low[)])" specs/airmypc.md prints nothing (in bus clone)
 supersedes: none
 evidence: measured
+
+## conjugal/model-posture-1022-salesforce-tools
+rule: declare a model posture in the salesforce-tools bus spec (each seat's model selector and effort: Claude by alias, Codex by tier resolved at launch per
+  R16.2), and adopt or distinguish the 2026-10-22 owner posture (ruling-candidates/codex-sol-default-and-capacity-routing-r1.md, proposed): the Sol tier
+  resolved at launch (R16.2; gpt-6.1-sol on 2026-10-22) is the default Codex seat, keys and review included; the Luna tier (gpt-6-luna) takes mechanical
+  work; Astra is an occasional diversity seat, never a default or a gate.
+mechanism: a census of the bus specs on 2026-10-22 found no model-tier or Codex-model posture for salesforce-tools. Without one, R16.4's currency check has
+  nothing to compare receipts against, and the fleet cannot tell which models the board's keys run.
+applies: salesforce-tools
+check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/salesforce-tools.md (in bus clone) prints an ADOPTED or DISTINGUISHED line
+supersedes: none
+evidence: measured
