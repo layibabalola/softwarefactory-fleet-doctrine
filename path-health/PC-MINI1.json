@@ -1,0 +1,27 @@
+{
+  "schema": "fleet-path-health.v1",
+  "machine": "PC-MINI1",
+  "published_utc": "2026-12-08T01:56:15Z",
+  "tool_commit": "446754d545df29ef38a170d127bdaeb82999adab",
+  "verdict": "HEALTHY",
+  "findings": [],
+  "notes": [],
+  "total_chars": 704,
+  "user": {
+    "chars": 383,
+    "segments": 8,
+    "dead": 0,
+    "duplicates": 0,
+    "empty": 0,
+    "dead_dotnet_tools": 0
+  },
+  "machine_scope": {
+    "chars": 320,
+    "segments": 12,
+    "dead": 0,
+    "duplicates": 0,
+    "dead_dotnet_tools": 0
+  },
+  "cmd_where_git": "PASS",
+  "runners": []
+}
