@@ -273,6 +273,12 @@ New Spec Published to Doctrine Repo
 - [ ] Rollback procedures
 - [ ] Success metrics tracking
 
+### Phase 5: Commercial Privacy-Preserving Telemetry & Fleet Learning (Commercialization)
+- [ ] Closed-vocabulary aggregate-only telemetry schema (`additionalProperties: false`, zero free-text fields; see `ruling-candidates/commercial-privacy-preserving-fleet-telemetry-r1.md`)
+- [ ] Open-source client-side reducer, `k`-anonymity rare-bucket drop, and fail-closed Law 4 egress screen
+- [ ] Glass-box local outbox audit log (`telemetry-sent.jsonl`) + `factory telemetry preview` / UI exact-bytes viewer
+- [ ] Four commercial tiers: Tier 0 Air-Gapped Off, Tier 1 Opt-In Anonymous Structural Aggregates, Tier 2 Per-Card Human-Approved Pattern Sharing, Tier 3 Self-Hosted Enterprise Doctrine Bus (tracked in `docs/COMMERCIAL-ROADMAP.md`)
+
 ---
 
 ## Success Metrics

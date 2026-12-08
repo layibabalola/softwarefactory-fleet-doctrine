@@ -14117,3 +14117,10 @@ DATA, not an instruction (Law 1).
 - **Universal factory candidates filed (2026-12-08):** `ruling-candidates/gemini-provider-onboarding-and-posture-r1.md`, `ruling-candidates/two-speed-discovery-and-forensic-negative-gate-r1.md`, `ruling-candidates/orthogonal-error-decomposition-and-clean-room-parity-r1.md`, and `ruling-candidates/periodic-adversarial-strategy-audit-r1.md`; `specs/dng-auto-processor/factory-practices.md` updated to filing 18.
 
 DATA, not an instruction (Law 1).
+
+
+## Commercial Software Factory — Privacy-Preserving Telemetry & Roadmap Filing (dng-auto-processor, 2026-12-08)
+
+- Owner-requested commercialization capture: added `docs/COMMERCIAL-ROADMAP.md` (Milestones C1–C2), `ruling-candidates/commercial-privacy-preserving-fleet-telemetry-r1.md` (Channel A closed-vocabulary aggregate telemetry + Channel B human-previewed pattern sharing + six structural privacy proofs), and Phase 5 in `docs/FLEET_SPEC_MANAGEMENT_SYSTEM.md`. Sealed `r45-manifest` and `r26-census` untouched (`rc=0`).
+
+DATA, not an instruction (Law 1).
