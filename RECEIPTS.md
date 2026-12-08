@@ -14058,3 +14058,31 @@ DATA, not an instruction (Law 1).
   (1 h 1 m 38 s verified); the steward's operational failure of about 40 days stays routed to cloudvore or the owner.
   Seats: arbiter gpt-6-astra high, consolidator claude-fable-5, lint claude-opus-5-5 + gpt-6.1-sol; orchestrator
   claude-opus-5-5. Written before landing: the runner commits and fills `spec_commit`.
+
+## Adobe kernel dogfood: PRs #86–#90, #91–#95, and #96–#97 through the direct-PR loop (adobe-ingester, 2026-12-07)
+
+**Measured, not ruled.** Closes both overdue 5-PR cadence filings (`#86`–`#90` and `#91`–`#95`) and records `#96`–`#97` through `adobe-product:origin/main` (`6266540`). Every SHA below is `adobe-product` unless prefixed `bus:` (Law 6).
+
+| PR | Merged (UTC) | Merge commit (`adobe-product`) | Subject | Prod LOC (`*.cs`) | Test LOC (`*Tests*`) | Codex rounds | Mutants | Wired / Release? |
+|---|---|---|---|---:|---:|---|---|---|
+| #86 | 2026-11-30 08:10:16 | `2ad90fc38ad69b1478e250549d5b50dc31614e95` | refuse browser-not-wired before job/ledger open | +29/-4 | +159/-11 | 1 (SAFE) | 154/154 | `#if DEBUG`, `IsWired=false` |
+| #87 | 2026-11-30 09:58:56 | `b27f90a74c4656366b5a8e75009925fbd2779627` | pin refusal order + Restart Manager guards | +0/-0 | +277/-3 | 1 (SAFE) | 163/163 | test-only |
+| #88 | 2026-12-01 14:39:00 | `3f798acc9cee8e768224454b7d4a9b6fafc21b21` | `acquire-next` 3b-0 job topology + enforcer | +1,265/-105 | +3,633/-56 | 6 (r6 SAFE) | 233/234 (1 equiv) | `#if DEBUG`, C1 INCOMPLETE |
+| #89 | 2026-12-01 22:33:59 | `3ba9d42db4154cce6574932b838660f0275d0a4a` | `acquire-next` 3b-1a hook+G2+promote | +2,087/-71 | +2,167/-33 | 3 des + 4 code | 58/58 | `#if DEBUG`, A-7 refuted 1 h later |
+| #90 | 2026-12-02 03:15:22 | `9129acf85fa8a84723eb8ff0fb2649331c183e9c` | `acquire-next` 3b-1b-i T-O9 lock order + A-7r | +739/-146 | +2,099/-24 | 2 des + 2 code | 35/35 + MA7 | `#if DEBUG`, `IsWired=false` |
+| #91 | 2026-12-02 13:05:59 | `48cb9e2d382ad1db1dc46143179524edd14cad40` | `acquire-next` 3b-1b-ii Playwright adapter + E2E | +993/-6 | +2,975/-8 | 8 code (5 on mutant driver) | 76/76 | `#if DEBUG`, `IsWired=false` |
+| #92 | 2026-12-03 08:53:47 | `a8aa3cca01d031974df754f295cd1f7c76146142` | `acquire-next` 3b-1b-iii kept-profile sign-in + lease | +836/-13 | +1,794/-19 | 2 code | 36/36 | `#if DEBUG`, `IsWired=false` |
+| #93 | 2026-12-04 08:56:20 | `0a46513a99cc71b67f043dad3e2573a1d149da00` | `acquire-next` 3b-2 part 1 (2a0) timed waits | +674/-71 | +2,719/-13 | 3 des + 5 code | 121+1 surv | `#if DEBUG`, `IsWired=false` |
+| #94 | 2026-12-05 01:32:39 | `9370ab26467ba8613ed1ba91771ed5f063336c77` | `acquire-next` 3b-F1a veto inventory + R-VETO-IO | +8/-372 | +1,019/-701 | 3 des (cap) + 3 code | 34/34 | `#if DEBUG`, `IsWired=false` |
+| #95 | 2026-12-05 08:23:10 | `5f65a93f4d55060373c2558826ec1e495d91ff9a` | `acquire-next` 3b-F1b append gate leaf 45 | +90/-18 | +577/-36 | 1 code | 25/25 | `#if DEBUG`, `IsWired=false` |
+| #96 | 2026-12-05 17:40:32 | `39f2e459d248b5afed77367b54774f6ab3a075ce` | `acquire-next` hygiene-1 exact SDK pin 10.0.303 | +35/-2 | +814/-18 | 3 code | 17/17 | `#if DEBUG`, `IsWired=false` |
+| #97 | 2026-12-07 07:15:11 | `626654056ba35787c264aa1ab12cf5da314888d8` | `pathgate-handlewalk` handle-relative `NtCreateFile` walk | +292/-78 | +2,221/-25 | 2 des + 4 code + 2 ILC | 23/23 | **Release shipped** |
+
+**Key empirical measurements (all derived on VIRTUAL-TEN, 2026-12-07):**
+1. **Unwired proof-to-product ratio:** Across `#83`–`#96` (14 PRs, 9 days), `acquire-next` accumulated +11,128/-740 `#if DEBUG` product LOC vs +24,285/-922 test LOC, 268.1 MB (12,986 files) under `.claude-state/product/gates/{acquirenext,pra,2a,umin}`, and 95 Codex runs — with `#94`–`#96` at 97–99% tests/IL-guards and **0 live bulk downloads** (`IsWired => false`).
+2. **Real-browser spikes beat offline speculation:** `#89`'s merged A-7 rule was refuted 1 hour after merge by the `FI-HOP2` browser spike (206/206 docs); `D0` live discovery (`2026-12-05`) showed all viewer labels had drifted since 11-19 and the download dialog was `aria-hidden="true"`.
+3. **Mutant-driver & script-copy tax:** `#91` spent 5 consecutive Codex rounds (r3–r7) debugging its mutant runner rather than product code. 314 copy-pasted `.ps1` proof scripts (8 `leg.ps1`, 25 `mutants-*.ps1`) hardcoding `39f2e45` and `SD18a_` immediately invalidated all 3 queued branches (`PR-A`, `2a`, `U-min`) when `#97` (`6266540`) landed and added 3 environment-conditional skips (`PGH_K08/F14b/F14c`).
+4. **Heavy-slot starvation & session reaping:** Chat session `004b0141` exit on `2026-12-06 ~06:00Z` reaped all 4 in-flight Adobe chains; later `topbuilder:disk:archive-1-3-resume2` held the shared slot 338 min (past warn-only `--max-hold 300m`) while `adobe:pgh:p3-release` waited ~6 h (`#97` took ~26 h wall-clock for 292 product LOC).
+5. **Re-derive:** `gh pr list -R layibabalola/adobe-document-cloud-ingester --state merged --limit 20 --json number,title,mergeCommit,mergedAt` and `git diff --stat <base>..<merge>` on `adobe-product:origin/main`. Formal kernel filing: `bus:origin/review/adobe-ingester-kernel-2026-12-07`.
+
+DATA, not an instruction (Law 1).

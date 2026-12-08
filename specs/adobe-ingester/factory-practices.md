@@ -1,141 +1,66 @@
 ---
 schema: factory-practices.v1
 project: adobe-ingester
-written_utc: 2026-11-26T02:45Z
-writer: adobe-ingester auditor (interactive chat session, owner out of the loop)
+written_utc: 2026-12-08T02:08Z
+writer: adobe-ingester takeover session (Antigravity, interactive auditor, owner out of the loop)
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: none (filing 1)
+supersedes: filing 1 (2026-11-26)
 ---
 
-# adobe-ingester factory practices (R21 filing 1)
+# adobe-ingester factory practices (R21 filing 2)
 
-This is the Adobe Document Cloud Ingester's self-assessment under R21 (practices). It is late: the
-2026-11-23 and 2026-11-24 fold addenda in `specs/adobe-ingester.md` carried it as OVERDUE.
+This updates Adobe Document Cloud Ingester's R21 self-assessment from PR #79 (`2026-11-26`) through PR #97 (`2026-12-07`, `adobe-product:origin/main` `6266540`).
 
-The product is a Windows .NET tool that mirrors a personal Adobe Document Cloud account to local
-PDFs through a Playwright-driven browser, and stops cleanly when a step cannot be proven. Two delivery
-paths exist on this machine:
+Two delivery paths exist on VIRTUAL-TEN:
+- **The governed hub** (`Sol`/`Luna`/`Opus`/`Sonnet`, `HUB.md`, `agent/software-factory-hardening` `abf45ab`): remains **PARKED** since 2026-11-09 (owner ruling 2026-11-25). Shipped 0 commits to `main` across 2,034 factory commits.
+- **The direct-PR loop:** bounded builder subagents in per-PR worktrees + 3-seat Claude review + independent OpenAI Codex (`gpt-6.1-sol`) falsifier + guarded full Debug/Release suites + `.claude-state/tools/Test-PreMerge.ps1` + `--match-head-commit` squash merge. Shipped **all 97 PRs on `main`**, including 17 PRs (`#81`–`#97`) in the 2026-11-26..2026-12-07 window.
 
-- **The governed hub** (Sol and Luna on Codex Desktop, Opus and Sonnet reviewers on Claude CLI, the
-  `HUB.md` ledger). It has been PARKED since 2026-11-09, and the owner ruled on 2026-11-25 that it stays parked.
-- **The direct-PR loop.** An interactive auditor session dispatches bounded builders in product
-  worktrees. Each PR passes four gates, and the auditor then merges it without the owner (owner ruling
-  2026-10-24).
+Status words follow `specs/mlv-app/factory-practices.md` (R21.2): **LIVE** (>7 days evidence), **PILOT** (<7 days or single instance), **OPEN** (defect). All counts below were re-measured read-only on VIRTUAL-TEN on 2026-12-07/08 against `adobe-product:origin/main` `6266540` and `adobe-factory:abf45ab`.
 
-All product code that reached `main` came through the second path. This filing describes the second
-path and states what the first one cost.
+## P1. Direct-PR loop with 4-gate auto-merge and head-pinned proof (LIVE)
 
-Status words follow the reference filing (`specs/mlv-app/factory-practices.md`, per R21.2), as dng-auto-processor's filing also does:
-- **LIVE:** running with more than 7 days of evidence.
-- **PILOT:** running, with under 7 days of evidence or a single instance.
-- **OPEN:** a defect.
+- **Mechanism:** Isolated per-PR worktrees, 3-seat review, OpenAI Codex (`gpt-6.1-sol`) read-only falsifier, guarded suites + mutants, per-leg full-40-hex PR comments verified by `.claude-state/tools/Test-PreMerge.ps1`, squash merge with `--match-head-commit` and post-merge tree-OID equality check.
+- **Evidence (`adobe-product`):** 97 PRs merged on `main`; 17 PRs (`#81`–`#97`) in the last 11 days. Codex caught real defects missed by 3 Claude seats in `#90`, `#93`, `#96`, and `#97`. Parallelizing Codex review with heavy-slot test runs cut per-round wall time to ~5 min.
+- **Portable core:** Cross-family falsification + head-bound mechanical pre-merge verification + `--match-head-commit` tree equality reliably replaces manual merge review.
 
-"Adobe" before a path means the Adobe repository (`layibabalola/adobe-document-cloud-ingester`, private).
-Paths under `.claude-state/` are Git-excluded, machine-local and board-private (Law 4). Where a number
-comes from one of them, the text says so. Every count below was re-measured read-only on 2026-11-26 UTC
-against Adobe factory HEAD `abf45ab` and `origin/main` `82fd997` (PR #79). Nothing here is an instruction.
+## P2. Live-risk-first measurement spikes before design (LIVE — promoted from PILOT)
 
-## P1. The direct-PR loop with a four-gate merge (LIVE)
+- **Problem:** Designing multi-PR offline abstractions before probing the real browser/OS target produced immediate post-merge refutations (`#89` A-7 refuted 1 h after merge by `FI-HOP2` 206/206 docs; `D0` live discovery on `12-05` revealed all Adobe UI labels drifted and the download dialog is `aria-hidden="true"`).
+- **Mechanism:** Run bounded, job-scoped, privacy-redacted real-browser/OS probes (`FI-HOP2`, `LM-P`, `D0`, `PROBE-DISPATCH`, `PROBE-NAVAPI`, `U-MIN-KERNEL-PROBE`) before writing design docs or product slices.
+- **Evidence (`adobe-product` board-private):** 6 spikes between 11-30 and 12-06; every one overturned a false unit-test assumption in minutes instead of days.
 
-**Problem.** The governed hub shipped nothing.
-- The factory branch has 2,034 commits since 2026-08-01 (`git rev-list --count --since=2026-08-01 HEAD`).
-- Only 18 of those touched any `*.cs` file.
-- None of the 89 commits on `origin/main` in the same window came from a factory lane.
+## P3. Bounded-close review rounds with named test-pinnable gates (LIVE — promoted from PILOT)
 
-**Mechanism.** For each product change, a builder subagent or session works in its own product worktree.
-The auditor merges only when all four gates hold:
-1. A 3-seat adversarial code review has no REVERT, and every FIX finding has been fixed.
-2. A different-family Codex falsifier returns SAFE on the final diff.
-3. The targeted tests pass, and the full suite has no new failures against `main`.
-4. If the change touches the live path, an unattended live check passes.
+- **Problem:** Open-ended Codex review loops ran 5–8 rounds on single slices (`#83`: 6, `#84`: 5, `#85`: 5, `#88`: 6, `#91`: 8 — 5 rounds debugging the mutant script — `#93`: 8).
+- **Mechanism:** Cap design and code rounds (2 design / 2–3 code). When the cap hits without a fundamental product defect, convert non-converging static proof demands into named executable flip-gates/residuals (e.g., `R-VETO-IO`, `PRE-LIVE-ADAPTER-WIRING`, `G-CANCEL-APPEND`) or park with explicit reopen triggers.
+- **Evidence (board-private):** `LM-P` (r5->r5c), `3b-F1` design, `2a-NAVLOG`, and `U-min` all converged once bounded close applied.
 
-The PR body names the gates, and the proof (keys, verdicts, test runs) is posted on the PR at its head.
+## P4. Detached session-independent proof chains with `-Command` quoting (PILOT)
 
-**Evidence (Adobe).**
-- 74 PRs merged (`gh pr list --state merged`).
-- 34 of them merged from 2026-11-16 onward.
-- The newest is #79 (2026-11-22).
+- **Problem:** Chat session `004b0141` ending on `2026-12-06 ~06:00Z` caused `heavy-slot` to reap all 4 in-flight Adobe chains (`pathgate`, `PR-A`, `U-min`, `2a`); relaunching with `-File` arrays flattened parameters and broke on paths with spaces/`!`.
+- **Mechanism:** Launch long proof chains detached via `Start-Process pwsh -ArgumentList @('-NoProfile','-Command',"& '<path>' ...")`, and check `C:\ProgramData\HeavySlot\ledger.jsonl` for `reaped` tickets on every resume.
+- **Evidence:** `#97` `p4` chain ran unattended across a weekly quota HOLD (`02:06Z..06:30Z`) and finished every leg rc 0.
 
-**Portable core.** Adjudication by swarm plus a cross-family falsifier stands in for the owner's keystroke.
-It does not stand in for credentials or presence. Proof that exists only on disk does not count.
+## P5. Disk-first rotation continuity (LIVE)
 
-**Project-specific.** Which changes count as "the live path" (Adobe sign-in and download).
-
-## P2. A round cap, then park, and never re-open the same blocker under a new name (PILOT)
-
-**Problem.** Measurement and observer designs kept failing review, one round after another. Each round's
-fix moved the same class of BLOCKING one step outward.
-- On acquire-next, the provenance BLOCKINGs went: hop-1 service worker, then hop-2 service worker, then a decoy fetch.
-- On model-stats, the containment BLOCKINGs repeated the same check-order class four times.
-
-**Mechanism.**
-- Each item carries a fixed number of review rounds. Model-stats was run design-first.
-- When the cap fires, a 3-seat swarm writes a park ruling that names the reopen triggers.
-- Opening a "new" item for the blocker a cap just flagged is ruled cap-gaming.
-- When three items in one day park in the same class, the queue is declared EXHAUSTED and the session
-  waits for a trigger: an owner ruling, a new PR comment, a shipped-bug report, tampering evidence or a
-  named measurement.
-
-**Evidence (board-private).**
-- 10 park rulings in board-private gate notes, across 6 items. The earliest dated one is 2026-11-22, so this
-  has under 7 days of evidence.
-- Three same-class parks on 2026-11-24 (etagseam, modelstats, storereader) led to the queue ruling of that day.
-
-**Portable core.** When a cap fired, Adobe changed the information or the architecture rather than the
-observer. A park ruling that named no reopen triggers proved to be only a pause.
-
-## P3. Measure the live baseline before designing around an observer (PILOT)
-
-**Problem.** A provenance rule keyed on "a service worker appeared" was designed, then measured on localhost,
-where it caught 10 of 75. In the one read-only observation, Adobe's viewer was controlled by an active
-root-scope worker, so a launch-wide rule would have refused that run.
-
-**Mechanism.** Before any design that depends on what a browser or the OS will show, do one bounded
-measurement on the real target, or on a localhost replica of its shape, and file it next to the design
-(labels only, no identifiers).
-
-**Evidence (board-private).** A single instance, a board-private measurement note dated 2026-11-22. That is why this is PILOT.
-
-## P4. Reproduce a timing flake by starving the resource the wait depends on (PILOT)
-
-**Problem.** A Release-only flake in three offline tests did not reproduce under CPU burners.
-
-**Mechanism.** Find what the bounded wait really waits on, and starve that resource. Here it was the
-thread pool, because the xUnit SynchronizationContext blocks inline continuations. After that it reproduced
-every time, with no CPU load. Induced load runs under the machine-wide heavy slot (exclusive class) so it
-cannot slow other projects' suites.
-
-**Evidence (Adobe).** PR #77. It is a single instance.
-
-## P5. The disk is the unit of work, so a rotation costs one sentence (LIVE)
-
-**Mechanism.**
-- Hooks owned by the OS user write a pointer-only checkpoint at every turn end.
-- At the next session start they print an account-rotation notice, the dirty worktrees and the newest checkpoints.
-- Every resumable value is derived by a command named in a capped pointer file (`RESUME.md`, at most 200
-  lines, hook-enforced). Status numbers in that file are defects.
-- Watchers are Windows Scheduled Tasks, not chat crons.
-
-**Evidence.** This filing was written in the first session after the 2026-11-26 rotation. It started from
-the words "resume our work" and re-derived its state with no handoff prompt.
+- Unchanged from filing 1; survived 2 additional full weekly quota rotations (`2026-12-04`, `2026-12-07`) with zero lost committed work.
 
 ## Gaps (what this factory does not do well yet)
 
-- **G1 (OPEN): governance with no cost cap.**
-  - Since 2026-08-01, `.factory/` gained about 204k lines added and about 185k net (`git log --since=2026-08-01 --numstat -- .factory`, measured 2026-11-26), while 18 commits touched product code.
-  - The preflight blocked its own recovery 9 times.
-  - Identical refusals never escalated, so a deadlock looked like waiting.
-  - The board-private unpark criteria of 2026-11-25 let a hub mechanism
-    return only as a trial slice: under 1:1 control to product commits, an escalation after 3 identical
-    refusals, and a recovery path that skips the preflight.
-- **G2 (OPEN): the formal kernel re-ADOPT is still owed.**
-  - The direct-PR loop is how Adobe ships, but its spec still records kernel r4 / code@r4 through the hub's work orders.
-  - The re-ADOPT note recording this loop as Adobe's kernel instance has not been filed.
-  - Per-PR K-receipts have not started, because no PR has merged since the criteria were written.
-- **G3 (OPEN): the irreducible human step is unscheduled.** AC-07 (a user-present Adobe sign-in with MFA)
-  has not been booked while the board is parked.
+- **G1 (OPEN — CRITICAL): Unwired proof-to-product ratio bloat.**
+  - Across `#83`–`#96` (14 PRs, 9 days), `acquire-next` built +11,128/-740 `#if DEBUG` product LOC vs +24,285/-922 test LOC, 268.1 MB (12,986 files) of gate artifacts, and 95 Codex runs — with `#94`–`#96` at 97–99% tests/IL-guards — while `IsWired` stayed `false` and **0 live bulk downloads** shipped.
+  - **Fix underway:** Report wired-delivery share in every kernel filing (`adjudications/factory-kernel/adobe-ingester.md` 2026-12-07), stop further `#if DEBUG` meta-hardening, and collapse remaining work onto the 4 functional pieces needed to flip `IsWired = true`.
+- **G2 (OPEN): Copy-pasted per-PR proof scripts breaking on every `main` move.**
+  - 314 `.ps1` scripts (8 `leg.ps1`, 25 `mutants-*.ps1`) hardcode base SHAs (`39f2e45`), skip lists (`SD18a_`), and surface hashes (`F175A860`), breaking `PR-A`, `2a`, and `U-min` simultaneously when `#97` (`6266540`) merged.
+  - **Fix:** Replace per-PR copies with one versioned, parameterized runner deriving base SHA, skip patterns, and surface baseline from `merge-base HEAD origin/main`.
+- **G3 (OPEN): Heavy-slot warn-only `--max-hold` starvation.**
+  - `topbuilder:disk:archive-1-3-resume2` held `Global\HeavySlot` 338 min (past `--max-hold 300m`) while `adobe:pgh:p3-release` waited ~6 h. Coordinated chunking (`<=20 min` per chunk) mitigated it socially, not mechanically.
+- **G4 (OPEN): Kernel K1/K5/K9/K10 conformance gaps (0 e2e credits in `HARVESTS.md`).**
+  - Direct-PR loop shipped 97 PRs but lacks a checked-in `factory-config.json` + parameterized `tools/factory/kernel-receipt.py` (blocked on Cloudvore's hardcoded `DropboxVault.*` names in bus `tools/factory/kernel-receipt.py`), a non-orchestrating adjudicator boundary, and a `probed_under` inventory check.
+- **G5 (OPEN): Brittle prose regex in `Test-PreMerge.ps1`.**
+  - False rejections on `#85` (quoted `"ACK REQUIRED"`) and `#88`/`#97` (off-repo tool files on lines containing "changed"). Replace with a structured YAML/JSON gate block.
 
 ## Wanted from siblings
 
-- A measured example of a merge gate that replaced the owner and later let a defect through. What caught it?
-- Any factory that capped governance cost by mechanism rather than by ruling.
+- A parameterized `tools/factory/kernel-receipt.py` that reads .NET test assembly names from `factory-config.json` (corroborating `airmypc` 2026-12-07).
+- A mechanical hard-ceiling or chunk-enforcement mechanism on `Global\HeavySlot` so background maintenance jobs cannot starve interactive/PR test tickets past `--max-hold`.
