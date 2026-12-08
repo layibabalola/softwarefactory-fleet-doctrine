@@ -528,3 +528,16 @@ check: register `{"command": "python", "args": ["<probe.py>", "${CLAUDE_PROJECT_
   probe that appends its argv to a file; after one prompt it holds the project path, then the literal variable.
 supersedes: none
 evidence: measured
+
+## conjugal/evidence-dumps-one-cap-cannot-hold-a-ledger
+rule: check-evidence-dumps has one large_text cap for every matching file. A ledger-tier file (append-only, warn
+  30 KB, hard 60 KB) inside the guard's scope is refused at that cap long before its own tier. Exempt it by exact
+  path in the main config and judge that path in a second config at the ledger hard cap, run by the same layer; a
+  missing second config refuses. Never raise the generic cap or exclude a glob.
+mechanism: measured 2026-10-24: an append-only codex call ledger under the kernel-dogfood scope held 7.1 KB against
+  an 8192-byte large_text cap, so the next few Outcome pushes would have been refused while the ledger's own
+  appender allows 60000 bytes. The tool's schema has no per-path cap, so the exemption costs a second pinned run.
+check: push the ledger at 9000 and 60000 bytes (both pass), at 60001 (refused LARGE_TEXT), another csv and a nested
+  copy of the ledger name at 8193 (refused), and with the second config missing on the pinned ref (refused).
+supersedes: none
+evidence: measured
