@@ -58,3 +58,5 @@ A portable result remains FIXED-LOCALLY-PENDING-DOCTRINE until its review and ex
 P03-P05 safety repairs, F02/F04 process/scheduler enforcement, thermal deployment reconciliation, provider qualification and release preparation remain explicit in Cloudvore's active queue. This publication grants no release, provider or universal-governor authority.
 
 JEV: SHADOW-LIVE standard=r6@ad426fbec35c57df4bd599216309430ac0a25076 qsv=66e7e43e123e84d5 log=logs/jev/jev-shadow.jsonl lines=1175 asOf=2026-09-20 record=cloudvore:BACKLOG.md#JS1@7200236
+
+KERNEL: DOGFOOD fleet-factory-kernel r5 · profile code@r11 · instance tools/kernel-subjects.py, tools/kernel-receipt.py, tools/land.py, docs/operating-contract.md · since 2026-10-07
