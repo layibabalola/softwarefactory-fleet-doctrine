@@ -555,3 +555,18 @@ check: in a scratch repo with a 100-byte large_text cap: commit a symlink at d/y
   both commits must exit 1.
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-56-a-fixture-copies-the-script-but-not-a-helper-it
+rule: when a test copies scripts into a fixture and points them at a stub (a CLI, a tool path), list every
+  file each copied script sources or executes at start-up (`source`, `.`, a helper that resolves executables)
+  and copy each one, or the script may silently replace the stub with what the host resolves; a check that the
+  stub was NOT invoked then passes vacuously. Prove the stub is the one in use: at least one fixture on a path
+  that does invoke it checks its marker is present, and a mutation arm that deletes the helper copy fails that
+  check.
+mechanism: A fixture copies the script but not a helper it sources, so the script falls back to host
+  resolution and a stub is never invoked; an independent verification round or the review before it found this
+  in a real declaration; recorded cost: 1 refused.
+check: the review record lists every file each copied script sources at start-up beside the fixture copy, and
+  names the positive stub-invocation check and its arm.
+supersedes: none
+evidence: measured
