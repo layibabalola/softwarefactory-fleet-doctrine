@@ -515,3 +515,16 @@ check: in Git Bash, `bash -c 'taskkill //F //PID $(cat /proc/$$/winpid) >/dev/nu
   prints 0, while the same line without the taskkill prints 7.
 supersedes: none
 evidence: measured
+
+## conjugal/exec-form-hooks-are-invisible-to-string-readers
+rule: A Claude Code hook in exec form (`"command": "python", "args": [...]`) starts no shell, saving a Git Bash
+  launch per hook on Windows; write paths as `${CLAUDE_PROJECT_DIR}/...`, never `$CLAUDE_PROJECT_DIR`. A tool that
+  reads hook registrations must read `args` as well as `command`, or it treats an exec-form hook as absent.
+mechanism: measured 2026-10-23: in exec form `${CLAUDE_PROJECT_DIR}` is substituted in `args`, `$CLAUDE_PROJECT_DIR`
+  is passed verbatim. Three string-form PreToolUse hooks cost 3 bash + 3 python per tool call; one exec-form
+  dispatcher costs one python. pin-runner `init` reads only `command`, so it would re-add string-form guard hooks
+  beside a dispatcher that runs them; the session-start-auth guard self-test cannot run an exec-form guard.
+check: register `{"command": "python", "args": ["<probe.py>", "${CLAUDE_PROJECT_DIR}", "$CLAUDE_PROJECT_DIR"]}` with a
+  probe that appends its argv to a file; after one prompt it holds the project path, then the literal variable.
+supersedes: none
+evidence: measured
