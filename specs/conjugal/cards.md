@@ -635,3 +635,16 @@ applies: agent-bridge
 check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/agent-bridge.md prints a line and grep -n -i "GPT-5.6 Sol" specs/agent-bridge.md prints nothing (in bus clone)
 supersedes: none
 evidence: measured
+
+## conjugal/model-posture-1022-airmypc
+rule: re-point the airmypc tier table to the 2026-10-22 owner posture (ruling-candidates/codex-sol-default-and-capacity-routing-r1.md, proposed): the Sol
+  tier resolved at launch (R16.2; gpt-6.1-sol on 2026-10-22) is the default Codex seat, keys and review included; the Luna tier (gpt-6-luna) takes
+  mechanical work; Astra is an occasional diversity seat, never a default or a gate; Codex seats run at effort high, adversarial swarm lanes at medium
+  (R11).
+mechanism: the airmypc spec tier table still names gpt-6-astra at xhigh for judgement, gpt-5.6-sol for loops and gpt-5.6-luna at low. R16.1 (2026-10-12) moved
+  Sol to gpt-6.1-sol and Luna to gpt-6-luna, and R11 and R16.1 allow no xhigh or low effort without an owner decision. A stale table makes R16.4's
+  currency check compare receipts against the wrong ids.
+applies: airmypc
+check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/airmypc.md prints a line and grep -n -E "^[|] (Judgment|Loop|Bounded) .*(gpt-5[.]6|gpt-6-astra|[(]xhigh[)]|[(]low[)])" specs/airmypc.md prints nothing (in bus clone)
+supersedes: none
+evidence: measured
