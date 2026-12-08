@@ -303,6 +303,14 @@ def tally():
     return res
 
 
+FAMILY_ALIASES = {"claude": "anthropic", "codex": "openai"}
+
+
+def canonical_family(family):
+    low = family.lower()
+    return FAMILY_ALIASES.get(low, low)
+
+
 def lane_family(path, default_family):
     """Read optional `FAMILY: <provider>` header from a lane output, else fall back to schema default."""
     try:
@@ -312,32 +320,48 @@ def lane_family(path, default_family):
                 return m.group(1).lower()
     except FileNotFoundError:
         pass
-    return default_family
+    return default_family.lower()
 
 
 def posture(out=None, schema=None):
     """The posture line is a measurement: named only when EVERY required lane of EVERY role cleared the sentinel."""
     o = pathlib.Path(out) if out else out_dir()
     doc = roles(schema)
-    status, missing, fam_ran = {}, [], {}
+    status, missing, required_fam_ran = {}, [], {}
+    required_role_names, required_role_families = set(), {}
     total_required, cleared_required = 0, 0
     for r in doc["roles"]:
         optional = bool(r.get("optional"))
         done = [l for l in r["lanes"] if ran(o / f"{l['name']}.txt")]
-        for l in done:
-            fam = lane_family(o / f"{l['name']}.txt", l["family"])
-            fam_ran[fam] = fam_ran.get(fam, 0) + 1
         if optional:
             if done:
                 status[r["role"]] = f"{len(done)}/{len(r['lanes'])} (optional)"
             continue
+        required_role_names.add(r["role"])
+        for l in done:
+            fam = lane_family(o / f"{l['name']}.txt", l["family"])
+            required_fam_ran[fam] = required_fam_ran.get(fam, 0) + 1
+            required_role_families.setdefault(r["role"], set()).add(fam)
         total_required += len(r["lanes"])
         cleared_required += len(done)
         status[r["role"]] = f"{len(done)}/{len(r['lanes'])}"
         if len(done) < len(r["lanes"]):
             missing.append(f"{r['role']} {len(done)}/{len(r['lanes'])}")
-    distinct_families = sorted(f for f, count in fam_ran.items() if count > 0)
-    cross = "validated" if len(distinct_families) >= 2 else "NO-CROSS-FAMILY-VALIDATION"
+    distinct_families = sorted(f for f, count in required_fam_ran.items() if count > 0)
+    distinct_canon_families = {canonical_family(f) for f in distinct_families}
+    key_independence_ok = True
+    if {"Producer", "Independent-Key"} <= required_role_names:
+        prod_fams = required_role_families.get("Producer", set())
+        key_fams = required_role_families.get("Independent-Key", set())
+        if prod_fams and key_fams:
+            shared = {canonical_family(f) for f in prod_fams} & {canonical_family(f) for f in key_fams}
+            if shared:
+                key_independence_ok = False
+                missing.append(
+                    f"Independent-Key must use a distinct family from Producer (shared: {','.join(sorted(shared))})"
+                )
+    cross = ("validated" if len(distinct_canon_families) >= 2 and key_independence_ok
+             else "NO-CROSS-FAMILY-VALIDATION")
     line = (f"posture: {doc['posture']} COMPLETE ({cleared_required}/{total_required} lanes)" if not missing
             else f"posture: {doc['posture']}-PARTIAL ({cleared_required}/{total_required} lanes; missing: {'; '.join(missing)})")
     print(line); print(f"cross_family: {cross}"); print("roles: " + ", ".join(f"{k} {v}" for k, v in status.items()))

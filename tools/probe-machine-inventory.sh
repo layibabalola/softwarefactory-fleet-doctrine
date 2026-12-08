@@ -7,15 +7,17 @@
 # LARGER than a real reply. Neither exit code nor output size separates a live model
 # from a dead one. Asking for a fixed token and requiring exactly it does.
 #
-# Usage: probe-machine-inventory.sh [--dry-run] [--print-config]
+# Usage: probe-machine-inventory.sh [--dry-run] [--print-config] [--allow-unknown-parity]
 set -u
 
 DRY=0
 PRINT_CONFIG=0
+ALLOW_UNKNOWN_PARITY=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY=1 ;;
     --print-config) PRINT_CONFIG=1 ;;
+    --allow-unknown-parity) ALLOW_UNKNOWN_PARITY=1 ;;
   esac
 done
 
@@ -54,12 +56,17 @@ for entry in p.values():
 
 # Auto-derive the live account fingerprint (R6.1/R6.2) so probed_under never silently defaults to unknown.
 resolve_probe_identity() {
+  local out="" rc=0 id_lower=""
   if [ -n "${PROBE_IDENTITY:-}" ]; then
+    id_lower="$(printf '%s' "$PROBE_IDENTITY" | tr '[:upper:]' '[:lower:]')"
+    if [ "$id_lower" = "unknown" ] && [ "$ALLOW_UNKNOWN_PARITY" != 1 ]; then
+      echo "REFUSE (R6.2): PROBE_IDENTITY is 'unknown'; refusing to overwrite machine-inventory.yaml with probed_under: unknown (pass --allow-unknown-parity or set PROBE_IDENTITY=<fp>)." >&2
+      return 2
+    fi
     printf '%s' "$PROBE_IDENTITY"
     return 0
   fi
   if [ -n "$PYTHON_BIN" ] && [ -f "$SCRIPT_DIR/check-account-parity.py" ]; then
-    local out rc
     out="$("$PYTHON_BIN" "$SCRIPT_DIR/check-account-parity.py" --print-fingerprint 2>&1)"
     rc=$?
     if [ "$rc" -eq 0 ] && [ -n "$out" ]; then
@@ -71,8 +78,12 @@ resolve_probe_identity() {
       return 2
     fi
   fi
-  printf '%s' "unknown"
-  return 0
+  if [ "$ALLOW_UNKNOWN_PARITY" = 1 ]; then
+    printf '%s' "unknown"
+    return 0
+  fi
+  echo "REFUSE (R6.2): account parity is UNKNOWN (${out:-check-account-parity.py unavailable}); refusing to overwrite machine-inventory.yaml with probed_under: unknown (pass --allow-unknown-parity or set PROBE_IDENTITY=<fp>)." >&2
+  return 2
 }
 
 # R13.3/R16.1: Claude dispatches by family alias (never retired literal version pins);
@@ -185,6 +196,10 @@ fi
 if [ "$DRY" = 1 ]; then
   echo "--- dry run: $DEST not written ---"
 else
+  if [ "$ALLOW_UNKNOWN_PARITY" != 1 ] && { [ -z "$RESOLVED_IDENTITY" ] || [ "$(printf '%s' "$RESOLVED_IDENTITY" | tr '[:upper:]' '[:lower:]')" = "unknown" ]; }; then
+    echo "--- REFUSING TO WRITE $DEST: probed_under is '${RESOLVED_IDENTITY:-empty}' (pass --allow-unknown-parity or set PROBE_IDENTITY=<fp>) ---" >&2
+    exit 2
+  fi
   mkdir -p "$(dirname "$DEST")"
   cp "$WORK/inventory.yaml" "$DEST"
   echo "--- wrote $DEST ---"

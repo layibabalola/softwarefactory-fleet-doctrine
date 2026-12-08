@@ -150,17 +150,20 @@ def e2e_and_totals():
             unparsed.append(c[3] if len(c) > 3 else r[:40])
             continue
         rowed.add(c[3])
+        proj_key = c[3].lower()
         cell = c[7] if len(c) > 7 else ""
         m = E2E_COUNT_RE.search(cell)
         if m:
             n = int(m.group(1))
             # A project's closed count is the MAX across its rows, never the sum: successive
             # harvests restate the same standing total, so summing double-counts one closure.
-            per_project[c[3]] = max(per_project.get(c[3], 0), n)
+            # Normalize project keys with .lower() (matching membership_gaps()) so mixed-case
+            # rows for the same project (e.g. `Conjugal` and `conjugal`) never inflate counts.
+            per_project[proj_key] = max(per_project.get(proj_key, 0), n)
         elif E2E_MENTION_RE.search(cell):
             ambiguous.append("{}: {!r}".format(c[3], cell[:80]))
         else:
-            per_project.setdefault(c[3], 0)
+            per_project.setdefault(proj_key, 0)
     closed_projects = sorted(k for k, v in per_project.items() if v > 0)
     return {"closed_end_to_end": sum(per_project.values()),
             "closed_projects": closed_projects,
@@ -183,7 +186,8 @@ def criterion_1_met(led):
     An ambiguous ledger blocks: a criterion cannot be certified from cells the instrument admits it
     could not read.
     """
-    return len(led["closed_projects"]) >= 5 and not led["ambiguous_subject_cells"]
+    distinct_closed = {p.lower() for p in led["closed_projects"]}
+    return len(distinct_closed) >= 5 and not led["ambiguous_subject_cells"]
 
 
 def main():
@@ -213,7 +217,7 @@ def main():
               # mentions end-to-end but carries no parseable count is AMBIGUOUS, and an ambiguous
               # ledger cannot certify a criterion -- it blocks rather than reads as zero.
               "criterion_1_met": criterion_1_met(led),
-              "criterion_1_projects": len(led["closed_projects"]),
+              "criterion_1_projects": len({p.lower() for p in led["closed_projects"]}),
               "ambiguous_subject_cells": led["ambiguous_subject_cells"],
               "closed_end_to_end_by_project": led["closed_end_to_end_by_project"],
               "projects_closing_end_to_end": led["projects_closing_end_to_end"],

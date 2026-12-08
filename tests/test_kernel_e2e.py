@@ -59,6 +59,9 @@ class Criterion1Gate(unittest.TestCase):
         self.assertFalse(ke.criterion_1_met(
             self.led(["a", "b", "c", "d", "e"], ["alpha: 'S1 and S2 closed end-to-end'"])))
 
+    def test_case_duplicate_project_names_do_not_satisfy_criterion_1(self):
+        self.assertFalse(ke.criterion_1_met(self.led(["a", "b", "c", "Conjugal", "conjugal"])))
+
 
 class LedgerReduction(unittest.TestCase):
     def reduce(self, *rows):
@@ -126,6 +129,21 @@ class LedgerReduction(unittest.TestCase):
         self.assertEqual(got["totals"]["FIT"], 2)
         self.assertEqual(sorted(got["projects_in_ledger"]), ["alpha", "beta"])
 
+    def test_four_projects_plus_casing_duplicate_counts_four_and_fails_criterion_1(self):
+        """Finding #15: mixed-case rows for one project must normalize with .lower()."""
+        got = self.reduce(
+            row("alpha", "1 end-to-end"),
+            row("beta", "1 end-to-end"),
+            row("gamma", "1 end-to-end"),
+            row("Conjugal", "1 end-to-end"),
+            row("conjugal", "2 end-to-end"),
+        )
+        self.assertEqual(got["closed_projects"], ["alpha", "beta", "conjugal", "gamma"])
+        self.assertEqual(len(got["closed_projects"]), 4)
+        self.assertEqual(got["per_project_closed"]["conjugal"], 2)
+        self.assertEqual(got["closed_end_to_end"], 5)
+        self.assertFalse(ke.criterion_1_met(got))
+
 
 class MembershipCaseNormalization(unittest.TestCase):
     """K12 fix: §6 roster keys are lowercase while filings/ledger rows may be mixed case."""
@@ -161,7 +179,10 @@ class MembershipCaseNormalization(unittest.TestCase):
 # Cases from the independent fix on claude/vibrant-mayer-751247 (407ecea), cherry-picked onto
 # the same instrument. pytest collects these alongside the unittest classes above.
 # ---------------------------------------------------------------------------------------------
-import pytest
+try:
+    import pytest
+except ImportError:  # pragma: no cover - allows unittest discovery without pytest installed
+    pytest = None
 
 
 def _row12(project, subjects):
@@ -172,46 +193,47 @@ def _row12(project, subjects):
     return "| " + " | ".join(cells) + " |\n"
 
 
-@pytest.fixture
-def kernel(monkeypatch):
-    def use(rows):
-        monkeypatch.setattr(ke, "ledger_rows", lambda: list(rows))
-        return ke.e2e_and_totals()
-    return use
+if pytest is not None:
+    @pytest.fixture
+    def kernel(monkeypatch):
+        def use(rows):
+            monkeypatch.setattr(ke, "ledger_rows", lambda: list(rows))
+            return ke.e2e_and_totals()
+        return use
 
 
-def test_one_project_with_five_does_not_meet_criterion_1(kernel):
-    # THE BUG: a fleet sum of 5 from a single project used to report criterion_1_met true.
-    led = kernel([_row12("mlv-app", "5 end-to-end")])
-    assert led["closed_end_to_end"] == 5
-    assert led["projects_closing_end_to_end"] == ["mlv-app"]
-    assert len(led["projects_closing_end_to_end"]) < 5
+    def test_one_project_with_five_does_not_meet_criterion_1(kernel):
+        # THE BUG: a fleet sum of 5 from a single project used to report criterion_1_met true.
+        led = kernel([_row12("mlv-app", "5 end-to-end")])
+        assert led["closed_end_to_end"] == 5
+        assert led["projects_closing_end_to_end"] == ["mlv-app"]
+        assert len(led["projects_closing_end_to_end"]) < 5
 
 
-def test_five_distinct_projects_with_one_each_meets_criterion_1(kernel):
-    led = kernel([_row12(p, "1 end-to-end") for p in
-                  ("adobe-ingester", "agent-bridge", "airmypc", "cloudvore", "conjugal")])
-    assert len(led["projects_closing_end_to_end"]) == 5
+    def test_five_distinct_projects_with_one_each_meets_criterion_1(kernel):
+        led = kernel([_row12(p, "1 end-to-end") for p in
+                      ("adobe-ingester", "agent-bridge", "airmypc", "cloudvore", "conjugal")])
+        assert len(led["projects_closing_end_to_end"]) == 5
 
 
-def test_a_project_filing_twice_is_not_double_counted(kernel):
-    # Rows are per-filing-per-harvest, so summing lets two harvests of one project inflate it.
-    led = kernel([_row12("mlv-app", "2 end-to-end"), _row12("mlv-app", "3 end-to-end")])
-    assert led["projects_closing_end_to_end"] == ["mlv-app"]
-    assert led["closed_end_to_end_by_project"]["mlv-app"] == 3
+    def test_a_project_filing_twice_is_not_double_counted(kernel):
+        # Rows are per-filing-per-harvest, so summing lets two harvests of one project inflate it.
+        led = kernel([_row12("mlv-app", "2 end-to-end"), _row12("mlv-app", "3 end-to-end")])
+        assert led["projects_closing_end_to_end"] == ["mlv-app"]
+        assert led["closed_end_to_end_by_project"]["mlv-app"] == 3
 
 
-def test_prose_drift_is_named_not_silently_scored_zero(kernel):
-    # A number read out of a free-text cell. A miss must not look like a real zero.
-    led = kernel([_row12("cloudvore", "end-to-end: two subjects closed")])
-    assert led["e2e_unreadable"] == ["cloudvore"]
-    assert led["projects_closing_end_to_end"] == []
+    def test_prose_drift_is_named_not_silently_scored_zero(kernel):
+        # A number read out of a free-text cell. A miss must not look like a real zero.
+        led = kernel([_row12("cloudvore", "end-to-end: two subjects closed")])
+        assert led["e2e_unreadable"] == ["cloudvore"]
+        assert led["projects_closing_end_to_end"] == []
 
 
-def test_a_genuine_zero_is_not_flagged_unreadable(kernel):
-    led = kernel([_row12("conjugal", "0 end-to-end (1 blocked at acceptance closure)")])
-    assert led["e2e_unreadable"] == []
-    assert led["projects_closing_end_to_end"] == []
+    def test_a_genuine_zero_is_not_flagged_unreadable(kernel):
+        led = kernel([_row12("conjugal", "0 end-to-end (1 blocked at acceptance closure)")])
+        assert led["e2e_unreadable"] == []
+        assert led["projects_closing_end_to_end"] == []
 
 
 if __name__ == "__main__":

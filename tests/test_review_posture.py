@@ -135,7 +135,35 @@ class Posture(Env):
         self.lane("producer", "FAMILY: anthropic\nLANE-COMPLETE\n")
         self.lane("independent-key", "FAMILY: anthropic\nLANE-COMPLETE\n")
         r = rp.posture(schema="code-key-v1")
-        self.assertTrue(r["complete"])
+        self.assertFalse(r["complete"])
+        self.assertNotIn("COMPLETE", r["line"])
+        self.assertIn("PARTIAL", r["line"])
+        self.assertEqual(r["cross_family"], "NO-CROSS-FAMILY-VALIDATION")
+
+    def test_code_key_v1_optional_cross_family_does_not_mask_same_family_key(self):
+        """Finding #16: Claude on Producer + Independent-Key with Codex only on optional Pre-Key-Review."""
+        self.lane("producer", "FAMILY: claude\nimplemented\nLANE-COMPLETE\n")
+        self.lane("independent-key", "FAMILY: claude\nVERDICT: ACCEPT\nLANE-COMPLETE\n")
+        self.lane("pre-key-review", "FAMILY: codex\nnotes\nLANE-COMPLETE\n")
+        r = rp.posture(schema="code-key-v1")
+        self.assertFalse(r["complete"])
+        self.assertNotIn("COMPLETE", r["line"])
+        self.assertIn("code-key-v1-PARTIAL", r["line"])
+        self.assertEqual(r["cross_family"], "NO-CROSS-FAMILY-VALIDATION")
+        p = subprocess.run(
+            [sys.executable, str(TOOL / "review_posture.py"), "posture", "--schema", "code-key-v1", str(self.out)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(p.returncode, 1)
+        self.assertNotIn("COMPLETE", p.stdout)
+        self.assertIn("cross_family: NO-CROSS-FAMILY-VALIDATION", p.stdout)
+
+    def test_code_key_v1_claude_anthropic_alias_pair_fails_cross_family(self):
+        self.lane("producer", "FAMILY: claude\nLANE-COMPLETE\n")
+        self.lane("independent-key", "FAMILY: anthropic\nLANE-COMPLETE\n")
+        self.lane("pre-key-review", "FAMILY: openai\nLANE-COMPLETE\n")
+        r = rp.posture(schema="code-key-v1")
+        self.assertFalse(r["complete"])
         self.assertEqual(r["cross_family"], "NO-CROSS-FAMILY-VALIDATION")
 
     def test_code_key_v1_missing_key_is_partial_and_exits_one_via_cli(self):

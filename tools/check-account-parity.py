@@ -134,11 +134,13 @@ def check_inventory(
         if gen_dt is None:
             reasons.append(f"generated_at unparseable ({gen_raw!r})")
         else:
-            age_hours = round((now_utc - gen_dt).total_seconds() / 3600.0, 2)
-            if age_hours < -1.0:
+            raw_age_hours = (now_utc - gen_dt).total_seconds() / 3600.0
+            age_hours = round(raw_age_hours, 2)
+            if raw_age_hours < -1.0:
                 reasons.append(f"generated_at is in the future ({gen_raw})")
-            elif age_hours > max_age_hours:
-                reasons.append(f"inventory age {age_hours:.1f}h exceeds max {max_age_hours:g}h")
+            elif raw_age_hours > max_age_hours:
+                age_display = f"{raw_age_hours:.4f}" if round(raw_age_hours, 1) <= max_age_hours else f"{raw_age_hours:.1f}"
+                reasons.append(f"inventory age {age_display}h exceeds max {max_age_hours:g}h")
 
     return {
         "status": "FRESH" if not reasons else "STALE",

@@ -88,6 +88,23 @@ class AccountParityAndInventory(unittest.TestCase):
         self.assertEqual(res["status"], "STALE")
         self.assertTrue(any("exceeds max" in r for r in res["reasons"]))
 
+    def test_inventory_one_second_past_max_age_is_stale(self):
+        """Nit #2: unrounded age_hours > max_age_hours flags 168h + 1s as STALE."""
+        gen = dt.datetime(2026, 12, 1, 6, 0, 0, tzinfo=dt.timezone.utc)
+        live = cap.fp("acct-123")
+        self._write_inv(live, gen.isoformat().replace("+00:00", "Z"))
+
+        exact_limit = cap.check_inventory(
+            self.inv, live, max_age_hours=168, now=gen + dt.timedelta(hours=168)
+        )
+        self.assertEqual(exact_limit["status"], "FRESH")
+
+        one_sec_past = cap.check_inventory(
+            self.inv, live, max_age_hours=168, now=gen + dt.timedelta(hours=168, seconds=1)
+        )
+        self.assertEqual(one_sec_past["status"], "STALE")
+        self.assertTrue(any("exceeds max" in r for r in one_sec_past["reasons"]))
+
     def test_default_cli_always_exits_zero_and_strict_exits_one_when_stale(self):
         self._write_accounts("acct-123", "acct-123")
         self._write_inv("unknown", dt.datetime.now(dt.timezone.utc).isoformat())
@@ -162,6 +179,38 @@ class AccountParityAndInventory(unittest.TestCase):
         )
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
         self.assertIn("REFUSE (R6.1)", p.stderr)
+
+    @unittest.skipUnless(BASH, "no non-WSL bash available")
+    def test_probe_script_refuses_unknown_parity_and_preserves_existing_inventory(self):
+        """Finding #17: UNKNOWN parity must exit non-zero and leave machine-inventory.yaml untouched."""
+        original = (
+            "generated_at: 2026-12-08T01:00:00Z\n"
+            "probed_under: deadbeef1234   # existing fresh inventory\n"
+        )
+        self.inv.write_text(original, encoding="utf-8")
+        env = dict(
+            os.environ,
+            HOME=str(self.home),
+            USERPROFILE=str(self.home),
+            APPDATA=str(self.appdata),
+            MACHINE_INVENTORY=str(self.inv),
+        )
+        env.pop("PROBE_IDENTITY", None)
+        p = subprocess.run(
+            [BASH, (ROOT / "tools" / "probe-machine-inventory.sh").as_posix()],
+            env=env, capture_output=True, text=True, timeout=60,
+        )
+        self.assertNotEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("REFUSE (R6.2)", p.stderr)
+        self.assertIn("UNKNOWN", p.stderr)
+        self.assertEqual(self.inv.read_text(encoding="utf-8"), original)
+
+        opt_in = subprocess.run(
+            [BASH, (ROOT / "tools" / "probe-machine-inventory.sh").as_posix(), "--allow-unknown-parity", "--print-config"],
+            env=env, capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(opt_in.returncode, 0, opt_in.stdout + opt_in.stderr)
+        self.assertIn("probed_under: unknown", opt_in.stdout)
 
 
 if __name__ == "__main__":
