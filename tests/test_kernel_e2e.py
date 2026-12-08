@@ -127,6 +127,36 @@ class LedgerReduction(unittest.TestCase):
         self.assertEqual(sorted(got["projects_in_ledger"]), ["alpha", "beta"])
 
 
+class MembershipCaseNormalization(unittest.TestCase):
+    """K12 fix: §6 roster keys are lowercase while filings/ledger rows may be mixed case."""
+
+    def test_mixed_case_filing_matches_lowercase_roster_and_ledger(self):
+        members = ["adversarialllm", "conjugal", "salesforce-tools"]
+        filed = {"AdversarialLLM": "STALE", "conjugal": "HARVESTED"}
+        rowed = ["AdversarialLLM", "conjugal"]
+        never_filed, open_filings, unrowed = ke.membership_gaps(members, filed, rowed)
+        self.assertEqual(never_filed, ["salesforce-tools"])
+        self.assertEqual(open_filings, {"AdversarialLLM": "STALE"})
+        self.assertEqual(unrowed, [])
+
+    def test_lowercase_ledger_row_matches_mixed_case_filing(self):
+        members = ["adversarialllm"]
+        filed = {"AdversarialLLM": "HARVESTED"}
+        rowed = ["adversarialllm"]
+        never_filed, open_filings, unrowed = ke.membership_gaps(members, filed, rowed)
+        self.assertEqual(never_filed, [])
+        self.assertEqual(open_filings, {})
+        self.assertEqual(unrowed, [])
+
+    def test_unrowed_mixed_case_filing_still_reported(self):
+        members = ["adversarialllm"]
+        filed = {"AdversarialLLM": "HARVESTED"}
+        rowed = ["conjugal"]
+        never_filed, open_filings, unrowed = ke.membership_gaps(members, filed, rowed)
+        self.assertEqual(never_filed, [])
+        self.assertEqual(unrowed, ["AdversarialLLM"])
+
+
 # ---------------------------------------------------------------------------------------------
 # Cases from the independent fix on claude/vibrant-mayer-751247 (407ecea), cherry-picked onto
 # the same instrument. pytest collects these alongside the unittest classes above.

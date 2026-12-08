@@ -92,10 +92,13 @@ def roster():
     return sorted(set(names))
 
 
-def filings(subject="factory-kernel"):
+def filings(subject="factory-kernel", no_fetch=False):
     """Filing states from harvest-status.py, the tool that already owns this."""
-    p = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "harvest-status.py"), subject],
-                       capture_output=True, text=True, cwd=ROOT)
+    cmd = [sys.executable, os.path.join(ROOT, "tools", "harvest-status.py")]
+    if no_fetch:
+        cmd.append("--no-fetch")
+    cmd.append(subject)
+    p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
     out = {}
     for line in p.stdout.splitlines():
         m = re.match(r"^\s{2}(\S+)\s+(HARVESTED|STALE|UNHARVESTED)\b", line)
@@ -104,6 +107,22 @@ def filings(subject="factory-kernel"):
     if not out and "filings=" not in p.stdout:
         raise Refused("harvest-status.py produced no filing rows")
     return out
+
+
+def membership_gaps(members, filed, projects_in_ledger):
+    """Compare §6 roster keys, harvest-status filing keys, and ledger project keys case-insensitively.
+
+    Roster keys in specs/fleet-factory-kernel.md §6 are lowercase (e.g. `adversarialllm`) while
+    filing filenames and ledger rows may preserve mixed case (e.g. `AdversarialLLM`). Matching
+    case-insensitively prevents false `never_filed` and `filed_but_unrowed` reports while
+    preserving each source's display name.
+    """
+    filed_lower = {k.lower() for k in filed}
+    rowed_lower = {p.lower() for p in projects_in_ledger}
+    never_filed = [m for m in members if m.lower() not in filed_lower]
+    open_filings = {k: v for k, v in filed.items() if v in ("STALE", "UNHARVESTED")}
+    filed_but_unrowed = [k for k in filed if k.lower() not in rowed_lower]
+    return never_filed, open_filings, filed_but_unrowed
 
 
 def ledger_rows():
@@ -171,17 +190,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--subject", default="factory-kernel")
+    ap.add_argument("--no-fetch", action="store_true")
     a = ap.parse_args()
 
     members = roster()
-    filed = filings(a.subject)
+    filed = filings(a.subject, no_fetch=a.no_fetch)
     led = e2e_and_totals()
 
-    never_filed = [m for m in members if m not in filed]
-    open_filings = {k: v for k, v in filed.items() if v in ("STALE", "UNHARVESTED")}
-    # A filing that exists but has no ledger row is invisible to criterion 1 -- the steward's own
+    # Case-insensitive matching across §6 roster, harvest-status filings, and ledger rows;
+    # a filing that exists but has no ledger row is invisible to criterion 1 -- the steward's own
     # filing is the worked example, which is why this is reported separately from "open".
-    filed_but_unrowed = [k for k in filed if k not in led["projects_in_ledger"]]
+    never_filed, open_filings, filed_but_unrowed = membership_gaps(
+        members, filed, led["projects_in_ledger"]
+    )
 
     result = {"subject": a.subject, "roster": members,
               "closed_end_to_end": led["closed_end_to_end"],

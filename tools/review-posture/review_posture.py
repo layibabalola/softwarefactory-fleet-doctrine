@@ -7,7 +7,7 @@ Driven by run.sh; every subcommand is also usable on its own.
   review_posture.py prompts <A|B|C|D>        write the stage's prompt files into $RP_OUT
   review_posture.py score                    parse panel seats -> panel.json, panel-summary.txt
   review_posture.py tally                    classifier 2-of-3 consensus -> classifier.json
-  review_posture.py posture                  compute the posture line from sentinels vs roles.json (exit 1 if partial)
+  review_posture.py posture [--schema <name>] [<dir>]  compute the posture line from sentinels vs roles.json (exit 1 if partial)
 
 Configuration comes from the environment so no shell ever interpolates a prompt:
   RP_OUT      absolute output dir               RP_SUBJECT  absolute path of the subject file
@@ -41,12 +41,19 @@ def out_dir():
     return p
 
 
-def roles():
-    return json.loads((HERE / "roles.json").read_text(encoding="utf-8"))
+def roles(schema=None):
+    doc = json.loads((HERE / "roles.json").read_text(encoding="utf-8"))
+    selected = schema if schema is not None else os.environ.get("RP_SCHEMA")
+    if not selected or selected == doc.get("posture"):
+        return doc
+    profiles = doc.get("profiles") or {}
+    if selected in profiles:
+        return profiles[selected]
+    sys.exit(f"unknown review-posture schema {selected!r} (available: {doc.get('posture')}, {', '.join(sorted(profiles))})")
 
 
-def lanes(stage=None, role=None):
-    return [l for r in roles()["roles"] for l in r["lanes"]
+def lanes(stage=None, role=None, schema=None):
+    return [l for r in roles(schema)["roles"] for l in r["lanes"]
             if (stage is None or r["stage"] == stage) and (role is None or r["role"] == role)]
 
 
@@ -296,25 +303,45 @@ def tally():
     return res
 
 
-def posture(out=None):
-    """The posture line is a measurement: named only when EVERY lane of EVERY role cleared the sentinel."""
+def lane_family(path, default_family):
+    """Read optional `FAMILY: <provider>` header from a lane output, else fall back to schema default."""
+    try:
+        for line in pathlib.Path(path).read_text(encoding="utf-8", errors="replace").splitlines()[:10]:
+            m = re.match(r"^\s*FAMILY:\s*([A-Za-z0-9._-]+)\s*$", line, re.I)
+            if m:
+                return m.group(1).lower()
+    except FileNotFoundError:
+        pass
+    return default_family
+
+
+def posture(out=None, schema=None):
+    """The posture line is a measurement: named only when EVERY required lane of EVERY role cleared the sentinel."""
     o = pathlib.Path(out) if out else out_dir()
-    doc = roles()
-    status, missing, fam_ran = {}, [], {"claude": 0, "codex": 0}
+    doc = roles(schema)
+    status, missing, fam_ran = {}, [], {}
+    total_required, cleared_required = 0, 0
     for r in doc["roles"]:
+        optional = bool(r.get("optional"))
         done = [l for l in r["lanes"] if ran(o / f"{l['name']}.txt")]
         for l in done:
-            fam_ran[l["family"]] = fam_ran.get(l["family"], 0) + 1
+            fam = lane_family(o / f"{l['name']}.txt", l["family"])
+            fam_ran[fam] = fam_ran.get(fam, 0) + 1
+        if optional:
+            if done:
+                status[r["role"]] = f"{len(done)}/{len(r['lanes'])} (optional)"
+            continue
+        total_required += len(r["lanes"])
+        cleared_required += len(done)
         status[r["role"]] = f"{len(done)}/{len(r['lanes'])}"
         if len(done) < len(r["lanes"]):
             missing.append(f"{r['role']} {len(done)}/{len(r['lanes'])}")
-    cross = "validated" if fam_ran.get("claude") and fam_ran.get("codex") else "NO-CROSS-FAMILY-VALIDATION"
-    total = sum(len(r["lanes"]) for r in doc["roles"])
-    cleared = sum(int(v.split("/")[0]) for v in status.values())
-    line = (f"posture: {doc['posture']} COMPLETE ({cleared}/{total} lanes)" if not missing
-            else f"posture: {doc['posture']}-PARTIAL ({cleared}/{total} lanes; missing: {'; '.join(missing)})")
+    distinct_families = sorted(f for f, count in fam_ran.items() if count > 0)
+    cross = "validated" if len(distinct_families) >= 2 else "NO-CROSS-FAMILY-VALIDATION"
+    line = (f"posture: {doc['posture']} COMPLETE ({cleared_required}/{total_required} lanes)" if not missing
+            else f"posture: {doc['posture']}-PARTIAL ({cleared_required}/{total_required} lanes; missing: {'; '.join(missing)})")
     print(line); print(f"cross_family: {cross}"); print("roles: " + ", ".join(f"{k} {v}" for k, v in status.items()))
-    return {"line": line, "complete": not missing, "cross_family": cross, "roles": status}
+    return {"line": line, "complete": not missing, "cross_family": cross, "roles": status, "families": distinct_families}
 
 
 if __name__ == "__main__":
@@ -332,6 +359,16 @@ if __name__ == "__main__":
     elif cmd == "tally":
         tally()
     elif cmd == "posture":
-        sys.exit(0 if posture(sys.argv[2] if len(sys.argv) > 2 else None)["complete"] else 1)
+        rest = sys.argv[2:]
+        schema_arg, out_arg = None, None
+        i = 0
+        while i < len(rest):
+            if rest[i] == "--schema" and i + 1 < len(rest):
+                schema_arg = rest[i + 1]; i += 2
+            elif rest[i].startswith("--schema="):
+                schema_arg = rest[i].split("=", 1)[1]; i += 1
+            else:
+                out_arg = rest[i]; i += 1
+        sys.exit(0 if posture(out_arg, schema=schema_arg)["complete"] else 1)
     else:
         sys.exit(__doc__)

@@ -7,17 +7,98 @@
 # LARGER than a real reply. Neither exit code nor output size separates a live model
 # from a dead one. Asking for a fixed token and requiring exactly it does.
 #
-# Usage: probe-machine-inventory.sh [--dry-run]
+# Usage: probe-machine-inventory.sh [--dry-run] [--print-config]
 set -u
 
-DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
-DEST="$HOME/.claude/machine-inventory.yaml"
-WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
+DRY=0
+PRINT_CONFIG=0
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY=1 ;;
+    --print-config) PRINT_CONFIG=1 ;;
+  esac
+done
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUS_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+DEST="${MACHINE_INVENTORY:-$HOME/.claude/machine-inventory.yaml}"
 SENTINEL="INVENTORY-OK"
 
-CLAUDE_MODELS="opus:claude-opus-5 sonnet:claude-sonnet-5 haiku:claude-haiku-4-5-20251001 fable:claude-fable-5"
-CODEX_MODELS="sol:gpt-5.6-sol luna:gpt-5.6-luna astra:gpt-6-astra"
+PYTHON_BIN="${PYTHON_BIN:-}"
+if [ -z "$PYTHON_BIN" ]; then
+  if command -v python3 >/dev/null 2>&1; then PYTHON_BIN="python3"
+  elif command -v python >/dev/null 2>&1; then PYTHON_BIN="python"
+  fi
+fi
 
+# Resolve Codex tier slugs dynamically via cli-currency.py --resolve (R13.3/R16.2),
+# falling back to policy/model-posture.json (never hardcoded retired 5.6 IDs).
+resolve_codex_tier() {
+  local tier=$1 fallback=$2 resolved=""
+  if [ -n "$PYTHON_BIN" ] && [ -f "$SCRIPT_DIR/cli-currency.py" ]; then
+    resolved="$("$PYTHON_BIN" "$SCRIPT_DIR/cli-currency.py" --resolve "$tier" 2>/dev/null | tr -d '\r\n')"
+  fi
+  if [ -z "$resolved" ] && [ -n "$PYTHON_BIN" ] && [ -f "$BUS_ROOT/policy/model-posture.json" ]; then
+    resolved="$("$PYTHON_BIN" -c '
+import json, sys
+p = json.load(open(sys.argv[1], encoding="utf-8")).get("providers", {}).get("codex", {})
+tier = sys.argv[2]
+for entry in p.values():
+    if isinstance(entry, dict) and entry.get("tier") == tier and entry.get("resolved_2026_10_22"):
+        print(entry["resolved_2026_10_22"])
+        break
+' "$BUS_ROOT/policy/model-posture.json" "$tier" 2>/dev/null | tr -d '\r\n')"
+  fi
+  printf '%s' "${resolved:-$fallback}"
+}
+
+# Auto-derive the live account fingerprint (R6.1/R6.2) so probed_under never silently defaults to unknown.
+resolve_probe_identity() {
+  if [ -n "${PROBE_IDENTITY:-}" ]; then
+    printf '%s' "$PROBE_IDENTITY"
+    return 0
+  fi
+  if [ -n "$PYTHON_BIN" ] && [ -f "$SCRIPT_DIR/check-account-parity.py" ]; then
+    local out rc
+    out="$("$PYTHON_BIN" "$SCRIPT_DIR/check-account-parity.py" --print-fingerprint 2>&1)"
+    rc=$?
+    if [ "$rc" -eq 0 ] && [ -n "$out" ]; then
+      printf '%s' "$(printf '%s' "$out" | tr -d '\r\n')"
+      return 0
+    fi
+    if printf '%s' "$out" | grep -q '^DRIFT:'; then
+      echo "REFUSE (R6.1): desktop and CLI accounts are drifted ($out); align accounts before probing inventory." >&2
+      return 2
+    fi
+  fi
+  printf '%s' "unknown"
+  return 0
+}
+
+# R13.3/R16.1: Claude dispatches by family alias (never retired literal version pins);
+# Codex resolves current tier slugs dynamically. Both remain env-overrideable.
+CLAUDE_MODELS="${CLAUDE_MODELS:-opus:opus sonnet:sonnet haiku:haiku fable:fable}"
+if [ -z "${CODEX_MODELS:-}" ]; then
+  SOL_ID="$(resolve_codex_tier sol gpt-6.1-sol)"
+  LUNA_ID="$(resolve_codex_tier luna gpt-6-luna)"
+  ASTRA_ID="$(resolve_codex_tier astra gpt-6-astra)"
+  CODEX_MODELS="sol:${SOL_ID} luna:${LUNA_ID} astra:${ASTRA_ID}"
+fi
+
+RESOLVED_IDENTITY="$(resolve_probe_identity)"
+IDENTITY_RC=$?
+if [ "$IDENTITY_RC" -ne 0 ]; then
+  exit "$IDENTITY_RC"
+fi
+
+if [ "$PRINT_CONFIG" = 1 ]; then
+  echo "probed_under: $RESOLVED_IDENTITY"
+  echo "claude_models: $CLAUDE_MODELS"
+  echo "codex_models: $CODEX_MODELS"
+  exit 0
+fi
+
+WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 printf 'Reply with exactly this and nothing else: %s\n' "$SENTINEL" > "$WORK/ask"
 
 probe() {  # family nickname id
@@ -68,13 +149,9 @@ emit_family() {  # family  auth_probe  invoke
   echo "# challenge on this machine. Commented ids did not; they are not dispatchable."
   echo "# Re-run after a CLI upgrade or account rotation."
   echo "generated_at: $(date -Iseconds)"
-  # Stamp the identity this inventory was derived UNDER. Accounts cycle without warning, and a
-  # rotation re-aligns the auth surfaces while leaving artifacts derived under the old account
-  # in place -- measured 2026-09-13, when both surfaces rotated correctly and the inventory
-  # still named the previous account. A capability table is only true for the identity that
-  # probed it: a later reader whose account differs from this line is holding a stale file,
-  # and without the line there is nothing to compare against.
-  echo "probed_under: ${PROBE_IDENTITY:-unknown}   # pass PROBE_IDENTITY=<account or fingerprint>; 'unknown' means staleness cannot be detected"
+  # Stamp the identity this inventory was derived UNDER (R6.2), auto-derived from
+  # tools/check-account-parity.py --print-fingerprint unless overridden via PROBE_IDENTITY.
+  echo "probed_under: ${RESOLVED_IDENTITY}   # auto-derived via check-account-parity.py (override with PROBE_IDENTITY=<fp>)"
   echo "host_cores: ${NUMBER_OF_PROCESSORS:-$(nproc 2>/dev/null || echo unknown)}"
   echo "agents_max: $(( ${NUMBER_OF_PROCESSORS:-4} / 2 ))"
   echo "providers:"

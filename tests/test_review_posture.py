@@ -4,7 +4,7 @@ Each test names the failure it pins (magic-lantern_dannephoto, 2026-09-14): a re
 that ran 5 of 17 lanes; a prompt bound to the literal text `$SUBJECT`; a permissive parser that read
 "78.73 + 1.5 = 80.23" as a ceiling of 78.73.
 """
-import importlib.util, json, os, pathlib, re, shutil, subprocess, tempfile, unittest
+import importlib.util, json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -109,6 +109,44 @@ class Posture(Env):
             if l["family"] == "claude":
                 self.lane(l["name"])
         self.assertEqual(rp.posture()["cross_family"], "NO-CROSS-FAMILY-VALIDATION")
+
+    def test_code_key_v1_complete_with_required_cross_family_lanes(self):
+        self.lane("producer", "FAMILY: anthropic\nimplemented\nLANE-COMPLETE\n")
+        self.lane("independent-key", "FAMILY: openai\nVERDICT: ACCEPT\nLANE-COMPLETE\n")
+        r = rp.posture(schema="code-key-v1")
+        self.assertTrue(r["complete"])
+        self.assertEqual(r["line"], "posture: code-key-v1 COMPLETE (2/2 lanes)")
+        self.assertEqual(r["cross_family"], "validated")
+        self.assertEqual(r["families"], ["anthropic", "openai"])
+        # Verify exact R9 format compatibility with tools/harvest-status.py
+        self.assertRegex(r["line"].removeprefix("posture: "), r"^\S+ COMPLETE \((\d+)/\1 lanes\)$")
+
+    def test_code_key_v1_supports_third_vendor_fallback_and_optional_roles(self):
+        self.lane("producer", "FAMILY: anthropic\nLANE-COMPLETE\n")
+        self.lane("independent-key", "FAMILY: moonshot\nLANE-COMPLETE\n")
+        self.lane("pre-key-review", "FAMILY: openai\nLANE-COMPLETE\n")
+        r = rp.posture(schema="code-key-v1")
+        self.assertTrue(r["complete"])
+        self.assertEqual(r["cross_family"], "validated")
+        self.assertIn("Pre-Key-Review", r["roles"])
+        self.assertEqual(r["roles"]["Pre-Key-Review"], "1/1 (optional)")
+
+    def test_code_key_v1_same_family_reports_no_cross_family(self):
+        self.lane("producer", "FAMILY: anthropic\nLANE-COMPLETE\n")
+        self.lane("independent-key", "FAMILY: anthropic\nLANE-COMPLETE\n")
+        r = rp.posture(schema="code-key-v1")
+        self.assertTrue(r["complete"])
+        self.assertEqual(r["cross_family"], "NO-CROSS-FAMILY-VALIDATION")
+
+    def test_code_key_v1_missing_key_is_partial_and_exits_one_via_cli(self):
+        self.lane("producer", "FAMILY: anthropic\nLANE-COMPLETE\n")
+        p = subprocess.run(
+            [sys.executable, str(TOOL / "review_posture.py"), "posture", "--schema", "code-key-v1", str(self.out)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("posture: code-key-v1-PARTIAL (1/2 lanes; missing: Independent-Key 0/1)", p.stdout)
+        self.assertIn("cross_family: NO-CROSS-FAMILY-VALIDATION", p.stdout)
 
 
 class Score(Env):

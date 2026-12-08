@@ -26,5 +26,17 @@
     {"role": "Classifier",       "stage": "D", "lanes": [{"name": "classifier-1",  "family": "claude", "model": "haiku"},
                                                         {"name": "classifier-2",  "family": "claude", "model": "haiku"},
                                                         {"name": "classifier-3",  "family": "claude", "model": "haiku"}]}
-  ]
+  ],
+  "profiles": {
+    "code-key-v1": {
+      "posture": "code-key-v1",
+      "source": "specs/fleet-factory-kernel/profiles/code.md (K1 producer + K6 independent cross-family key, with optional pre-key review and adjudicator)",
+      "roles": [
+        {"role": "Producer",        "stage": "A", "lanes": [{"name": "producer",        "family": "claude", "model": "opus"}]},
+        {"role": "Independent-Key", "stage": "B", "lanes": [{"name": "independent-key", "family": "codex",  "model": "sol"}]},
+        {"role": "Pre-Key-Review",  "stage": "A", "optional": true, "lanes": [{"name": "pre-key-review", "family": "codex", "model": "sol"}]},
+        {"role": "Adjudicator",     "stage": "C", "optional": true, "lanes": [{"name": "adjudicator",    "family": "claude", "model": "opus"}]}
+      ]
+    }
+  }
 }
