@@ -248,6 +248,14 @@ class Prompts(Env):
         self.assertEqual(p.returncode, 1)
         self.assertFalse(list(self.out.glob("*.rc")), "a dry run must not dispatch any lane")
 
+    def test_code_key_v1_unknown_family_cannot_validate_cross_family(self):
+        self.lane("producer", "FAMILY: anthropic\nLANE-COMPLETE\n")
+        self.lane("independent-key", "FAMILY: unknown\nLANE-COMPLETE\n")
+        r = rp.posture(schema="code-key-v1")
+        self.assertFalse(r["complete"])
+        self.assertIn("PARTIAL", r["line"])
+        self.assertEqual(r["cross_family"], "NO-CROSS-FAMILY-VALIDATION")
+
 
 if __name__ == "__main__":
     unittest.main()

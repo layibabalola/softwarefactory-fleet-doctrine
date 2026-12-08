@@ -304,10 +304,11 @@ def tally():
 
 
 FAMILY_ALIASES = {"claude": "anthropic", "codex": "openai"}
+UNKNOWN_FAMILIES = {"", "unknown", "none", "n/a", "na", "null", "unverified", "unset"}
 
 
 def canonical_family(family):
-    low = family.lower()
+    low = (family or "").strip().lower()
     return FAMILY_ALIASES.get(low, low)
 
 
@@ -348,18 +349,24 @@ def posture(out=None, schema=None):
         if len(done) < len(r["lanes"]):
             missing.append(f"{r['role']} {len(done)}/{len(r['lanes'])}")
     distinct_families = sorted(f for f, count in required_fam_ran.items() if count > 0)
-    distinct_canon_families = {canonical_family(f) for f in distinct_families}
+    distinct_canon_families = {
+        canonical_family(f) for f in distinct_families if canonical_family(f) not in UNKNOWN_FAMILIES
+    }
     key_independence_ok = True
     if {"Producer", "Independent-Key"} <= required_role_names:
-        prod_fams = required_role_families.get("Producer", set())
-        key_fams = required_role_families.get("Independent-Key", set())
+        prod_fams = {canonical_family(f) for f in required_role_families.get("Producer", set())}
+        key_fams = {canonical_family(f) for f in required_role_families.get("Independent-Key", set())}
         if prod_fams and key_fams:
-            shared = {canonical_family(f) for f in prod_fams} & {canonical_family(f) for f in key_fams}
-            if shared:
+            if (prod_fams & UNKNOWN_FAMILIES) or (key_fams & UNKNOWN_FAMILIES):
                 key_independence_ok = False
-                missing.append(
-                    f"Independent-Key must use a distinct family from Producer (shared: {','.join(sorted(shared))})"
-                )
+                missing.append("Producer and Independent-Key must declare known provider families (not unknown)")
+            else:
+                shared = prod_fams & key_fams
+                if shared:
+                    key_independence_ok = False
+                    missing.append(
+                        f"Independent-Key must use a distinct family from Producer (shared: {','.join(sorted(shared))})"
+                    )
     cross = ("validated" if len(distinct_canon_families) >= 2 and key_independence_ok
              else "NO-CROSS-FAMILY-VALIDATION")
     line = (f"posture: {doc['posture']} COMPLETE ({cleared_required}/{total_required} lanes)" if not missing
