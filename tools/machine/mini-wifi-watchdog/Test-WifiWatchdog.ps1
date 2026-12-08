@@ -899,6 +899,12 @@ try {
         $do = ('' | & $pw -NoProfile -NonInteractive -File $depFile -Target pc-mini1 -Action Install -Apply -Yes 2>&1) -join "`n"
         $dc = $LASTEXITCODE
         Assert ($dc -eq 3 -and $do -match 'result=REFUSED-NO-CONSOLE') "deploy: -Apply -Yes is still refused when input is redirected (exit $dc)"
+        $liveFile = Join-Path $PSScriptRoot 'Invoke-FleetLiveTests.ps1'
+        if (Test-Path -LiteralPath $liveFile) {
+            $lo = ('' | & $pw -NoProfile -NonInteractive -File $liveFile 2>&1) -join "`n"
+            $lc = $LASTEXITCODE
+            Assert ($lc -eq 3 -and $lo -match 'result=REFUSED-NO-CONSOLE') "fleet-live-tests: refused when input is redirected (exit $lc)"
+        }
         $do = (& $pw -NoProfile -NonInteractive -File $depFile -Target 'a;b' -Action Status 2>&1) -join "`n"
         Assert ($do -match 'has characters this script does not pass to ssh') 'deploy: a target with shell characters is refused before ssh'
     } finally {
