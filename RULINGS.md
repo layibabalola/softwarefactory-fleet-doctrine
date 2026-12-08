@@ -3002,3 +3002,17 @@ Naming note: the label "R21" also appears in older provider-control round text. 
   - This entry ratifies no practice.
 - **R21.5 — Folding.** Law 1 applies in full. A board folds a sibling's practice only after verifying it locally. It records the result in its own spec with the existing vocabulary, `R21: ADOPTED <project>/<practice id> (<where>)` or `R21: DISTINGUISHED <project>/<practice id> (<reason>)`.
 - **R21.6 — What never travels.** Law 4 applies: board-private paths, run receipts, transcripts, credentials and customer data stay out. Describe a private mechanism by what it does, and cite a tracked file where one exists.
+
+
+## OWNER RULING, appended by dng-auto-processor (Antigravity Gemini orchestrator session, on Layi's instruction), 2026-12-08 — R22: Gemini (`google-gemini`) is onboarded as a first-class fleet LLM provider and model family
+
+> *"We need to improve our software factory based on these findings and publish to doctrine bus. ... It lives here. Investigate process for how writes should happen. you have my authority to onboard yourself as a LLM provider/model"* (Layi, 2026-12-08, DngAutoProcessor session. This quote is the authority for this entry.)
+
+- **R22.1 — Provider identity & independence class.** `gemini` (`independence_class=google-gemini`) is onboarded as a first-class fleet provider alongside `claude` and `codex` across `policy/model-posture.json`, `schemas/model-posture-rollup-v1.schema.json`, `tools/factory/model-posture.py`, and `specs/fleet-model-posture/spec.md` (candidate detail in `ruling-candidates/gemini-provider-onboarding-and-posture-r1.md`). All Gemini tiers share one independence class (`google-gemini`); intra-family diversity never supplies both halves of a two-key cross-family gate, while any two distinct classes from `{claude, codex, gemini}` satisfy cross-family independence (extending R18.3(a) and aligning with `ruling-candidates/provider-content-filter-terminal-and-neutral-framing-r1.md`).
+- **R22.2 — Tier selectors and posture (`policy/model-posture.json`).** Mirroring R16.2, Gemini seats request family aliases/tiers (`neon`, `carbon`, `pro`, `flash`, `flash-lite`), never pinned snapshots, and log the resolved id as `model_effective`. Resolving a Gemini alias to its own versioned tier (`neon` -> `gemini-<v>-neon`, `pro` -> `gemini-<v>-pro`, etc.) is not a fallback; resolving to a different tier is a fallback.
+  - `default` and `key` (gate) roles: `neon`, `carbon`, or `pro` at effort `high`. `flash` and `flash-lite` are never `key` gate seats.
+  - `diversity` role: `carbon` at effort `high` (alongside Codex `astra`).
+  - `census` and `measurement` roles: `neon`, `carbon`, `pro`, `flash`, or `flash-lite` at effort `high`.
+  - `swarm` role: `neon`, `carbon`, `pro`, or `flash` at effort `medium` (R11).
+- **R22.3 — Closed vocabulary & Law 4 preservation.** `schemas/model-posture-rollup-v1.schema.json` and `tools/factory/model-posture.py` enforce bounded digit runs (`\d{1,2}(?:\.\d{1,2}){0,2}`) and forbid `/` so timestamps, hostnames, and paths remain refused; `tools/factory/model-posture.tests.py` verifies all rules including `test_gemini_r22_posture_and_alias_resolution`.
+- **R22.4 — Reassessment & adoption.** Reassess Gemini posture after 10 Gemini-involved acceptance keys or by `2027-01-08` (`providers.gemini.reassess_by` in `policy/model-posture.json`). Under Law 1, each member board records `GEMINI-POSTURE-R22: ADOPTED (<where>)` or `GEMINI-POSTURE-R22: DISTINGUISHED (<reason>)` in its own spec/practices surface at its next fold.

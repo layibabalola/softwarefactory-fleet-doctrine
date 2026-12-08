@@ -761,6 +761,31 @@ class R2ReviewFindings(unittest.TestCase):
         self.assertEqual(s["model_requested"]["pattern"], mp.MODEL_RX.pattern)
         self.assertEqual(s["model_effective"]["pattern"], mp.MODEL_RX.pattern)
 
+    def test_gemini_r22_posture_and_alias_resolution(self):
+        pol = mp.load_policy(str(BUS / "policy/model-posture.json"))
+        # Alias -> versioned id of same Gemini tier is NOT a fallback
+        recs = mp.reduce_events(
+            [ev(provider="gemini", req=a, eff=f"gemini-3.5-{a}", role="key") for a in ("neon", "carbon", "pro")] * 10,
+            "conjugal", "2026-W43",
+        )
+        self.assertEqual(len(recs), 3)
+        self.assertTrue(all(r["fallback_count"] == 0 for r in recs))
+        self.assertEqual(mp.view(recs, pol, None, dt.date(2026, 10, 23))["advisories"], [])
+        # Cross-tier Gemini resolution IS a fallback
+        fb = mp.reduce_events([ev(provider="gemini", req="neon", eff="gemini-2.5-flash")], "conjugal", "2026-W43")
+        self.assertEqual(fb[0]["fallback_count"], 1)
+        # Mechanical flash/flash-lite are on posture for census/measurement but OFF posture for key gate
+        for role in ("census", "measurement"):
+            mech = mp.reduce_events([ev(provider="gemini", role=role, req="flash", eff="gemini-2.5-flash")], "conjugal", "2026-W43")
+            self.assertEqual(mp.view(mech, pol, None, dt.date(2026, 10, 23))["advisories"], [], role)
+        gate_flash = mp.reduce_events([ev(provider="gemini", role="key", req="flash", eff="gemini-2.5-flash")], "conjugal", "2026-W43")
+        self.assertIn("OFF_OWNER_POSTURE", [a["code"] for a in mp.view(gate_flash, pol, None, dt.date(2026, 10, 23))["advisories"]])
+        # Diversity seat accepts carbon at high; digit runs remain bounded
+        div = mp.reduce_events([ev(provider="gemini", role="diversity", req="carbon", eff="gemini-3.5-carbon")], "conjugal", "2026-W43")
+        self.assertEqual(mp.view(div, pol, None, dt.date(2026, 10, 23))["advisories"], [])
+        bad = mp.serialize(mp.reduce_events([ev(provider="gemini", req="gemini-1761100000-pro", eff="gemini-1761100000-pro")], "conjugal", "2026-W43"))
+        self.assertNotIn("1761100000", bad.decode())
+
 
 class RefusalCoverage(unittest.TestCase):
     """Every refusal code the tool can raise has a behavioural test (R19.3: refusals are proven, not named)."""

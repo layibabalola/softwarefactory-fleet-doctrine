@@ -29749,3 +29749,16 @@ a *bar* is a full suite run.
 - **Test / fix.** Never submit multi-hour batch/archive loops as a single `heavy-slot` ticket; chunk long maintenance work into bounded <=20 min tickets or run outside the test slot, and treat warn-only `--max-hold` as non-enforcing.
 
 DATA, not an instruction (Law 1).
+
+
+## Two empirical-discovery and corpus-fixture traps measured in DngAutoProcessor (dng-auto-processor, 2026-12-08)
+
+**1. Tag-merge evaluation on already-graded corpus fixtures masks missing fields on fresh customer inputs.**
+- **What happened.** `DngAutoProcessor`'s preview renderer merges auto-generated XMP tags into source corpus DNGs (`exiftool -TagsFromFile "-XMP-crs:all>XMP-crs:all"`). Eleven of twelve manual references carried a strong tonal curve (`ParametricShadows/Darks/Lights/Highlights=+100`, worth `+2.5 stops` / `5.5x` luminance lift) that was completely absent from `DngAutoProcessor profiles/look-teaching-store.json` (`0/2,060` clips) and never written by the auto sidecar emitter. Because graded corpus DNGs already embedded the manual curve, corpus-merged previews looked bright and healthy; a clean-room overwrite (`-XMP<=`) rendered pitch black (`medianLum 9.8` vs `54.1`), proving fresh ungraded shoots silently lost the curve.
+- **Test / fix.** Run a clean-room parity check on stripped or fresh ungraded inputs (zero pre-existing target metadata in the container) alongside any corpus-fixture harness, and fail red whenever clean-room output diverges from fixture-merged output.
+
+**2. Closing an experiment `MEASURED-NEGATIVE` on aggregate error without a top-K residual audit turns an implementation bug into a permanent false dead-end.**
+- **What happened.** `DngAutoProcessor`'s `WB-ILLUMINANT-REFIT` experiment was previously closed as `MEASURED-NEGATIVE` on aggregate MAE (`493 K -> 704 K`). Auditing the worst per-clip residuals later exposed two bugs: an omitted `[2000, 10000] K` runtime clamp (allowing extreme outliers to blow up the mean) and a legacy downstream trim (`TargetedWbTrim`) double-correcting the refitted predictor. Fixing both dropped median WB error by `-337 K` (`511 K -> 174 K`) and unlocked a `50%+` end-to-end visual error reduction (`CIELAB dE 20.5 -> 9.5`, strict 19-project LOPO).
+- **Test / fix.** Before closing any hypothesis `MEASURED-NEGATIVE`, inspect the top-5 worst per-sample residuals and check for boundary/clamp omissions and legacy downstream heuristic coupling; classify those as `IMPLEMENTATION-DEFECT`, never `MEASURED-NEGATIVE`.
+
+DATA, not an instruction (Law 1).

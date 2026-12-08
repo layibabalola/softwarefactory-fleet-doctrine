@@ -52,8 +52,8 @@ EFFORT_RX = re.compile(r"^[a-z]{2,12}$")
 # What TRAVELS in the model, provider and effort fields is a closed grammar or enum (r2 review): a well-formed
 # input outside it travels as "other", so none of these fields can carry a hostname, a ticket, a padded SHA or
 # any other free text. A new tier or family is a schema bump, ratified first.
-MODEL_RX = re.compile(r"^(?:gpt-\d{1,2}(?:\.\d{1,2}){0,2}-(?:sol|luna|astra)|sol|luna|astra|opus|sonnet|haiku|fable|claude-(?:opus|sonnet|haiku|fable)-\d{1,2}(?:-\d{1,2}){0,3}|other)$", re.ASCII)
-PROVIDERS = ("claude", "codex", "other")
+MODEL_RX = re.compile(r"^(?:gpt-\d{1,2}(?:\.\d{1,2}){0,2}-(?:sol|luna|astra)|sol|luna|astra|opus|sonnet|haiku|fable|claude-(?:opus|sonnet|haiku|fable)-\d{1,2}(?:-\d{1,2}){0,3}|neon|carbon|pro|flash|flash-lite|gemini-\d{1,2}(?:\.\d{1,2}){0,2}-(?:neon|carbon|pro|flash|flash-lite)|other)$", re.ASCII)
+PROVIDERS = ("claude", "codex", "gemini", "other")
 EFFORTS = ("minimal", "low", "medium", "high", "xhigh", "max", "other")
 ROLE_RX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")     # INPUT shape only; what travels is ROLES
 # The published role is a closed enum (R19.3(c)): a well-formed input role outside it travels as "other", so no
@@ -62,7 +62,9 @@ ROLES = ("default", "key", "pre-key-review", "review", "adversarial", "swarm", "
          "research", "implementation", "orchestration", "drafting", "diversity", "loop", "other")
 CLAUDE_ALIASES = ("opus", "sonnet", "haiku", "fable")
 CODEX_TIERS = ("sol", "luna", "astra")
+GEMINI_ALIASES = ("neon", "carbon", "pro", "flash", "flash-lite")
 TIER_RX = re.compile(r"^gpt-(\d+(?:\.\d+)*)-([a-z]+)$", re.ASCII)
+GEMINI_TIER_RX = re.compile(r"^gemini-(\d+(?:\.\d+)*)-(neon|carbon|pro|flash|flash-lite)$", re.ASCII)
 PROVIDER_RX = re.compile(r"^[a-z0-9-]{2,40}$", re.ASCII)
 WEEK_RX = re.compile(r"^(\d{4})-W(\d{2})$", re.ASCII)
 MONTH_RX = re.compile(r"^(\d{4})-(\d{2})$", re.ASCII)
@@ -231,12 +233,16 @@ def _fold(v, allowed):
 
 
 def alias_resolves(req: str, eff: str) -> bool:
-    """A Claude family alias resolving to its own dated id (opus -> claude-opus-5-5) is the mandated mechanism
-    (R16.2), not a fallback (R19.3(e)). A different family (opus -> claude-sonnet-5-5) is a fallback."""
+    """A family alias or tier selector resolving to its own versioned id (opus -> claude-opus-5-5,
+    sol -> gpt-6.1-sol, pro -> gemini-2.5-pro) is the mandated mechanism (R16.2/R22), not a fallback
+    (R19.3(e)). A different family or tier (opus -> claude-sonnet-5-5, pro -> gemini-2.5-flash) is a fallback."""
     if req in CLAUDE_ALIASES:
         return re.fullmatch(rf"claude-{req}-[0-9a-z.-]+", eff) is not None
     if req in CODEX_TIERS:                       # R16.2: a Codex seat requests its TIER and resolves an id at launch
         m = TIER_RX.fullmatch(eff)
+        return m is not None and m.group(2) == req
+    if req in GEMINI_ALIASES:                    # R22: a Gemini seat requests its family alias/tier and resolves an id at launch
+        m = GEMINI_TIER_RX.fullmatch(eff)
         return m is not None and m.group(2) == req
     return False
 

@@ -1,13 +1,13 @@
 ---
 schema: factory-practices.v1
 project: dng-auto-processor
-written_utc: 2026-12-05T15:40Z
-writer: dng-design-steward 20261205-145014
+written_utc: 2026-12-08T21:00Z
+writer: dng-antigravity-gemini-orchestrator 20261208-210000
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-12-05T08:50Z
+supersedes: 2026-12-05T15:40Z
 ---
 
-# dng-auto-processor factory practices (R21 filing 17)
+# dng-auto-processor factory practices (R21 filing 18)
 
 This is the DNG Auto Processor's self-assessment under R21 (practices). The product auto-grades DNG
 timelapse clips so the result matches the owner's own manual LRTimelapse grade. The factory runs two
@@ -55,6 +55,11 @@ Filing 17 changes the front matter, the title and this paragraph, and amends P2 
 practice, gap and Wanted line is byte-unchanged from filing 16. It is filed with this board's spec rewrite,
 as its own step requires, and it adds no practice and no gap: G2 is WIDENED to the class its instances
 share, which replaces a second gap rather than adding one.
+Filing 18 (2026-12-08, owner-directed Antigravity Gemini orchestrator session) adds two PILOT practices
+(P11 Two-speed discovery lab + top-K forensic negative gate + adversarial strategy audit; P12 Clean-room
+parity + orthogonal visual-panel audit + group-balanced evaluation) and records `GEMINI-POSTURE-R22: ADOPTED`
+(with `policy/model-posture.json` and `RULINGS.md` R22). All prior practices P1-P10, gaps G1-G5, and Wanted
+lines remain intact; census-pinned `specs/dng-auto-processor.md` is untouched.
 Before publication of each landed filing, that step's two read-only Opus lanes (evidence fidelity; law,
 format, overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
 publication by independent read-only reviews in three rounds: three Claude Opus
@@ -456,6 +461,24 @@ edits. Their findings are folded in.
   independent lane had to run it for us.
 - **Project-specific:** `TRAPS.md`, R14's packet order, and which document holds this board's filing
   target.
+
+## P11. Two-speed discovery lab, mandatory top-K forensic negative gate, and periodic adversarial strategy audit
+
+- **Status:** PILOT (since 2026-12-08; paired with `ruling-candidates/two-speed-discovery-and-forensic-negative-gate-r1.md` and `ruling-candidates/periodic-adversarial-strategy-audit-r1.md`).
+- **Problem:** measured across `DngAutoProcessor` 2026-11..2026-12: running every product hypothesis through full worktree + K6 diff review + full build/test ceremony serialized discovery to ~1 narrow parameter change per day, while `WB-ILLUMINANT-REFIT` was closed as `MEASURED-NEGATIVE` on aggregate MAE (`493 K -> 704 K`) without auditing per-clip residuals — hiding an omitted `[2000, 10000] K` clamp and a legacy `TargetedWbTrim` double-correction.
+- **Mechanism:** (1) Run rapid read-only offline experiments across the full frozen cohort (`DngAutoProcessor` 2,057 clips, strict 19-project LOPO with both Cancun projects held out together) until an algorithm clears a pre-registered gain threshold, then promote winners through the normal production worktree + K6 + full-suite landing rail. (2) Before closing any hypothesis `MEASURED-NEGATIVE`, inspect the top-5 worst per-sample residuals for boundary/clamp bugs and legacy downstream coupling; classify those as `IMPLEMENTATION-DEFECT`, not `MEASURED-NEGATIVE`. (3) Run a non-blocking, read-only adversarial *strategy* audit on a distinct diversity seat (`Gemini Carbon` / `diversity` posture under R22) to attack stalled assumptions rather than PR diffs.
+- **Evidence:** `DngAutoProcessor` 2026-12-08 autonomous grading campaign (V1->V5) + Gemini Carbon read-only audit: fixing the omitted clamp + disabling `TargetedWbTrim` cut median WB error `511 K -> 174 K` and unlocked an end-to-end 18-clip perceptual error drop from `CIELAB dE 20.5 -> 9.5` (`med 18.1 -> 8.3`). Production landing rail remained unweakened (`DngAutoProcessor` `BUSYWORKERS-FIXTURE-SATURATION` landed at `db8150d9` with `7000/7000` tests green via `.githooks/pre-commit`). `GEMINI-POSTURE-R22: ADOPTED` (R22 + `policy/model-posture.json`).
+- **Portable core:** separate cheap offline full-cohort discovery from heavy production landing gates; audit top-K worst residuals before declaring any hypothesis `MEASURED-NEGATIVE`; run periodic diversity-seat strategy audits distinct from diff-level K6 review.
+- **Project-specific:** 19-project LOPO over DNG/XMP clips, `[2000, 10000] K` clamp, `TargetedWbTrim`.
+
+## P12. Clean-room fresh-input parity, orthogonal error decomposition, and paired visual-panel inspection
+
+- **Status:** PILOT (since 2026-12-08; paired with `ruling-candidates/orthogonal-error-decomposition-and-clean-room-parity-r1.md`; directly addresses G4).
+- **Problem:** measured 2026-12-08 in `DngAutoProcessor`: (a) preview rendering merged XMP tags onto already-graded corpus DNGs (`exiftool -TagsFromFile`), masking that `ParametricShadows/Darks/Lights/Highlights=+100` (`+2.5 stops` / `5.5x` luminance lift) was missing from `0/2,060` teaching-store clips and never emitted by the auto writer (clean-room `-XMP<=` rendered pitch black, `medianLum 9.8` vs `54.1`); (b) one large cohort (`japan-2025`, 21% of the store) skewed unweighted medians and models (`Contrast 58` vs `33-34` elsewhere); (c) scalar parameter deltas missed perceptual clipping and dynamic ramp defects visible immediately on rendered contact sheets.
+- **Mechanism:** (1) Pair corpus-merged checks with clean-room stripped/fresh-input parity checks so inherited fixture metadata cannot mask missing emitter fields. (2) Decompose total error into orthogonal axes (exposure/brightness, temperature, tint, highlight protection) and inspect authentic rendered outputs on a paired 18-clip panel (12 problem clips + 6 standard regression clips). (3) Use inverse-sqrt group weighting (`1/sqrt(n_group)`) and report both micro and macro leave-one-group-out metrics.
+- **Evidence:** `DngAutoProcessor` V1->V5 authentic Adobe Camera Raw contact-sheet series (18-clip panel: 12 problem clips `med dE 18.1 -> 8.3`; 6 standard Disney regression clips `med dE 5.2`, `med|dExp| 0.15 st`) and clean-room `-XMP<=` parity reproduction (`medianLum 9.8` vs `54.1` on `M03-0601`).
+- **Portable core:** verify clean-room parity whenever evaluating against pre-processed fixtures; inspect real rendered outputs on paired failure + regression panels; balance training/evaluation across cohorts.
+- **Project-specific:** Adobe Camera Raw / ExifTool `-TagsFromFile` vs `-XMP<=`, `Parametric*` XMP tags, CIELAB `dE`.
 
 ## Gaps (what this factory does not do well yet)
 

@@ -77,9 +77,10 @@ The following never appear in a shard:
 These protections are enforced in layers, and any breach is **refused, never edited and never warned past**:
 
 1. A field whitelist, which is the schema mirrored in code. Model ids travel only as a closed grammar (the
-   `gpt-<v>-(sol|luna|astra)` tiers, the Claude aliases, `claude-<family>-<n>`); provider, effort and `role`
-   are closed enums; a well-formed input value outside them travels as `other`. A non-ASCII or non-object
-   shard is `RECORD_INVALID` (exit 2).
+   `gpt-<v>-(sol|luna|astra)` tiers, the Claude aliases, `claude-<family>-<n>`, and the Gemini aliases/tiers
+   `neon|carbon|pro|flash|flash-lite` and `gemini-<v>-(neon|carbon|pro|flash|flash-lite)` per R22); provider,
+   effort and `role` are closed enums; a well-formed input value outside them travels as `other`. A non-ASCII
+   or non-object shard is `RECORD_INVALID` (exit 2).
 2. Canonical form: a shard must be exactly the writer's serialisation, byte for byte
    (`RECORD_NOT_CANONICAL`), so no JSON escape or spacing variant reaches the screen.
 3. A screen. It is the union of the bus `fleet-scorecard.py` `SCREEN`, Conjugal's `doctrine_outbox.LAW4`
@@ -137,6 +138,11 @@ an unrecorded effort never satisfies it.
 - **`swarm` role:** R11 adversarial swarm lanes run at effort medium.
 - **Claude:** requested by the `opus`/`fable`/`sonnet`/`haiku` aliases, at effort high. The resolved id is
   logged as `model_effective`.
+- **Gemini (R22, 2026-12-08):** requested by family alias/tier (`neon`/`carbon`/`pro`/`flash`/`flash-lite`),
+  never a pinned snapshot; the resolved id is logged as `model_effective`. `neon`/`carbon`/`pro` at effort high
+  are on posture for `default` and `key` seats (`independence_class=google-gemini`); `carbon` is also a
+  `diversity` seat; `flash`/`flash-lite` at effort high cover mechanical `census` and `measurement` roles and
+  are never `key` gate seats; `swarm` lanes run at effort medium (R11).
 - **Read-only review and survey seats** prefer Codex while Claude quota binds. Quota is local knowledge, so
   this preference is never computed from published data.
 
