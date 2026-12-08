@@ -808,3 +808,69 @@ check: with a user-feature PR green + CLEAN + unkeyed and a tooling card queued,
 supersedes: mlv-app/review-capacity-goes-to-the-users-features-first
 evidence: measured
 - **Outbox:** outbox:bd31856c56ceba8d mlv-app:757cd96f4227
+
+## mlv-app/20261207-mixed-slot-count-fifo-per-resource
+rule: any ordered admission gate with per-caller slot counts must enforce FIFO per contested resource
+  slot (reserving slots below every older live waiter's count), never by comparing queue rank against
+  the caller's own slot count; pin bumps for a shared host broker roll out via a dual-pin allowlist PR.
+mechanism: MLV-App 2026-12-07 (heavy-slot 1.1.0, 691efb4c): mlv:hub:build strips HEAVY_SLOT_COUNT
+  (slotCount=1, slot 0 only) while pytest runs at slotCount=3. Test-MyTurn checked `$i -lt $SlotCount`,
+  barring a count-1 build at rank >= 1 while a younger count-3 pytest took slot 0 via WaitAny (14:39:38Z:
+  53 min wait; 7 code-75 build timeouts across 60P-GAP, #1025, #1027, #1008). Fixed in 1.1.1 (pkg-r1,
+  a1a5421b, Get-TurnSlots; 10/10 unit + E2E + 32/32 upstream + 6/6 pytest) + dual-pin PR #1029.
+check: sandbox\test-turn-order.ps1 (RED 4 fail / GREEN 10/10) + pytest tests/coordination/test_build_guard.py -k pin (11 pass)
+supersedes: none
+evidence: measured
+
+## mlv-app/20261207-adversary-delta-scope-and-round-cap
+rule: after adversary pass 1 on a PR, re-audits must scope to the delta (`prevHead..HEAD`) plus
+  explicitly open findings rather than re-auditing the entire PR diff; adversary prompts must inject
+  hard static/allowlist invariants so reviewers never file unfixable introduced blockers; and a PR
+  reaching its convergence round cap (3 rounds) must split, descope, or route to adjudication rather
+  than looping indefinitely.
+mechanism: MLV-App 2026-12-07 (reconciler-stuck.json): 26 active cards sat in round-tail (r9..r24),
+  including PR #962 (r24), PR #970 (r24), PR #868 (r24), PR #982 (r22), PR #987 (r18, pass 26), PR #1008
+  (r17, 6,794-line / 395 KB full re-audit for a 6-file delta), and PR #1016 (r14). In
+  BACHELOR-PRESENTMON-SWEEP-UNREACHABLE-1 r2, pass 4 filed A1 as an introduced major requiring an
+  atomic replace primitive forbidden by the repo's own spliced-body write-scan allowlist.
+check: reconciler-stuck.json round-tail count and per-PR round histogram (26 cards >= r9 on 2026-12-07)
+supersedes: none
+evidence: measured
+
+## mlv-app/20261207-content-filter-typed-terminal-neutral-framing
+rule: classify provider safety/cybersecurity content-filter aborts as a first-class typed terminal
+  (`provider-content-filter`), never as `stderr-copy` or `exit-code-1`, and retire "ATTACKER role"
+  prompt framing in favor of neutral correctness-audit wording so C/XML diffs do not trip filters.
+mechanism: MLV-App 2026-12-07 across 3 lanes (PR #1016 r14, PR #1027 r4, UM-FULLSCREEN r1): Codex
+  aborted at 95k-159k tokens with "ERROR: This content was flagged for possible cybersecurity risk"
+  under an "ATTACKER role" prompt. dispatch-lane.ps1 logged providerRefusal=null and Start-AdversaryPass
+  booked stderr-copy, burning retries and deadlocking mechanical-keys (#1016 hit 8 errors r7..r14, 0 keys).
+check: grep "cybersecurity risk" in fleet-runs\review-adversary-*\sol-*.err.txt; receipt must classify provider-content-filter
+supersedes: none
+evidence: measured
+
+## mlv-app/20261207-provider-agnostic-k6-failover-on-quota-hold
+rule: K6 independent-key enforcement must route by distinct independence class (any two independent
+  model families or non-producer verifiers with fresh K10 inventory), never by a hardcoded single
+  vendor pair, so exhausting one provider's weekly quota shifts production and verification to
+  surviving families rather than stalling the entire factory.
+mechanism: MLV-App 2026-12-07T17:37Z: Claude weekly quota hit 100% HOLD until Dec 13, dropping
+  queue-drain.ps1 to producers=0/16, skipping 11/11 mechanical-keys candidates, and stranding five
+  already-CLEAN 60/60-CI-green product PRs (#1010, #1009, #1007, #962, #970) plus #1025 solely for
+  missing Claude-family review/<seat> commit statuses despite Codex and Gemini remaining available.
+check: inflight.md (2026-12-08T01:57Z: usage hold 100%, producers 0/16) vs gh pr view on #1010/#1009/#1007/#962/#970 (60/60 CI green, 0 exact-head keys)
+supersedes: none
+evidence: measured
+
+## mlv-app/20261207-fast-suites-mirror-ci-shards-and-skip-abstract-bases
+rule: local pre-push diff-selected test runners must mirror hosted CI's class-level sharding, skip
+  abstract unittest.TestCase base classes (0 test_* methods), and run static companion checks (shard
+  weights, pace-twin coverage, PR head markers, GUI targets) before launching multi-minute adversary passes.
+mechanism: MLV-App 2026-12-07 across 4 lanes: (1) QUIET-PRELOAD selected abstract _ProbeCase (pytest
+  exit 5 -> batch FAIL) and ran monolithic 11,863-line test_venue_lease_batch.py to 900.1s TIMEOUT;
+  (2) PR #1028 passed 64/64 fast-suites yet failed CI on LookLegPaceTwinCoverageTests; (3) PR #1027
+  timed out on BrokeredCloseoutTests (900.2s) and skipped platform/qt compile; (4) PR #1025 missed
+  `Current head:` on initial `gh pr create --draft`.
+check: fast-suites-for-diff.ps1 dry-run excludes 0-test base classes and splits classes per ci_unittest_shard_weights.json
+supersedes: none
+evidence: measured
