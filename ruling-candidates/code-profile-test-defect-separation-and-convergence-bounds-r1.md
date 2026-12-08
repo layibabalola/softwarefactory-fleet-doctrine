@@ -25,15 +25,17 @@ Between November 7 and December 7, 2026, two separate autonomous factories runni
 ### Rule 1 — Separate product defects from test-fixture / apparatus findings (`P:code resource-terminals` & `independent-key`)
 - Every review blocker MUST be tagged `PRODUCT_DEFECT` (reproduced behavior/contract/invariant violation in production code) or `TEST_APPARATUS` (test wrapper, fixture hygiene, meta-guard, or synthetic test-domain escape on product-CLEAR code).
 - A `TEST_APPARATUS` finding on a candidate whose production diff is CLEAR across review keys routes to a **bounded test-fix round** and **MUST NOT** trigger product-lineage `CLOSE`, multi-day cooldowns, or renaming bars.
+- **Non-vacuous gate-proof and safety-guard carve-out (hard boundary):** When the subject is itself a **named release-gate proof runner, acceptance harness, or filesystem/security safety guard**, any defect that produces a **false-PASS (vacuous green)** or **fail-open** behavior (for example: omitting a delivery assertion in a wake-gate runner, ignoring `OSError` in a symlink/junction guard, or passing a gate check via an inline toy mock instead of exercising the real shipped module/binary) MUST be tagged **`PRODUCT_DEFECT`** (blocking), NEVER `TEST_APPARATUS`.
 - Never weaken or skip tests (`never_authorized` unchanged); fix the test cleanly without throwing away reviewed production code.
 
-### Rule 2 — Closed finite contracts and 1-round pre-flight cap (`P:code acceptance-evidence`)
-- Acceptance contracts MUST enumerate finite behavioral checks and declared domain-reachable mutants.
+### Rule 2 — Closed finite contracts, 1-round pre-flight cap, and parallel-swarm canonical seam binding (`P:code acceptance-evidence`)
+- Acceptance contracts MUST enumerate finite behavioral checks and declared domain-reachable mutants, and every gate proof MUST exercise the **real shipped production code path or binary** (never an inline stand-in re-implementation inside the check script).
 - **Forbidden contract patterns** (proven non-converging):
   1. Open-ended negative clauses ("no other side effect anywhere in process/filesystem differs from base").
   2. Self-referential meta-guards attempting to defend a test file against hypothetical hostile edits of the test file itself (e.g., shadowing `__builtins__` inside the test module).
   3. Unreachable synthetic domain mutants (e.g., inputs impossible under the transport/protocol cap).
 - **Pre-flight cap:** card-text / design pre-flight is capped at **1 round**. If still unresolved after 1 revision, either execute a narrow behavioral slice with explicit accepted residuals or escalate a single architecture choice — never run 5–6 pre-flight cycles before writing code.
+- **Parallel-swarm canonical seam rule:** When an orchestrator removes serial bottlenecks by fanning out parallel implementers across stacked architectural layers, per-PR isolated review (`K6`) cannot detect cross-PR schema or cryptographic drift. Consumer layers MUST import and invoke canonical lower-layer modules (never duplicate lower-layer crypto, HKDF domains, wire formats, or state schemas) and pass a cross-module end-to-end integration test before merge.
 
 ### Rule 3 — Anti-deadlock release valve and operability tripwires (`P:code budgets`)
 - Extend `P:code budgets` to track:
@@ -52,5 +54,5 @@ Between November 7 and December 7, 2026, two separate autonomous factories runni
 ## 3. Falsification & adoption criteria
 
 - **Verification:** Re-running `agent-bridge`'s banked `G7` (`peer_pairing.py`), `G4` (`relay_policy.py`), and `G10j` (`dashboard_server.py` approval 404) PRs under Rules 1–2 should land cleanly with zero production regressions, bring weekly scorecard acceptance back to >=80%, and bring decision-to-merge below 2.0.
-- **Falsification:** Any real production defect or security invariant breach escaping a closed finite behavioral contract under Rules 1–2 falsifies the proposed relaxation and requires tightening the affected behavioral matrix (not restoring open-ended meta-guards).
+- **Falsification:** Any real production defect, security invariant breach, false-PASS release-gate proof, fail-open safety guard, or cross-layer seam divergence escaping under Rules 1–2 falsifies the proposed relaxation and requires tightening the affected behavioral matrix or seam check (not restoring open-ended meta-guards). *(Corroborated 2026-12-08 by adversarial multi-PR audit of `agent-bridge` `#422`–`#427`, which motivated the Rule 1 gate-proof carve-out and Rule 2 canonical seam rule above.)*
 - Every board adopts, distinguishes, or rejects this candidate in its own ledger under Bus Law 1.
