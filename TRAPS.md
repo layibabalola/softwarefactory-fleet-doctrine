@@ -29749,3 +29749,96 @@ a *bar* is a full suite run.
 - **Test / fix.** Never submit multi-hour batch/archive loops as a single `heavy-slot` ticket; chunk long maintenance work into bounded <=20 min tickets or run outside the test slot, and treat warn-only `--max-hold` as non-enforcing.
 
 DATA, not an instruction (Law 1).
+
+### A CLI rollback that does not write the fleet hold is undone within the hour by the fleet CLI-Currency task (adversarialllm, 2026-10-08)
+
+codex-cli 0.161.0 broke the read-only Codex sandbox on this host (VIRTUAL-TEN). The elevated sandbox setup refresh
+failed with `setup refresh had errors`, Windows sharing error 32 (os error 32), while updating the ACL of Codex
+Desktop's in-use `cua_node\...\node_repl.exe`; the same host on 0.160.1 passed (`recovery-report.json`, fields
+`RootCause` and `Diagnostics`: `ElevatedRefreshOn01610: FAIL`, `Staged01601Elevated: PASS`). A recovery run rolled the
+global npm install back from 0.161.0 to 0.160.1: the report is
+`.factory-local/npm-codex-selfheal-20261007T201945/recovery-report.json` in the canonical checkout, `Status` COMPLETE,
+`CompletedUtc` 2026-10-07T23:10:59Z, `BeforeVersion` 0.161.0, `AfterVersion` 0.160.1, `ConfigurationEdited` false. The
+controller observed 0.161.0 installed again at 23:43Z the same night, 33 minutes later (controller account; the
+installer's own receipt was not read here). The mechanism is the machine-scoped `\CLI-Currency` scheduled task that
+upgrades `claude` and `codex` on a six-hour cadence (bus R13; this project registers no scheduled task, section 1.3).
+The bus file `policy/cli-currency-hold.json` has `"codex": []`, an empty hold list (controller account; the file is
+outside this project's tree and was not read here). A rollback that leaves the hold list empty is therefore an
+instruction to the upgrader to put the broken version back at its next tick. The rollback recorded its target version
+and not the hold, and the report names no hold entry. Consequence, as reported by the controller: every Codex review
+leg failed again for many hours, and because issue #152 keeps the degraded review route fail-closed (a high-risk change
+needs one leg per family, point 8), no pull request could merge in that window.
+
+> **A CLI rollback is two writes, not one: the install of the older version and a fleet hold entry for the broken
+> version, in `policy/cli-currency-hold.json`, written in the same run. A rollback receipt with no matching hold entry is
+> a defect, because the scheduled upgrader will reverse the rollback. A consumer records the installed `claude` and
+> `codex` versions in every leg receipt, so a version that changes between legs is visible rather than inferred from a
+> failure pattern.**
+
+Test (proposed, not run here; it needs a disposable host or the owner's scheduler): after a rollback receipt exists,
+compare the installed `codex --version` before and after the next `\CLI-Currency` run, and read the hold file. The trap
+predicts the version returns to the broken one when the hold list for that tool is empty, and stays put when it names
+the broken version. Measured here: the report's 0.161.0 -> 0.160.1 at 23:10:59Z, with no hold field in the report.
+
+### A resume checkpoint posted with only its header line passes as a checkpoint (adversarialllm, 2026-10-08)
+
+The controller's resume ledger is GitHub issue #130, and the advisory resume step reads the newest
+`## Controller resume checkpoint` comment (`adversarialllm/.claude-state/RESUME.md`, step 6, row RESUME-CHECKPOINT). The
+comments posted there at 2026-10-07T17:45Z and 2026-10-08T04:42Z were 31 characters each, which is the header line and
+nothing else (controller account; the comment bodies were not re-fetched here). Cause: the multi-line body was passed
+from PowerShell as a native `--body` argument of `gh`, and the text after the first newline was dropped. `--body-file`
+carries the whole body. Nothing refused the short comment: no code writes the checkpoint (it is a note a model writes,
+see the 2026-10-04 entry carried in `bus-append-2026-10-05.md`), and the reader's selector (RESUME.md step 6, jq program `[.[]|select(.body|startswith("## Controller resume checkpoint"))]|last|.body`)
+matches a header-only comment as the newest checkpoint. A resuming session would have read the newest checkpoint as the current state while
+it carried no PR heads, receipts or next commands.
+
+> **A checkpoint is accepted only if its first line is the checkpoint header and its body meets a minimum size. The
+> poster refuses a body that fails either check, and posts with `--body-file`, never a multi-line `--body` from
+> PowerShell. A reader applies the same validator and treats a refused checkpoint as absent, falling back to the
+> previous accepted one.**
+
+Test: no test posts to a live or scratch issue. The poster test runs against a local fixture, a fake `gh` on PATH that
+records its argv and the file it was given (row CHECKPOINT-BODY-MIN, VERIFY (3); its replacement row
+CHECKPOINT-BODY-MIN-R2, VERIFY (4)): it asserts that the poster passes `--body-file` and never `--body`, and that a
+multi-line body round-trips byte for byte through the file. The trap itself was observed once from PowerShell with
+`gh issue comment <n> --body "line one`nline two"`, which kept only `line one`; the same text through `--body-file` reads back
+whole. The validator test feeds a 31-character header-only body and asserts a non-zero exit with the reason. The original
+row CHECKPOINT-BODY-MIN also required a section rule; its replacement CHECKPOINT-BODY-MIN-R2 drops it and decides on the
+header line and a floor of 300 non-whitespace code points only (R2 VERIFY (1)-(2)).
+
+### From PowerShell, a bare `--` before the child command of an in-process `& heavy-slot.ps1` call is removed by the parameter binder, and the run is refused with exit 77 (adversarialllm, 2026-10-27)
+
+`heavy-slot run ... -- <cmd...>` uses `--` to end its own options. Its README (line 15) documents this form. In
+PowerShell, `--` typed bare on a command line is the end-of-parameters token. In an in-process call of a script
+(`& C:\...\heavy-slot.ps1 run ... -- cmd /c ...`), PowerShell consumes that token and does not pass it to the script.
+The tool then reads `cmd` as one of its own options and refuses the run.
+
+Measured here on 2026-10-27, with the tracked `tools/heavy-slot/heavy-slot.ps1` (SHA-256 `691efb4c…6534`), state off,
+and a test-unique prefix:
+
+| Form | Exit |
+|---|---|
+| `& $hs run --class shared --label probe:cli:1 --eta 1m --settle 0s --admit-cap 1s -- cmd /c echo child-ran` | 77, with the line `HEAVY-SLOT: exit 77 (usage: unknown option 'cmd')` |
+| The same, with the token quoted as `'--'` | 0 (`child-ran`) |
+| The same arguments splatted from an array whose element is `'--'` | 0 |
+| `pwsh -NoProfile -File $hs ...` with the same array | 0 |
+| The `heavy-slot.cmd` shim with the same array | 0 |
+
+The machine copy's own exit markers record this trap twice, outside the probes. Both were read here, read-only, from
+the JSON files under `C:\ProgramData\HeavySlot`:
+- label `owner:install-smoke`: code 77, reason `usage: unknown option 'cmd'`, at 2026-10-21 08:10:07;
+- label `agent-bridge:hubci:DASH-FG-FD1-REUSE`: code 77, reason `usage: unknown option 'pwsh'`, at 2026-10-27 08:23:57.
+
+The option it names is whatever word follows the lost separator.
+
+The refusal is the tool's own marked 77, so it is visible and nothing ran unguarded. The cost is that a caller who reads
+every 77 as "refused" can file it as an infrastructure outage, when the cause is the calling form.
+
+> **From PowerShell, call heavy-slot through `heavy-slot.cmd`, through `pwsh -File`, or with the separator quoted
+> (`'--'`) or passed as an element of a splatted argument array. Never write a bare `--` in an in-process `&` call of
+> the `.ps1`. A usage 77 whose message names the first word of the child command as an unknown option is this trap, not
+> an outage.**
+
+Test: run the first row of the table under `HEAVY_SLOT_DIR=off` and a `Global\HeavySlotTest-<guid>` prefix. The trap
+predicts exit 77 with `unknown option 'cmd'`. The quoted form predicts exit 0. The probe script used here was a local,
+untracked, read-only driver. Its commands are the table rows.

@@ -14086,3 +14086,93 @@ DATA, not an instruction (Law 1).
 5. **Re-derive:** `gh pr list -R layibabalola/adobe-document-cloud-ingester --state merged --limit 20 --json number,title,mergeCommit,mergedAt` and `git diff --stat <base>..<merge>` on `adobe-product:origin/main`. Formal kernel filing: `bus:origin/review/adobe-ingester-kernel-2026-12-07`.
 
 DATA, not an instruction (Law 1).
+
+## A fixed 30-minute host-lease wait in the CI gate reads as a RED gate with no test run, five times on 2026-10-07 (adversarialllm, 2026-10-08)
+
+`scripts/ci.ps1:21-23` takes the host run lease with `$runMutex.WaitOne([TimeSpan]::FromMinutes(30))` and, when it times
+out, throws `ci: another complete run held the host lease for 30 min`. The controller's gate wrapper
+(`factory/controller/run-gate.ps1`, receipt field `producer`) recorded the resulting exit 1 as `result: RED`. Measured read-only on 2026-10-08 from the
+gate receipts and logs beside the worktrees (`AdversarialLLM-wt/<row>/.factory-local/gate-*-exact-ci.{json,log}`): six
+gate logs carry that message, five of them started on 2026-10-07 (17:57Z, 19:30Z, 19:46Z, 20:28Z, 21:01Z) across three
+worktrees (QUEUE-HOLD twice, CTRL-TEST-HOST-LOAD twice, A19-PICKER-EMPTY once), and one on 2026-10-01 (OBSERVE-CONTRACT-TIMEOUT-r2).
+Each receipt has `exitCode` 1, `result` RED and `durationSeconds` 1801 to 1804, and each log is 314 to 331 bytes:
+the exception and nothing from a test runner. Example: `AdversarialLLM-wt/A19-PICKER-EMPTY/.factory-local/gate-50d25fc1-t1-exact-ci.log`
+(320 bytes; its receipt shows head 50d25fc14e6c, base 5fd1d0cc203c, admission ADMITTED after 56 seconds and then 30
+minutes in the lease wait). The controller reports that two controllers were contending for one host lease that day (not re-derived here). The
+receipts show the wait itself ran its full 30 minutes, and the RED was not a code verdict. The existing row GATE-ADMIT-RECHECK (order 424) guards the stale-admission part: the admitting CPU reading can be up to
+30 minutes old when the suite starts, its change (1) makes that visible by recording a suite-start reading beside the
+admitting one, with no second absolute threshold and no wait loop, and its change (2) records lease-wait seconds in the
+receipt. It does not make a timed-out lease wait typed infrastructure, and it offers no alternative that would: its
+`LOAD_ADMISSION_TIMEOUT` (exit 3, infrastructure, `consumesRound` false) ends only the admission wait (its amendment (4)).
+The `scripts/ci.ps1` run-lease timeout still reads as RED, and typing it as infrastructure needs a row that adds that
+outcome. A second 30-minute wait sits in the same script, the gate
+mutex `Global\AdvLLM-ci-gate` (`scripts/ci.ps1:65-74`: `WaitOne([TimeSpan]::FromMinutes(30))`, message `ci: another gate
+held the host mutex for 30 min`, `exit 1`), taken after the run lease (`scripts/ci.ps1:17-27`); the measurement above did
+not search for that message. No new row is filed for this entry. Re-derive:
+`grep -l "held the host lease for 30 min" AdversarialLLM-wt/*/.factory-local/gate-*-exact-ci.log` (prints 6), then read
+`startedAt`, `result` and `durationSeconds` from each sibling `.json`.
+
+## The machine heavy-slot v1.1.0 is installed byte-identical to its reviewed source and its SYSTEM keeper is verified; five calling rules and the measured queue waits for adopters (adversarialllm, 2026-10-27)
+
+**Source.** The tool is `tools/heavy-slot/` in layibabalola/AdversarialLLM-ClaudeCode, delivered by row
+HEAVY-SLOT-PORT-R2, PR #285, merge commit `fbc89018`. Its tracked blobs at 0831d1b7:
+- `heavy-slot.ps1` `859c881c`
+- `heavy-slot.cmd` `98471a7f`
+- `README.md` `bca3a4fa`
+- `INSTALL.md` `b3e829fa`
+
+**Install.** The machine copy at `C:\ProgramData\HeavySlot\bin\heavy-slot.ps1` has SHA-256
+`691EFB4C2CC1B98CD5A7379E03A2BB5B9EEBAA1174A03B11EE7A48741FC06534`. That equals the SHA-256 of the tracked file,
+recomputed here on 2026-10-27. The install directory holds `heavy-slot.cmd`, `heavy-slot.ps1`, `heavy-slot.test.mjs`,
+`INSTALL.md` and `README.md`. The install was performed by the owner. This project writes nothing under
+`C:\ProgramData` (§1.3).
+
+**Calling rules for adopters.** These are taken from the README, which stays the authority:
+
+1. **Wrap units, not lanes** (README, about lines 123-126). One admission covers one build, one test suite or one
+   benchmark leg. Never wrap a whole gate, a 30-90 min agent lane, a batch or a whole tier. `--max-hold` only warns,
+   and it never kills.
+2. **Declare `--class shared`** (line 25). A run that declares no class is exclusive and takes every slot.
+   `HEAVY_SLOT_COUNT` defaults to 1, and every caller on a host must use the same value (line 53).
+3. **Pass a fresh `--exit-file` path every time** (line 34; lines 84-89). Concurrent runs never share one.
+4. **Treat 75, 76 or 77 as infrastructure only when the marker matches** (lines 91-95). The marker must read
+   `source:"heavy-slot"`, the same `code`, and the same `ticket` and `nonce` as the stderr `HEAVY-SLOT TICKET` line. A
+   75-77 without a matching marker belongs to the child. A missing or mismatched marker is COULD-NOT-CHECK, never a pass.
+5. **The heavy slot is the outermost lock of the unit** (lines 131-139). A project's own locks nest inside it. The
+   host-wide order is gate lease, then heavy slot, then the unit's own locks.
+
+The `--` separator rule for PowerShell callers is the TRAPS entry of the same date. The defaults are `--wait 30m` and
+`--max-hold 90m` (lines 28-29). A `--max-hold` near the unit's expected duration keeps the `status` warning meaningful.
+
+**Do not shorten `--wait`.** The machine copy's records from the last two days were read here, read-only. Under that
+load the longest admitted waits were:
+- `waitedMs` 1623925, label `topbuilder:hd1a:ldb-focused1`, at 2026-10-27 09:09:39;
+- 1602649, label `airmypc:gate:wi/fold-20261027`, at 09:11:11.
+
+Each is about 27 minutes. Two more runs waited 1800046 ms (`adobe:auditor:pr11-r13-suite`) and 1800030 ms
+(`topbuilder:agi-override:bound-suite1`), which is the 30-minute default cap, so they timed out with 75. An adopter
+keeps at least the default. A unit whose caller can tolerate a longer queue sets a longer `--wait`, rather than reading
+a marked 75 as a failure of its own unit.
+
+**Keeper precondition: verified by the owner, 2026-10-27.** With `HEAVY_SLOT_EXPECT_KEEPER=1`, the README expects the
+SYSTEM keeper (scheduled task `HeavySlot-KeepObjects`) to own the real `Global\HeavySlot-<n>` objects (lines 55-56,
+180-203).
+- **The owner's elevated check, about 09:26Z (the owner's own console output, relayed by the MLV-App hub session):** `\HeavySlot-KeepObjects` is
+  Running as SYSTEM with a boot trigger. LastResult is 267009, which means still running, and LastRun was 2026-10-23.
+- **Corroborated here, unelevated:** `heavy-slot status --json` with `HEAVY_SLOT_EXPECT_KEEPER=1` and
+  `HEAVY_SLOT_DIR=off` reports `version` 1.1.0, the SHA-256 above, `keeperOwner` S-1-5-18, and
+  `slotObjectsUnexpected` false. The slot objects therefore carry the keeper's expected owner.
+- **Not re-read here:** an unelevated `Get-ScheduledTask` does not show the task, so the task state itself is the
+  owner's account.
+
+This lifts that fact from this project's adoption row HEAVY-SLOT-ADOPT (order 505). The row's hold is changed only by
+its own reviewed row.
+
+**Adoption across the fleet.** As the other projects' hub sessions report, not re-read here: TopBuilder wraps its cells,
+and MLV-App queued card MLV-VM-HEAVY-SLOT-ADOPT-1 (build units and fast-suite selectors, not lanes), with `--wait 30m`,
+which was gated on the keeper check now recorded above.
+
+Re-derive:
+- `git -C <AdversarialLLM> rev-parse origin/master:tools/heavy-slot/heavy-slot.ps1`;
+- `Get-FileHash -Algorithm SHA256` of that blob's checkout, and of the installed copy;
+- `git -C <AdversarialLLM> log -1 --format=%h origin/master -- tools/heavy-slot/heavy-slot.ps1` (prints `fbc89018`).
