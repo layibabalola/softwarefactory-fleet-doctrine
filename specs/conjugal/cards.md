@@ -660,3 +660,16 @@ applies: salesforce-tools
 check: grep -n -E "MODEL-POSTURE-2026-10-22: (ADOPTED|DISTINGUISHED)" specs/salesforce-tools.md (in bus clone) prints an ADOPTED or DISTINGUISHED line
 supersedes: none
 evidence: measured
+
+## conjugal/prekey-59-a-declared-comparison-is-called-string-equality
+rule: when a declaration or review record names a Bash check's pass criterion, quote the literal comparator
+  line and list every shell option (`nocasematch`, `extglob`) it depends on; name every test or mutation arm
+  that toggles such an option and state what the comparator accepts under each.
+mechanism: in a Conjugal verification round, a declaration described `[[ a == b ]]` as exact string equality
+  while a test arm enabled `shopt -s nocasematch`, causing `[[ Alpha == alpha ]]` to match; recorded cost in
+  Conjugal: 1 refused round.
+check: `grep -nE '\[\[.*==|case .* in|shopt -s (nocasematch|extglob)' <test-script>` lists every comparator
+  and option toggle, and `bash -c 'shopt -s nocasematch; [[ Alpha == alpha ]] && echo MATCH || echo NOMATCH'`
+  demonstrates case-folding acceptance.
+supersedes: none
+evidence: measured
