@@ -600,3 +600,14 @@ check: a unit test points the pinned path at a missing file and asserts the PATH
   test with an empty PATH asserts the named refusal.
 supersedes: none
 evidence: measured
+
+## conjugal/lint-runs-the-refusers-own-check
+rule: a pre-flight lint that guards a later refusal imports and runs the refuser's own predicate, never a
+  hand-written copy. A copy drifts narrower and the draft passes lint, then is refused at the gate.
+mechanism: declaration-lint's placeholder rule matched only `<lower case words>`, while deliver.py declare
+  refuses any `<...>` of 1-40 characters in prose. A table row `SV:3834 < 20; SV:3831 > 9` passed lint and five
+  pre-key passes on both seats, then declare refused it, forcing a re-cut and two more passes.
+check: the lint's test lints the text the gate refused, read from its ref, and must report it; the text the gate
+  accepted must lint clean; the lint calls the gate's function, so no copy exists to drift.
+supersedes: none
+evidence: measured
