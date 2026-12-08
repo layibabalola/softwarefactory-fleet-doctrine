@@ -598,3 +598,16 @@ mechanism: Measured in Conjugal (`Conjugal commit fa3a7cd81`): Conjugal's `decla
 check: `python -c "import <lint_mod>, <gate_mod>; assert <lint_mod>.<pred> is <gate_mod>.<pred>" && ! <lint-cmd> <gate-refused-sample> && <lint-cmd> <gate-accepted-sample>`
 supersedes: none
 evidence: measured
+
+## conjugal/model-posture-1022-adobe-ingester
+rule: finish R16.5 on adobe-ingester: its actuation check compares a receipt's model with the wake's resolution record and family, never a literal id; then
+  record the 2026-10-22 owner posture (ruling-candidates/codex-sol-default-and-capacity-routing-r1.md, proposed): the Sol tier resolved at launch
+  (R16.2; gpt-6.1-sol on 2026-10-22) is the default Codex seat, keys and review included; the Luna tier (gpt-6-luna) takes mechanical work; Astra is an
+  occasional diversity seat, never a default or a gate.
+mechanism: adobe-ingester's own bus spec row for the mlv R16 adoption receipt records R16.5 as OWED, with literal gpt-5.6-sol and gpt-5.6-luna in the adobe-
+  ingester actuation test tool. A literal-id check fails on every tier upgrade, so it blocks the upgrade it should observe. Launch-time tier resolution
+  is also recorded as OWED.
+applies: adobe-ingester
+check: grep -n -E "gpt-[0-9.]+-(sol|luna)" .factory/tools/Test-FactoryActuation.ps1 (in adobe-ingester repo) prints nothing
+supersedes: none
+evidence: measured
