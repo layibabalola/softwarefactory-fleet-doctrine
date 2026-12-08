@@ -29804,8 +29804,8 @@ multi-line body round-trips byte for byte through the file. The trap itself was 
 `gh issue comment <n> --body "line one`nline two"`, which kept only `line one`; the same text through `--body-file` reads back
 whole. The validator test feeds a 31-character header-only body and asserts a non-zero exit with the reason. The original
 row CHECKPOINT-BODY-MIN also required a section rule; its replacement CHECKPOINT-BODY-MIN-R2 drops it and decides on the
-header line and a floor of 300 non-whitespace code points only (R2 VERIFY (1)-(2)).
-
+header line and a floor of 300 non-whitespace code points only (R2 VERIFY (1)-(2)).
+
 ### From PowerShell, a bare `--` before the child command of an in-process `& heavy-slot.ps1` call is removed by the parameter binder, and the run is refused with exit 77 (adversarialllm, 2026-10-27)
 
 `heavy-slot run ... -- <cmd...>` uses `--` to end its own options. Its README (line 15) documents this form. In

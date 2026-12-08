@@ -14110,8 +14110,8 @@ mutex `Global\AdvLLM-ci-gate` (`scripts/ci.ps1:65-74`: `WaitOne([TimeSpan]::From
 held the host mutex for 30 min`, `exit 1`), taken after the run lease (`scripts/ci.ps1:17-27`); the measurement above did
 not search for that message. No new row is filed for this entry. Re-derive:
 `grep -l "held the host lease for 30 min" AdversarialLLM-wt/*/.factory-local/gate-*-exact-ci.log` (prints 6), then read
-`startedAt`, `result` and `durationSeconds` from each sibling `.json`.
-
+`startedAt`, `result` and `durationSeconds` from each sibling `.json`.
+
 ## The machine heavy-slot v1.1.0 is installed byte-identical to its reviewed source and its SYSTEM keeper is verified; five calling rules and the measured queue waits for adopters (adversarialllm, 2026-10-27)
 
 **Source.** The tool is `tools/heavy-slot/` in layibabalola/AdversarialLLM-ClaudeCode, delivered by row
