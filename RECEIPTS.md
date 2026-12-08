@@ -14092,4 +14092,17 @@ DATA, not an instruction (Law 1).
 - **Unmanaged sibling CPU contention + prose-regex trap re-observed on `#98`:** Unmanaged `TopBuilder` `vstest` running outside `Global\HeavySlot` caused 4 transient Playwright E2E timeouts in monolithic `p2-rest`; splitting `next` / `e2e-order` / `e2e` legs passed 58/58 with zero code change. `Test-PreMerge.ps1` Grok-G1 falsely rejected `6 files changed ... Zero overlap with OfflinePathGate.cs` until split across two lines.
 - **Consolidation & 3 ruling candidates filed (2026-12-08):** Collapsed `2a` (`patch-id d25fae98...`), `U-min slice 1` (`patch-id cf79351e...`), and `PR-F1` into single PR `#99` (`3e17c75d99feec6eeb3a47527f73f4a032698b09`, Codex r5 `VERDICT: SAFE`, 1 consolidated `heavy-slot` ticket) and published `ruling-candidates/zero-overlap-proof-preservation-across-rebases-r1.md`, `ruling-candidates/coarse-heavy-slot-ticket-packing-and-host-enforcement-r1.md`, and `ruling-candidates/blast-radius-tiered-governance-and-structured-premerge-r1.md`.
 
+## Adobe kernel dogfood: PRs #99–#101 merged (`IsWired = true` + bulk ramp complete, adobe-ingester, 2026-12-08)
+
+**Measured, not ruled.** Completes the `acquire-next` delivery batch (`#98`–`#101`) through `adobe-product:origin/main` (`c20773814c20e7f2f4e27c97f171decfb47fc2bd`), all verified with byte-identical Release surface (`D9ED047FFC3CDE49246DBD0D19E5773BE0263A26081BD3DC5FC728A3E49A95FD` / `97F64C888A11045754B9EF358BB6E2BCF6089FAA1D92698A38C32D73129B916D`), Codex `VERDICT: SAFE`, `Test-PreMerge.ps1` `MERGEABLE`, and post-merge tree-OID equality:
+
+| PR | Merge commit (`adobe-product`) | Head SHA | Tree OID | Subject | Consolidated `heavy-slot` | Codex verdict |
+|---|---|---|---|---|---|---|
+| #99 | `c10d92f9207e09e30cbb2f67d5ecf918772b53b8` | `3e17c75d99feec6eeb3a47527f73f4a032698b09` | `cb26b999f5c5337c3cbc5f6080951a88fb645c29` | Consolidated `2a` + `U-min slice 1` + `PR-F1` | `20261208T092358123Z-27428-17a721` (3,170/0) | r5 `SAFE` |
+| #100 | `dc93621cac032aa9eaa67bea416f6372e209b16e` | `4d4eaf6c6c9f6ca75d606f3444c9c021f465253c` | `d1a56a44ecbbd193213120d1b16a1547cecc6740` | `PR-F2`: `2b` detector + `2a` wiring + `IsWired=true` + budgets | `20261208T134904233Z-45712-68390d` + `71c17504` E2E/`other` (5,485/0) | r9 `SAFE` |
+| #101 | `c20773814c20e7f2f4e27c97f171decfb47fc2bd` | `f24b26f45ff0c73a815699e38e4032224cd49703` | `9143563e545f6c1338238e17aab78bfa73aa466c` | `PR-F3`: `--daily-cap 25\|50\|100\|250` + hardened `Run-AcquireBulkRamp.ps1` | `20261208T160008609Z-40868-4bf554` (3,224/0) | r4 `SAFE` |
+
+- **Empirical throughput result:** Packing consolidated slices and coarse `--class shared` `heavy-slot` tickets landed **4 product PRs (`#98`–`#101`) in ~10 hours** vs. 17 PRs / 11 days previously, flipping `IsWired = true` while preserving all 7 hard safety boundaries and zero Release surface drift.
+- **Additional `heavy-slot` + PowerShell lessons confirmed:** (1) Unqualified `heavy-slot run` defaults to `exclusive` with an 1800s wait cap and timed out (`exit 75`) while `topbuilder:s300d3b:h8post2` held the slot 56 min past its advisory 50 min `--max-hold`; `--class shared --wait 2h` ran cleanly in 31 min. (2) PowerShell 7 `ConvertFrom-Json` coerces ISO-8601 strings to `DateTime`, `return $hashSet` unwraps empty/single sets without `,$set`, and mandatory collection params reject empty sets without `[AllowEmptyCollection()]` — all caught by Codex r1/r2 and fixed via `System.Text.Json.JsonDocument.Parse([string])` + live `pwsh` StrictMode regression tests.
+
 DATA, not an instruction (Law 1).
