@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "about": "AirMyPC (AudioMile) factory kernel config fixture: demonstrates parameterized product_bar.excluded_assemblies without hardcoding any sibling project's test assembly names.",
+  "subject": {
+    "prefix": "airmypc/",
+    "row": "\\d+",
+    "branch_prefix": "wi/",
+    "delivery": "master via --ff-only landing",
+    "default_products": ["src/", "tests/", "templates/scaffolding/"]
+  },
+  "paths": {
+    "briefs": "review/briefs/",
+    "review": "review/",
+    "receipts": "review/kernel-receipts/",
+    "subjects_tool": "tools/kernel-subjects.py",
+    "tools_bar_runner": "tools/run-tools-bar.py"
+  },
+  "bar": {
+    "runner": "pc-mini2-audiomile",
+    "hosted_runner": "GitHub Actions [0-9]+",
+    "tools_workflow": "tools-bar",
+    "product_workflow": "product-bar",
+    "workflow_suffix": "-bar"
+  },
+  "contract_defaults": {
+    "bar": "the pre-commit gate and product/tools bars at the exact candidate SHA (one gate at a time)",
+    "passes": "green App Debug (-warnaserror), Core.UnitTests, parity/pin GateTests, and lock-policy check",
+    "env": "Windows 11 .NET 10 SDK 10.0.303 on the local build box (Runner name {runner})",
+    "harness-limits": "15-minute pre-commit gate timeout; offline CLR-fake helpers for elevated Windows scripts",
+    "seats": "1 non-author read-only Codex Sol high review seat; third-seat adjudication (Carbon) on round-2 deadlock",
+    "review-scope": "the diff-bound REVIEWED-DIFF against master plus explicit Accepted Baseline Residuals",
+    "rounds": "ROUND-CAP-2 + BASELINE-PARITY-STOP: max 2 design and 2 code rounds before third-seat adjudication",
+    "planted-edits": "red-on-base behavioral proof plus local source-pin, mirror-parity, and lock checks before review",
+    "charter": "static diff-bound review via codex exec --sandbox read-only"
+  },
+  "product_bar": {
+    "excluded_assemblies": ["AudioMile.Core.UnitTests", "AudioMile.GateTests"]
+  }
+}

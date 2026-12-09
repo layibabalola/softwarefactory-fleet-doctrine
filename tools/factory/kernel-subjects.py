@@ -113,12 +113,16 @@ _CONFIG_KEYS = {
 # K151: tools/next.py's starvation window, the number of recent landings its two-way guard reads. A count that NAMES
 # how far back to look, never a value that decides credit. Its own block, so a later section merges beside it.
 _COUNT = "a positive integer"
+_NAMES = "a nonempty list of distinct assembly names ([A-Za-z0-9][A-Za-z0-9._-]*)"
 _CONFIG_KEYS["ranker"] = {"starvation_window": _COUNT}
+# Product-bar excluded-count assemblies (kernel-receipt.py): optional so non-.NET or minimal configs omit it
+# (nothing defaulted in); present, kernel-receipt.py parses only those declared assemblies from --bar-log.
+_CONFIG_KEYS["product_bar"] = {"excluded_assemblies": _NAMES}
 
-# Bus K154 packet 2 (coordinator ruling 2026-10-18): `ranker` and `evidence` are OPTIONAL sections. Absent means the
-# feature is off for that project (no starvation guard, no evidence store); nothing is defaulted in. Present, a
-# section is checked exactly as a required one: every key, no other key, each value of its kind.
-_OPTIONAL_SECTIONS = frozenset({"ranker", "evidence"})
+# Bus K154 packet 2 (coordinator ruling 2026-10-18): `ranker`, `evidence` and `product_bar` are OPTIONAL sections.
+# Absent means the feature is off for that project; nothing is defaulted in. Present, a section is checked exactly as
+# a required one: every key, no other key, each value of its kind.
+_OPTIONAL_SECTIONS = frozenset({"ranker", "evidence", "product_bar"})
 
 
 class ConfigError(ValueError):
@@ -252,6 +256,13 @@ def _check_value(where: str, name: str, value, kind: str) -> None:
             raise bad()
         for item in value:                  # review round 1 (seat A): each item is a directory, checked as one
             _check_value(where, name, item, _DIR)
+        return
+    if kind == _NAMES:
+        if not isinstance(value, list) or not value or any(not isinstance(item, str) for item in value) \
+                or len(set(value)) != len(value):
+            raise bad()
+        for item in value:
+            _check_value(where, name, item, _NAME)
         return
     if not isinstance(value, str) or not value or value != value.strip():
         raise bad()

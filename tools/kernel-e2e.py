@@ -65,7 +65,8 @@ def roster():
     """
     if not os.path.isfile(KERNEL):
         raise Refused("kernel spec not found at {}".format(KERNEL))
-    text = io.open(KERNEL, encoding="utf-8").read()
+    with io.open(KERNEL, encoding="utf-8") as fh:
+        text = fh.read()
     m = re.search(r"^## 6\. Fleet mapping.*?(?=^## 7)", text, re.S | re.M)
     if not m:
         raise Refused("no '## 6. Fleet mapping' section; refusing to guess the roster")
@@ -109,7 +110,8 @@ def filings(subject="factory-kernel"):
 def ledger_rows():
     if not os.path.isfile(LEDGER):
         raise Refused("ledger not found at {}".format(LEDGER))
-    return [l for l in io.open(LEDGER, encoding="utf-8") if l.startswith("| 2026-")]
+    with io.open(LEDGER, encoding="utf-8") as fh:
+        return [l for l in fh if l.startswith("| 2026-")]
 
 
 def e2e_and_totals():
@@ -156,6 +158,22 @@ def e2e_and_totals():
             "e2e_unreadable": sorted({x.split(":", 1)[0] for x in ambiguous})}
 
 
+def reconcile_membership(members, filed, projects_in_ledger):
+    """Compare §6 roster, harvest-status filings, and ledger rows case-insensitively.
+
+    Filing filenames and §6 roster keys can differ in casing (e.g. `adversarialllm` in §6 vs
+    `AdversarialLLM` in `adjudications/factory-kernel/AdversarialLLM.dispositions.md`). Match on
+    casefold so a filed project is never falsely reported as NEVER FILED or FILED BUT UNROWED,
+    while preserving canonical display names in the returned lists.
+    """
+    filed_cf = {k.casefold() for k in filed}
+    ledger_cf = {k.casefold() for k in projects_in_ledger}
+    never_filed = [m for m in members if m.casefold() not in filed_cf]
+    open_filings = {k: v for k, v in filed.items() if v in ("STALE", "UNHARVESTED")}
+    filed_but_unrowed = [k for k in filed if k.casefold() not in ledger_cf]
+    return never_filed, open_filings, filed_but_unrowed
+
+
 def criterion_1_met(led):
     """Section 5.1: ">=5 member PROJECTS ... each covering at least one real subject end-to-end".
 
@@ -177,11 +195,10 @@ def main():
     filed = filings(a.subject)
     led = e2e_and_totals()
 
-    never_filed = [m for m in members if m not in filed]
-    open_filings = {k: v for k, v in filed.items() if v in ("STALE", "UNHARVESTED")}
     # A filing that exists but has no ledger row is invisible to criterion 1 -- the steward's own
     # filing is the worked example, which is why this is reported separately from "open".
-    filed_but_unrowed = [k for k in filed if k not in led["projects_in_ledger"]]
+    never_filed, open_filings, filed_but_unrowed = reconcile_membership(
+        members, filed, led["projects_in_ledger"])
 
     result = {"subject": a.subject, "roster": members,
               "closed_end_to_end": led["closed_end_to_end"],

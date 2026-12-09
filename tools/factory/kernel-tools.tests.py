@@ -24,6 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SEED = HERE / "fixtures" / "kernel" / "seed-repo"
 CLOUDVORE_CONFIG = HERE / "fixtures" / "kernel" / "cloudvore.factory-config.json"
+AIRMYPC_CONFIG = HERE / "fixtures" / "kernel" / "airmypc.factory-config.json"
 SCHEMA = HERE / "factory-config.schema.json"
 BUS_FILES = ("pin-runner.py", "kernel-subjects.py", "kernel-receipt.py", "codex-review.py", "kernel-config.py")
 
@@ -105,7 +106,7 @@ class SchemaMatchesTheLoader(unittest.TestCase):
     def test_same_sections_and_keys(self):
         ks = load_subjects(str(SEED / "factory-config.json"))
         schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-        self.assertEqual({"ranker", "evidence"}, set(ks._OPTIONAL_SECTIONS))
+        self.assertEqual({"ranker", "evidence", "product_bar"}, set(ks._OPTIONAL_SECTIONS))
         self.assertEqual({"schema", "about", *ks._CONFIG_KEYS} - ks._OPTIONAL_SECTIONS, set(schema["required"]))
         self.assertEqual({"schema", "about", *ks._CONFIG_KEYS}, set(schema["properties"]))
         self.assertEqual(ks.CONFIG_SCHEMA, schema["properties"]["schema"]["const"])
@@ -117,7 +118,7 @@ class SchemaMatchesTheLoader(unittest.TestCase):
                 self.assertFalse(node["additionalProperties"])
 
     def test_both_fixture_configs_load(self):
-        for cfg in (SEED / "factory-config.json", CLOUDVORE_CONFIG):
+        for cfg in (SEED / "factory-config.json", CLOUDVORE_CONFIG, AIRMYPC_CONFIG):
             with self.subTest(config=cfg.name):
                 self.assertIn("subject", load_subjects(str(cfg)).CONFIG)
 
@@ -131,7 +132,7 @@ class OptionalSections(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp = Path(self._tmp.name)
         self.stub = json.loads((SEED / "factory-config.json").read_text(encoding="utf-8"))
-        for section in ("ranker", "evidence"):
+        for section in ("ranker", "evidence", "product_bar"):
             self.stub.pop(section, None)
 
     def tearDown(self):
@@ -148,7 +149,7 @@ class OptionalSections(unittest.TestCase):
                            text=True, env=env_without())
         self.assertEqual((0, True), (p.returncode, p.stdout.startswith("CONFIG OK ")), p.stderr)
         ks = load_subjects(str(stub))
-        self.assertEqual(set(), {"ranker", "evidence"} & set(ks.CONFIG))      # off: nothing defaulted in
+        self.assertEqual(set(), {"ranker", "evidence", "product_bar"} & set(ks.CONFIG))  # off: nothing defaulted in
         p = subprocess.run([sys.executable, str(HERE / "kernel-subjects.py"), "block", "--row", "S2", "--filter",
                             "tests/x.py", "--bus-sha", "abcdef0"], capture_output=True, text=True,
                            env=env_without(FACTORY_KERNEL_CONFIG=str(stub)))
@@ -166,6 +167,12 @@ class OptionalSections(unittest.TestCase):
             ("evidence", {"branch": "evidence-store"}, "has no evidence.worktree"),
             ("evidence", {"branch": "evidence-store", "worktree": "w", "limit": 1}, "unknown key evidence.limit"),
             ("evidence", {"branch": "evidence-store", "worktree": "../w"}, "evidence.worktree"),
+            ("product_bar", {"excluded_assemblies": []}, "product_bar.excluded_assemblies"),
+            ("product_bar", {"excluded_assemblies": ["A.Tests", "A.Tests"]}, "product_bar.excluded_assemblies"),
+            ("product_bar", {"excluded_assemblies": ["A Tests"]}, "product_bar.excluded_assemblies"),
+            ("product_bar", {"excluded_assemblies": [123]}, "product_bar.excluded_assemblies"),
+            ("product_bar", {}, "has no product_bar.excluded_assemblies"),
+            ("product_bar", {"excluded_assemblies": ["A.Tests"], "extra": 1}, "unknown key product_bar.extra"),
         )
         for section, value, says in cases:
             with self.subTest(section=section, value=value):
@@ -177,10 +184,59 @@ class OptionalSections(unittest.TestCase):
 
     def test_both_sections_present_and_well_formed_load(self):
         good = self.write({**self.stub, "ranker": {"starvation_window": 4},
-                           "evidence": {"branch": "evidence-store", "worktree": "seed-evidence-store"}})
+                           "evidence": {"branch": "evidence-store", "worktree": "seed-evidence-store"},
+                           "product_bar": {"excluded_assemblies": ["AudioMile.Core.UnitTests", "AudioMile.GateTests"]}})
         ks = load_subjects(str(good))
-        self.assertEqual((4, "evidence-store"), (ks.CONFIG["ranker"]["starvation_window"],
-                                                 ks.CONFIG["evidence"]["branch"]))
+        self.assertEqual((4, "evidence-store", ["AudioMile.Core.UnitTests", "AudioMile.GateTests"]),
+                         (ks.CONFIG["ranker"]["starvation_window"],
+                          ks.CONFIG["evidence"]["branch"],
+                          ks.CONFIG["product_bar"]["excluded_assemblies"]))
+
+    def test_kernel_receipt_parses_parameterized_assemblies_and_refuses_when_unconfigured(self):
+        """Non-Cloudvore projects declare their own test assemblies in product_bar.excluded_assemblies; when the
+        section is absent, a log carrying excluded lines is refused rather than silently expecting DropboxVault.*."""
+        def load_receipt(cfg_path: str):
+            saved_env = os.environ.pop("FACTORY_KERNEL_CONFIG", None)
+            saved_path = list(sys.path)
+            saved_mods = {k: sys.modules.pop(k, None) for k in ("kernel_subjects", "codex_review", "kr_under_test")}
+            try:
+                os.environ["FACTORY_KERNEL_CONFIG"] = cfg_path
+                sys.path.insert(0, str(HERE))
+                spec = importlib.util.spec_from_file_location("kr_under_test", HERE / "kernel-receipt.py")
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                return mod
+            finally:
+                sys.path[:] = saved_path
+                for k, v in saved_mods.items():
+                    sys.modules.pop(k, None)
+                    if v is not None:
+                        sys.modules[k] = v
+                os.environ.pop("FACTORY_KERNEL_CONFIG", None)
+                if saved_env is not None:
+                    os.environ["FACTORY_KERNEL_CONFIG"] = saved_env
+
+        sha = "a" * 40
+        audiomile_log = (
+            f"product-bar\tRun\t2026-12-09T00:00:00Z pass 1 excluded: AudioMile.GateTests discovered=181 "
+            f"included=181 excluded=0 executed=181 passed=181 failed=0 skipped=0 filter=Category=Integration commit={sha}\n"
+            f"product-bar\tRun\t2026-12-09T00:00:01Z pass 1 excluded: AudioMile.Core.UnitTests discovered=7992 "
+            f"included=7990 excluded=2 executed=7990 passed=7990 failed=0 skipped=0 filter=Category=Integration commit={sha}\n"
+        )
+        kr_am = load_receipt(str(AIRMYPC_CONFIG))
+        self.assertEqual(("AudioMile.Core.UnitTests", "AudioMile.GateTests"), kr_am.EXCLUDED_ASSEMBLIES)
+        parsed = kr_am.excluded_counts(audiomile_log, "audiomile-bar")
+        self.assertEqual(1, parsed["passes"])
+        self.assertEqual((7992, 7990, 2), parsed["counts"]["AudioMile.Core.UnitTests"])
+        self.assertEqual((181, 181, 0), parsed["counts"]["AudioMile.GateTests"])
+
+        stub = self.write(self.stub, "no-product-bar.json")
+        kr_stub = load_receipt(str(stub))
+        self.assertEqual((), kr_stub.EXCLUDED_ASSEMBLIES)
+        self.assertIsNone(kr_stub.excluded_counts("plain log with no excluded lines\n", "stub-bar"))
+        with self.assertRaises(kr_stub.Refused) as ctx:
+            kr_stub.excluded_counts(audiomile_log, "stub-bar")
+        self.assertIn("product_bar.excluded_assemblies", str(ctx.exception))
 
     def test_the_evidence_branch_is_compared_with_the_delivery_branch_not_the_delivery_text(self):
         """Bus key round 2, finding 3: subject.delivery is prose whose FIRST word is the delivery branch ("master via

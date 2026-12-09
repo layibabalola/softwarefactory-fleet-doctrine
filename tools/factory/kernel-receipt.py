@@ -856,18 +856,36 @@ def absent_everywhere(repo: Path, barred: str, merge: str, paths: list[str]) -> 
 EXCLUDED_MARK = re.compile(r"pass\s*\d+\s*(?:excluded|discovery)\s*:", re.I)
 DISCOVERY_LINE = re.compile(r"(?:^|\s)pass ([1-9][0-9]*) discovery: discovered = included \+ excluded for each "
                             r"assembly; the excluded cases \(Category=Integration\) were listed, never executed; ")
-EXCLUDED_LINE = re.compile(r"(?:^|\s)pass ([1-9][0-9]*) excluded: (DropboxVault\.App\.Tests|DropboxVault\.Core\.Tests) "
-                           r"discovered=(\d+) included=(\d+) excluded=(\d+) executed=(\d+) passed=(\d+) failed=(\d+) "
-                           r"skipped=(\d+) filter=Category=Integration commit=([0-9a-f]{40})$")
-EXCLUDED_ASSEMBLIES = ("DropboxVault.App.Tests", "DropboxVault.Core.Tests")
+# Parameterized via optional `product_bar.excluded_assemblies` in factory-config.json (never hardcoded to one project).
+EXCLUDED_ASSEMBLIES: tuple[str, ...] = (
+    tuple(KS.CONFIG["product_bar"]["excluded_assemblies"])
+    if "product_bar" in KS.CONFIG else ()
+)
+EXCLUDED_LINE = (
+    re.compile(
+        r"(?:^|\s)pass ([1-9][0-9]*) excluded: ("
+        + "|".join(re.escape(a) for a in EXCLUDED_ASSEMBLIES)
+        + r") discovered=(\d+) included=(\d+) excluded=(\d+) executed=(\d+) passed=(\d+) failed=(\d+) "
+        r"skipped=(\d+) filter=Category=Integration commit=([0-9a-f]{40})$"
+    )
+    if EXCLUDED_ASSEMBLIES else None
+)
 NOT_REPORTED = "excluded: not reported by this bar"
 BAR_LOG_FORM = "`<workflow>/<id>=<file>` (a run named by --run; the file `gh run view <id> --log` wrote)"
 
 
+def _join_counts(values: list[str]) -> str:
+    if len(values) <= 1:
+        return "".join(values)
+    if len(values) == 2:
+        return f"{values[0]} and {values[1]}"
+    return ", ".join(values[:-1]) + f" and {values[-1]}"
+
+
 def excluded_counts(text: str, where: str) -> dict | None:
     """{'passes': n, 'commit': sha, 'counts': {assembly: (discovered, included, excluded)}} from a product-bar log, or
-    None when the log carries no excluded line (a bar from before K166). Every pass must report both assemblies with
-    identical counts, each closing discovered = included + excluded, all at one commit."""
+    None when the log carries no excluded line (a bar from before K166). Every pass must report all declared assemblies
+    with identical counts, each closing discovered = included + excluded, all at one commit."""
     seen: dict[int, dict[str, tuple[int, int, int]]] = {}
     sentences: set[int] = set()
     commits = set()
@@ -875,6 +893,9 @@ def excluded_counts(text: str, where: str) -> dict | None:
         line = raw.rstrip("\r")
         if not EXCLUDED_MARK.search(line):
             continue
+        if EXCLUDED_LINE is None:
+            raise Refused(f"{where}: bar log carries excluded/discovery lines, but the project config has no "
+                          "product_bar.excluded_assemblies")
         sentence = DISCOVERY_LINE.search(line)
         if sentence:
             sentences.add(int(sentence.group(1)))
@@ -899,9 +920,10 @@ def excluded_counts(text: str, where: str) -> dict | None:
         return None
     if sorted(seen) != list(range(1, len(seen) + 1)):
         raise Refused(f"{where}: the excluded lines name passes {sorted(seen)}, not 1..{len(seen)}")
+    expected = sorted(EXCLUDED_ASSEMBLIES)
     for number, got in sorted(seen.items()):
-        if sorted(got) != list(EXCLUDED_ASSEMBLIES):
-            raise Refused(f"{where}: pass {number} reports excluded counts for {sorted(got)}, not both of "
+        if sorted(got) != expected:
+            raise Refused(f"{where}: pass {number} reports excluded counts for {sorted(got)}, not all of "
                           f"{', '.join(EXCLUDED_ASSEMBLIES)}")
         if got != seen[1]:
             raise Refused(f"{where}: the excluded counts of pass {number} differ from pass 1")
@@ -947,7 +969,7 @@ def read_bar_logs(bar_logs: list[str], runs_read: list[tuple[str, str, str, str]
         c = read["counts"]
         out[rid] = ("excluded: " + ", ".join(f"{a} {c[a][2]}" for a in EXCLUDED_ASSEMBLIES)
                     + " (Category=Integration, discovery only, never executed; discovered "
-                    + " and ".join(str(c[a][0]) for a in EXCLUDED_ASSEMBLIES)
+                    + _join_counts([str(c[a][0]) for a in EXCLUDED_ASSEMBLIES])
                     + f" = included + excluded in each of {read['passes']} pass(es))")
     return out
 

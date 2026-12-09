@@ -202,15 +202,18 @@ message's last line) and `verdict`. Names follow `schemas/provider-usage-event-v
 matches a Codex key class `cross-family:codex-<tier>-<effort>` against the run's model FAMILY `gpt-<version>-<tier>`
 and actual effort; the legacy `cross-family:codex-gpt-<version>-<tier>-<effort>` is read as its tier and effort.
 
-**Optional sections (`ranker`, `evidence`).** A queue ranker's starvation window and an evidence store's names.
-Both are OPTIONAL: absent means that feature is off for the project and nothing is defaulted in. kernel-subjects.py
+**Optional sections (`ranker`, `evidence`, `product_bar`).** A queue ranker's starvation window, an evidence
+store's names, and the product bar's excluded-count assembly names (`product_bar.excluded_assemblies`). All
+three are OPTIONAL: absent means that feature is off for the project and nothing is defaulted in. kernel-subjects.py
 reads and validates them when present: every key the schema lists, no other key, each value of its kind (a positive
 integer window; an evidence branch that is not master, main or the delivery branch, the first word of
-subject.delivery; a one-segment worktree name), and it refuses a malformed section (exit 2, naming the key). A
-present section is loaded into the module's `CONFIG` for a consumer that imports the loader; none of
-kernel-subjects' command outputs (check, advisory, block) changes with them (pinned byte for byte against bus
-master's in `kernel-tools.tests.py`). A consumer project's ranker or evidence tool that needs a section must check
-for it itself and refuse when it is absent; the bus loader does not require it.
+subject.delivery; a one-segment worktree name; a non-empty list of distinct assembly names), and it refuses a
+malformed section (exit 2, naming the key). A present section is loaded into the module's `CONFIG` for a consumer
+that imports the loader; none of kernel-subjects' command outputs (check, advisory, block) changes with them
+(pinned byte for byte against bus master's in `kernel-tools.tests.py`). A consumer project's ranker or evidence
+tool that needs a section must check for it itself and refuse when it is absent; `kernel-receipt.py` reads
+`product_bar.excluded_assemblies` dynamically when `--bar-log` carries excluded-count lines (refusing such lines
+if the section is absent).
 
 ```
 # install from the registry (members first; the registry's `with` makes kernel-receipt and kernel-config groups)
@@ -229,12 +232,13 @@ FACTORY_KERNEL_CONFIG=factory-pins/factory-config.json python factory-pins/pin-r
 ```
 
 **Config contract.** One JSON file, `schema: 1`. Required: `schema`, `about`, `subject`, `paths`, `bar` and
-`contract_defaults`, each with every key `factory-config.schema.json` lists for it. Optional: the `ranker` and
-`evidence` sections; when present, every key the schema lists for them is required. No other key is allowed
-anywhere; contradicting keys are refused (the schema's description lists them). The config NAMES
-project things (subject prefix, row pattern, paths, runner and workflow names, default contract text); what
-decides credit stays in code, the bar runner and the workflows (K137). Start from
-`fixtures/kernel/seed-repo/factory-config.json`.
+`contract_defaults`, each with every key `factory-config.schema.json` lists for it. Optional: the `ranker`,
+`evidence` and `product_bar` sections; when present, every key the schema lists for them is required. No other
+key is allowed anywhere; contradicting keys are refused (the schema's description lists them). The config NAMES
+project things (subject prefix, row pattern, paths, runner and workflow names, default contract text, product-bar
+assembly names); what decides credit stays in code, the bar runner and the workflows (K137). Start from
+`fixtures/kernel/seed-repo/factory-config.json` (or `fixtures/kernel/airmypc.factory-config.json` for a .NET
+project).
 
 **Pinned group.** `pin --with T` records `with: [T, ...]` on a python tool: `run` verifies every member's pinned
 blob as it verifies the tool's own, writes them all into one private directory, checks that directory holds
@@ -242,8 +246,9 @@ exactly those blobs, and runs the tool there with `python -I`, never in-process.
 before this key refuses a pins file that uses it (exit 2). Proposed in `ruling-candidates/factory-tool-pin-r1.md`
 (addendum A1).
 
-**Known limits.** kernel-receipt.py still carries Cloudvore's .NET product-bar vocabulary (the excluded-count
-log line names the `DropboxVault.App.Tests` and `DropboxVault.Core.Tests` assemblies; the product-bar filter
-grammar is `dotnet test`'s). kernel-subjects.py (`check`, `advisory`, `block`) names no such thing; moving the
-receipt's names into the config is the next kernel change. The kernel-suites harness excludes,
-by name, the tests that read a project tree around `tools/`; they remain pins in the adopting project's run.
+**Known limits.** `kernel-receipt.py` now reads product-bar excluded-count test assembly names from
+`product_bar.excluded_assemblies` in `factory-config.json` (never hardcoded to one project); its product-bar
+filter grammar still reflects `dotnet test` expressions (beside repo-relative `tests/` paths).
+`kernel-subjects.py` (`check`, `advisory`, `block`) is fully language-agnostic. The kernel-suites harness
+excludes, by name, the tests that read a project tree around `tools/`; they remain pins in the adopting
+project's run.

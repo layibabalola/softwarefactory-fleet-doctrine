@@ -79,6 +79,20 @@
       "properties": {
         "starvation_window": {"type": "integer", "minimum": 1}
       }
+    },
+    "product_bar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["excluded_assemblies"],
+      "description": "OPTIONAL (absent: no excluded-assembly log parsing, nothing defaulted). Assembly names that kernel-receipt.py expects on product-bar `pass <n> excluded:` log lines (K166), parameterized out of kernel-receipt.py so any project can record its own test assemblies.",
+      "properties": {
+        "excluded_assemblies": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"}
+        }
+      }
     }
   },
   "$defs": {
