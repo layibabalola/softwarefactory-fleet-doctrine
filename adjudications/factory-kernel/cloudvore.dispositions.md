@@ -1,110 +1,105 @@
-filing_blob: d7bc3daf1a437237b156fcc33d4f2d92f2878c5d
-filing_ref:  origin/review/cloudvore-kernel-2026-10-11
-spec_commit: a0a1325f9d3543a62a4ca8262d1ea49927e5fa24
-harvested_by: conjugal (interim kernel steward), 2026-10-13, automated harvest run 20261013T070405Z-d4564706
-arbiter: gpt-6-astra (high) · consolidator: claude-fable-5 · lint: claude-opus-5.5 + gpt-5.6-sol · orchestrator: claude-opus-5-5
+filing_blob: cb83db05e2836f4634938bc26ffb687e65c63dfa
+filing_ref:  origin/review/cloudvore-kernel-2026-12-09
+spec_commit: 1d7ad58fd2e94afa56b72acaf1388b1416a6f4c0
+harvested_by: conjugal (interim kernel steward), 2026-12-09, automated harvest run 20261209T204157Z-ca1c2fe5
+arbiter: gpt-6-astra (high, read-only) · consolidator: claude-fable-5 · lint: claude-opus-5-5 + gpt-6.1-sol (high, read-only) · orchestrator: claude-opus-5-5
 
-# Dispositions for cloudvore's third filing (re-run, revision 3, 2026-10-11; declared kernel r5 / code@r10), adjudicated against specs/fleet-factory-kernel.md r5 (unchanged) and profiles/code.md r10 (now r11)
+# Dispositions for cloudvore's filing revision 5 (2026-12-09; window 2026-10-12T00:00:00Z .. 2026-12-09T05:07:29Z; declared kernel r5 / code@r11), adjudicated against specs/fleet-factory-kernel.md r5 (unchanged), profiles/code.md r11 (amended to r12 by this harvest)
 
-**Supersedes this file's ruling on blob `c124fcd29356c31618db1ae969435b6f0994fc30`** (run 20260915T051905Z-86585ba5,
-spec commit `c7e37a54999f9705623b9ffdff397592b8394723`; dispositions commit `6cd5f55faa9dcc293f4b2e337cadbcadee86194a`),
-which stands in bus history at that dispositions commit. None of its 23 `§` dispositions or its 4 `HEADER:` lines is
-withdrawn: no disposition, routing, rejection or adopted text of that ruling is withdrawn, and every route it left open
-stays open. Cloudvore's revision 2 (blob `54032fb4`, `origin/review/cloudvore-kernel-2026-10-10`) was never harvested:
-run 20261010T080404Z-b7065e9f stopped on a provider weekly limit before landing, so no ruling of record exists for that
-blob, and the arbiter opinion drafted in that run is not one and is cited by nothing below. Revision 3 supersedes
-revision 2 wholesale, as the filing states; this is the first ruling on any Cloudvore filing since 2026-09-15. The
-filing declares the revisions the instance ran (kernel r5 / code@r10), which match the assessed files; it is adjudicated
-against r5 / r10 and the prospective r11 without that reading rewriting this window.
-Cloudvore facts were VERIFIED directly by the arbiter: the filing blob and its ref binding (tip `70368c1`); the current
-specification blobs, the prior dispositions file and the ledger baseline (26 rows); the receipts, key final messages,
-relevant contracts and commit relationships (each record commit has exactly one parent, its merge, and the record
-trees differ from the reviewed merge trees); the K118 ledger's pre-repair parser window; the K121 ledger's omitted
-acceptance inputs, including BACKLOG.md; BACKLOG row K108 reading READY at `ae2a44d`; the inventory timestamp and old
-fingerprint; the K147 evidence README listing 11 hashed files (10 matching committed bytes, the result-line file
-matching after LF→CRLF reconstruction; the README itself is the unhashed twelfth directory entry); the posture tool
-exiting 1 for PARTIAL; and the +18-word delta of the `code.md` replacement. ATTRIBUTED, UNVERIFIED: historical
-current-account parity. The arbiter read the retained local remote-tracking reflog on this host (machine-local, not
-re-readable by a third party) as witnessing pushes of record commits, not the keyed merges as target tips.
+**Supersedes this file's ruling on blob `d7bc3daf1a437237b156fcc33d4f2d92f2878c5d`** (run 20261013T070405Z-d4564706,
+spec commit `a0a1325f`; dispositions commit `ce2132b6`, 2026-10-13), which stands in bus history at that dispositions
+commit. None of its 22 `§` dispositions or its 6 `HEADER:` lines is withdrawn, and every route it left open stays
+open: this ruling supersedes that ruling's blob coverage, not its unresolved conditions or routes. Two intermediate copies were never harvested and have no dispositions file, both revision 4 on
+`origin/review/cloudvore-kernel-2026-12-07`: blob `4edc8817` (commit `185fdfbd`) and its amendment, blob `7b361192`
+(commit `491aa67c`), which this revision 5 itself supersedes. Answering this blob does not mark either HARVESTED on its own. The filing declares kernel r5 / code@r11, the texts current when it was filed
+and the texts it is assessed against.
 
-22 `§` lines: 12 clause findings (9 ADOPTED · 0 ADOPTED-CONDITIONAL · 3 REJECTED · 0 ROUTED), 8 profile findings
-(4 ADOPTED · 0 ADOPTED-CONDITIONAL · 4 REJECTED · 0 ROUTED) and 2 Untested readings (2 ROUTED) — 13 ADOPTED ·
-0 ADOPTED-CONDITIONAL · 7 REJECTED · 2 ROUTED in all — plus 6 `HEADER:` lines (2 ADOPTED · 2 REJECTED · 2 ROUTED).
-Verdict census as ruled (INSTANCE-FAILURE excluded per kernel §5): **FIT 9 · FRICTION 1 · BREAK 0 · N/A 0 ·
-UNEXERCISED 0; separately INSTANCE-FAILURE 10.** Clauses: 6 FIT (K1, K2, K6, K8, K9, K12) · 1 FRICTION (K3) · 0 BREAK ·
-0 N/A · 0 UNEXERCISED · 5 INSTANCE-FAILURE (K4, K5, K7, K10, K11). Profile: 3 FIT (resource-terminals, delivery-target,
-human-gates) · 0 FRICTION · 0 BREAK · 0 N/A · 0 UNEXERCISED · 5 INSTANCE-FAILURE (subject-identity,
-acceptance-evidence, independent-key, budgets, dispatch-preflight). As filed: FIT 14 · FRICTION 3 · BREAK 0 · N/A 0 ·
-UNEXERCISED 0 · INSTANCE-FAILURE 3 (clauses 9 FIT · 1 FRICTION · 2 INSTANCE-FAILURE; profile 5 FIT · 2 FRICTION ·
-1 INSTANCE-FAILURE). Seven reclassifications: **K4, K5 and K7 FIT → INSTANCE-FAILURE** (the verified K118 window
-credited an echoed ACCEPT; exact-identity acceptance evidence is incomplete; keyed full-tree delivery is unestablished),
-**P:code subject-identity and independent-key FRICTION → INSTANCE-FAILURE** (the existing rules already exclude the
-K121 manifest and already require authentication by digest; both were unmet) and **P:code acceptance-evidence and
-budgets FIT → INSTANCE-FAILURE** (contract completion unestablished; qualifying accepted/delivered totals corrected to
-zero). "ADOPTED" on a FIT or INSTANCE-FAILURE line means recorded as filed within the stated evidence scope, not blanket
-conformance. Untested readings and headers are outside the census.
+Bus-side facts were VERIFIED by the arbiter: bus HEAD `dbfc9fc53dea048c9230d9df0aede101f1ca1865`; this filing's blob
+equal to the blob on its review ref; the predecessor copy matching the prior dispositions' blob binding;
+`f3a56ea6229d0d8b0fd7410f5a564686960c4092` an ancestor of HEAD, with its commit stat, README diff and implementation
+diff confirming configurable product-bar assembly names and case-insensitive membership matching; and the ledger
+baseline (38 rows; FIT 211 · FRICTION 87 · BREAK 5 · N/A 0 · UNEXERCISED 125), which the arbiter reduced independently
+from `HARVESTS.md` because Python was unavailable to it, so it claims no successful `kernel-e2e.py` run. Cloudvore
+repository measurements, receipts, execution and delivery claims are ATTRIBUTED, not independently reproduced, and are
+adjudicated as attributed evidence. Installation, configuration and successful use of the `f3a56ea6` tooling in the
+filer's repository are unverified.
 
-Rule: kernel §5, not the owner-bench rule. **What changed: only `code.md`'s Subject identity (K3) opening, r10 → r11
-(+18 words, 1,209 → 1,227); the kernel is unchanged at r5, 2,867 words, under the unchanged 3,500-word cap.** The
-change is adopted on this filing's K3 FRICTION, a singular code-profile friction: the cell now opens "default
-component: the git tree OID of the candidate commit as it will be delivered, after any merge with the delivery target;
-its identity is K3's `sha256` of that OID's lowercase hexadecimal text, with no trailing newline;" (the old substring
-occurred once). This selects the outer SHA-256 without a terminal newline; it preserves the prior Cloudvore ruling that
-bare tree OIDs do not prove the aggregate identity and does not retroactively repair receipts. The kernel
-single-component exception proposed in K3's REPLACES is rejected: it contradicts K3's required outer digest. The
-manifest-restriction REPLACES (P:code subject-identity) is rejected: the existing complete-input and untouched-path
-requirements already reject the K121 manifest, and the proposed blanket eligibility restriction is redundant and
-potentially broader than the actual intervening-range condition. The digest-recompute REPLACES (P:code
-independent-key) is rejected: existing text already requires authentication by digest, and requiring bytes "the key
-itself reads" would prescribe the verification mechanism rather than permit a trusted verification tool; the filer's
-or the arbiter's later hashing cannot supply the missing acceptance key. Criterion 1: the three claimed subjects
-receive zero credit — K132 (real work with reproducible receipts, but no K3 aggregate identity, static-key
-authentication fails, required Claude-seat completion remains integrator-relay evidence, exact-identity delivery
-unestablished), K133 (the same failures, plus a closure that violated the declared pin-and-planted-mutant rule; the
-later independent count check does not retrospectively satisfy it) and K147 (better retained key telemetry, the same
-identity/authentication/delivery failures). One push containing merge and record supports transactional publication;
-it does not prove delivery of the default full-tree subject at its identity, and ancestry alone is insufficient under
-the recorded S22/S1 precedent. K10 and dispatch-preflight failures are additional operational nonconformance, not proof
-that every key verdict is fabricated, and no unrelated INSTANCE-FAILURE voids every subject; missing ADOPT alone is not a
-dogfood-credit bar (K108 remains READY). The CRLF discrepancy is reconstructible, not evidence of corruption; the
-filing's "11 of 12" claim is corrected to 10 of 11 exact plus one CRLF-reconstructible match. Closed end-to-end subjects
-from this filing: 0. Unresolved BREAKs: 0 submitted or established.
+22 `§` lines: 12 clause findings (10 ADOPTED · 1 ADOPTED-CONDITIONAL · 1 REJECTED · 0 ROUTED), 9 profile findings (5
+ADOPTED · 2 ADOPTED-CONDITIONAL · 2 REJECTED · 0 ROUTED) and 1 Untested reading (0 ADOPTED · 0 ADOPTED-CONDITIONAL · 0
+REJECTED · 1 ROUTED) — 15 ADOPTED · 3 ADOPTED-CONDITIONAL · 3 REJECTED · 1 ROUTED in all — plus 5 `HEADER:` lines (2
+ADOPTED · 0 ADOPTED-CONDITIONAL · 3 REJECTED · 0 ROUTED). Verdict census as filed (INSTANCE-FAILURE excluded per
+kernel §5): **FIT 9 · FRICTION 8 · BREAK 0 · N/A 0 · UNEXERCISED 0; separately INSTANCE-FAILURE 4.** As ruled: **FIT 8
+· FRICTION 6 · BREAK 0 · N/A 0 · UNEXERCISED 0; separately INSTANCE-FAILURE 7.** Clauses as ruled: 7 FIT (K1, K4, K5,
+K8, K9, K11, K12) · 1 FRICTION (K2) · 0 BREAK · 0 N/A · 0 UNEXERCISED · 4 INSTANCE-FAILURE (K3, K6, K7, K10). Profile
+as ruled: 1 FIT (claims) · 5 FRICTION (acceptance-evidence, independent-key, resource-terminals, human-gates, budgets)
+· 0 BREAK · 0 N/A · 0 UNEXERCISED · 3 INSTANCE-FAILURE (subject-identity, delivery-target, dispatch-preflight). Three
+reclassifications by this ruling: K7 FIT → INSTANCE-FAILURE (atomic publication is retained as an observation, but
+pushing D as tip does not deliver the different default full-tree M identity as the accepted target state);
+`P:code subject-identity` FRICTION → INSTANCE-FAILURE (existing identity rules decide the case: no prospective
+complete manifest is established, metadata labels cannot exclude acceptance inputs, and the blanket M-plus-D exception
+is rejected); and `P:code delivery-target` FRICTION → INSTANCE-FAILURE (existing Delivery target already requires the
+validators and hooks D will face before the product push). "ADOPTED" on a FIT, UNEXERCISED or INSTANCE-FAILURE line
+records the stated evidence scope; it does not certify complete conformance. Repeated instance-map and subject-table
+observations are answered with their corresponding findings and are not counted again. Untested readings and headers
+are outside the census.
+
+Rule: kernel §5, not the owner-bench rule. **What changed: the kernel is unchanged at r5, 2,867 words (cap 3,500);
+`code.md` moves r11 → r12 in this harvest, changing only the revision marker and four cells — Acceptance evidence
+(K5), Independent key (K6), Resource terminals (K5) and Budgets — for 1,227 → 1,356 words.** The §5 reason: all six
+filings of this harvest run one profile, `code`, so their convergent FRICTION is code-profile FRICTION and amends the
+profile; no qualifying BREAK and no two-profile FRICTION establishes a kernel amendment. INSTANCE-FAILURE lines count
+toward health, never toward conformance or a text change, and UNEXERCISED lines are not evidence about their clause.
+This filing contributed to three of the four cells. Its `P:code acceptance-evidence` FRICTION, with adobe-ingester,
+agent-bridge, airmypc and mlv-app, supplies the finite budgets in Acceptance evidence, and its rejection-preserving
+stop rule wins over any reading that allows unilateral residualization at the cap (the five-round default loses; the
+pre-code design key stays conditional to its protocol bench). Its `P:code independent-key` FRICTION, with mlv-app,
+supplies the predeclared ordered eligible classes and the dispatch-time recheck in Independent key; kernel K6 is
+unchanged, and mechanical merging alone does not establish production. Its `P:code resource-terminals` FRICTION, with
+mlv-app, supplies the per-subject provider content-filter terminal in Resource terminals; automatic neutral-framing
+retries and bypassing a provider refusal are not adopted. Its K2, human-gates and budgets FRICTION lines are singular
+and adopted conditionally for its benches, with no text. The three lines reclassified to INSTANCE-FAILURE cannot
+supply a text-change basis.
+
+Criterion 1: closed end-to-end subjects credited from this filing: 0. Why: raw-OID receipts and the full-tree M/D
+mismatch remain, no qualifying predeclared manifest is demonstrated, and dispatch prerequisites remain incomplete. The
+49 reported product landings remain real activity; "creditable: yes" is an attributed tool output, not a kernel
+acceptance certificate. Unresolved BREAKs: 0 submitted or established.
 
 Line format: `§<id> "<anchor>" | <DISPOSITION> | <reason>`. Anchors are verbatim quotes of the filing.
 
 ## Findings
 
-§K1 "evidence whose only author is its producer" | ADOPTED | Recorded as filed: FIT for actor separation. Integrator ancestry does not make it the builder or key; required-seat completion remains separately unproved.
-§K2 "Everything unlisted is autonomous." | ADOPTED | Recorded as filed: FIT for the cited register and sampled autonomous decisions, without expanding reserved authority.
-§K3 "one subject has three candidate identity strings" | ADOPTED | Retain FRICTION and adopt only the exact code-profile clarification above (code.md r10 → r11). Reject the kernel single-component exception.
-§K4 "Never exit code, output size or silence." | REJECTED(window FIT contradicted) | Reclassified FIT → INSTANCE-FAILURE: the verified K118 ledger records the pre-repair parser crediting an echoed ACCEPT despite the real REJECT. Later repairs and correct exclusion of interrupted bars do not erase that window failure.
-§K5 "Before work starts, a subject declares its profile" | REJECTED(incomplete acceptance binding) | Reclassified FIT → INSTANCE-FAILURE. Declaration ordering and matching contract digests are supported, but the required exact-identity acceptance evidence is incomplete.
-§K6 "Every acceptance includes a key from an independence class" | ADOPTED | Recorded as filed: FIT for the disclosed cross-family class distinction and retained verdicts. This does not certify receipt authentication or complete acceptance.
-§K7 "Acceptance and delivery are separate states." | REJECTED(exact-identity delivery unestablished) | Reclassified FIT → INSTANCE-FAILURE. Merge-plus-record ancestry and record-tip pushes do not establish delivery of the keyed full-tree identity.
-§K8 "the account hit its weekly limit" | ADOPTED | Recorded as filed: FIT for the committed handoff and parked K150/K137 packets. Revision 3 supplies the quota event absent from revision 2.
-§K9 "resumes from the project's tree and the bus alone." | ADOPTED | Recorded as filed: FIT for durable handoff/resume evidence. This does not establish pre-dispatch gate retention.
-§K10 "makes the inventory stale" | ADOPTED | Recorded as filed: INSTANCE-FAILURE. The inventory timestamp and old fingerprint are verified; historical current-account parity remains attributed, and no retained dispatch snapshot cures the mismatch.
-§K11 "apply to every report a factory makes about itself" | ADOPTED | Recorded as filed: INSTANCE-FAILURE for the disclosed false row/count assertions. Corrections preserve, rather than erase, their history.
-§K12 "Every project that runs the kernel files what happened" | ADOPTED | Recorded as filed: FIT for publication and feedback. This read-only ruling does not itself establish HARVESTED.
-§P:code subject-identity "includes every repository input" | REJECTED(existing rule already excludes the manifest) | Reclassified FRICTION → INSTANCE-FAILURE. K121's omitted acceptance inputs violate existing coverage requirements; reject the proposed eligibility restriction.
-§P:code acceptance-evidence "run at the exact subject identity and declared environment" | REJECTED(contract completion unestablished) | Reclassified FIT → INSTANCE-FAILURE. Reproducible bar evidence does not discharge missing digest authentication, K132's relayed seat evidence or K133's violated closing rule.
-§P:code independent-key "none authenticated the receipts BY DIGEST" | REJECTED(misclassified implementation failure) | Reclassified FRICTION → INSTANCE-FAILURE. The existing authentication requirement was unmet; reject the redundant, mechanism-specific REPLACES and repair the key's evidence access.
-§P:code resource-terminals "typed terminals, no partial green" | ADOPTED | Recorded as filed: FIT for excluded interrupted, cancelled and failed runs; no partial pass credit follows.
-§P:code delivery-target "integration branch via the project's landing path" | ADOPTED | Recorded as filed: FIT for the named target and publication mechanism, without exact-subject closure credit.
-§P:code human-gates "anything the project's register lists" | ADOPTED | Recorded as filed: FIT for the sampled tooling changes; no reserved release, tag or safety deferral is established.
-§P:code budgets "credited subjects accepted 3 and delivered 3" | REJECTED(overstated qualifying counts) | Reclassified FIT → INSTANCE-FAILURE. Retain the explicit calls, rounds, parks and uncredited landings, but correct qualifying accepted/delivered totals to zero.
-§P:code dispatch-preflight "retains its result, the inventory snapshot and digest" | ADOPTED | Recorded as filed: INSTANCE-FAILURE. K147's improved result telemetry supplies neither the required inventory snapshot/digest nor account-parity evidence.
+§K1 "A candidate is never accepted" | ADOPTED | FIT for attributed actor separation and independent review observations.
+§K2 "every remaining unmet release requirement is owner-blocked" | ADOPTED-CONDITIONAL(cloudvore owner-blocked shipping bench) | Retain FRICTION. Surface the aggregate owner dependency through the register; no kernel amendment, universal reminder cadence or automatic halt follows.
+§K3 "still writes the raw 40-hex" | ADOPTED | INSTANCE-FAILURE. Recomputing hashes in this filing does not retroactively bind acceptance receipts.
+§K4 "Positive negative check" | ADOPTED | FIT for attributed positive sentinels and recorded failing CI. The missed pre-push D validator is separately an instance failure.
+§K5 "typed terminal with zero partial credit." | ADOPTED | FIT limited to the reported resource-stop handling; this does not certify complete pre-work or exact-subject acceptance.
+§K6 "instance/pin drift failure" | ADOPTED | Retain the reported INSTANCE-FAILURE scope for stale routing pins. The sampled distinct-family keys remain positive evidence; no completed self-review is inferred.
+§K7 "single atomic push of `(M, D)`" | REJECTED(FIT classification; reclassify INSTANCE-FAILURE) | Atomic publication is retained, but pushing D as tip does not deliver the different default full-tree M identity as the accepted target state. Existing manifest conditions remain unsatisfied.
+§K8 "all in-flight branches survived durably" | ADOPTED | FIT for attributed quota survival and continued work using another family.
+§K9 "from git + bus alone" | ADOPTED | FIT for attributed durable takeover observations, without certifying missing pre-dispatch gate retention.
+§K10 "does not retain an account-bound inventory snapshot" | ADOPTED | INSTANCE-FAILURE. Planned pin upgrades do not discharge current pre-provider obligations.
+§K11 "This filing discloses 0 end-to-end" | ADOPTED | FIT scoped to candid zero-credit and defect disclosures. Header normalization remains required.
+§K12 "Revision 5 updates" | ADOPTED | FIT for verified filing presence and attributed feedback activity. This text-only ruling does not itself establish HARVESTED.
+
+§P:code subject-identity "D^{tree} != M^{tree}" | REJECTED(FRICTION classification; reclassify INSTANCE-FAILURE) | Existing identity rules decide the case. No prospective complete manifest is established, and metadata labels cannot exclude acceptance inputs. Reject the blanket M-plus-D exception.
+§P:code acceptance-evidence "finite round budget" | ADOPTED | Retain FRICTION. Adopt finite budgets and rejection-preserving closure. The five-round default loses; the additional pre-code design key remains conditional to Cloudvore’s protocol bench.
+§P:code independent-key "disjoint from EVERY producer family" | ADOPTED | Retain FRICTION. Adopt ordered eligible classes and dispatch-time checks. Mechanical merging alone does not establish production; actual contributions govern.
+§P:code resource-terminals "per-subject OpenAI content-filter stops" | ADOPTED | Retain FRICTION. Adopt per-subject classification and existing declared-substitution/park semantics; no global credential stop or partial acceptance.
+§P:code delivery-target "did not run the queue-table parser" | REJECTED(FRICTION classification; reclassify INSTANCE-FAILURE) | Existing Delivery target already requires the validators and hooks D will face before product push. Repair that implementation; no duplicate parser sentence is needed.
+§P:code human-gates "all 5 `WAITING` on the owner" | ADOPTED-CONDITIONAL(cloudvore owner-blocked shipping bench) | Retain FRICTION. Surface release-critical owner dependencies through the existing channel; this repeats K2’s mechanism and adds no independent convergence.
+§P:code budgets "zero-idle offline K6 pipelining" | ADOPTED-CONDITIONAL(cloudvore single-runner scheduling bench) | Retain FRICTION. Adopt safe ordering, pipelining and staggered dispatch locally. Required bars and receipt authentication remain mandatory; the claimed causal speedup is attributed, not independently isolated.
+§P:code claims "actual_sandbox: read-only" | ADOPTED | FIT within attributed enforced-isolation observations; watchdog polling does not alone certify every claim/audit requirement.
+§P:code dispatch-preflight "does not run `rotation-ready.py`" | ADOPTED | INSTANCE-FAILURE for missing resume, inventory and parity evidence at dispatch.
 
 ## Untested
 
-§U1 "an adjudicator never supplies the key it is adjudicating" | ROUTED(cloudvore round-closing acceptance bench) | A declared closing rule cannot waive binding invariants. K133's documents-only correction did not follow its pin-and-mutant rule; code-changing closures remain untested for credit.
-§U2 "The project decides" | ROUTED(cloudvore K137 portability bench) | Test instance configuration and another project's use. Unchanged-tool portability is not a kernel conformance requirement.
+§U1 "At least five member projects have filed" | ROUTED(cloudvore prospective exact-identity closure bench) | A pin upgrade alone cannot guarantee credit. Demonstrate pre-work binding, complete acceptance, lawful identity continuity, dispatch prerequisites and delivery; historical receipts are not automatically repaired.
 
 ## Header
 
-HEADER: revisions and subjects | REJECTED(closure overclaim) | r5/code@r10 are accurate declarations; replace the three-closure claim with the zero-credit subjects cell in the ledger (0 closed end-to-end; K132, K133 and K147 delivered packets, qualifying acceptance and exact-identity closure unestablished).
-HEADER: ADOPT | ADOPTED | "Has not recorded ADOPT" is verified by K108 READY at `ae2a44d`; this remains a separate adoption obligation.
-HEADER: posture | ROUTED(cloudvore R9 computation bench) | CARRIED is honest disclosure but not current computation. The inspected tool exits 1 for PARTIAL, contradicting the claimed exit 0; retain NO-CROSS-FAMILY-VALIDATION without denying separately evidenced subject keys.
-HEADER: providers | ROUTED(cloudvore filing-provenance bench) | The cited builders and keys support subject-level participation, including K147 telemetry. They do not establish sentinel-complete lanes reviewing this filing.
-HEADER: evidence census | REJECTED(K147 denominator incorrect) | K132 has 12/12 exact matches; K133 11/11; K147 10/11 exact plus one CRLF-reconstructible match. README is not a twelfth digest-listed evidence file.
-HEADER: health | ADOPTED | Retain UNSATISFIED/PRESSURED; the acceptance, reporting and preflight deficiencies support it.
+HEADER: profile | REJECTED(mixed declaration and implementation versions) | Normalize to code@r11 as the assessed profile; move r10 tool/brief pin drift into instance evidence. Do not retrospectively relabel subjects actually declared under r10.
+HEADER: health | REJECTED(non-grammar values and qualified assurance overclaim) | Use assurance=UNSATISFIED operability=PRESSURED for this window’s admitted failures, repeated review costs and blocked work. Milestone completion remains a separate product claim.
+HEADER: providers | REJECTED(subject/session provenance substituted for filing lanes) | Builders, subject keys and the publishing session do not establish sentinel-complete filing lanes. Record none evidenced unless filing-specific receipts are supplied.
+HEADER: posture | ADOPTED | Retain the canonical PARTIAL/NO-CROSS-FAMILY-VALIDATION line; move computation date, command and exit into prose. Computation is attributed, not rerun here.
+HEADER: subjects | ADOPTED | Retain zero qualifying closures. “creditable: yes” and the five recomputed hashes are attributed tool/output claims, not kernel acceptance certificates.

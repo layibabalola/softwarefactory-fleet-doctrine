@@ -1,47 +1,98 @@
-filing_blob: 6d82c652f4eeca3ccf1eb237657af0264e3625cf
-filing_ref:  origin/review/airmypc-kernel-2026-09-15
-spec_commit: 5d1d0d95b3b82e853cd90019a3cd3457df309304
-harvested_by: conjugal (interim kernel steward), 2026-09-17, automated harvest run 20260917T193405Z-ab7b8aef
-arbiter: gpt-6-astra (high) · consolidator: claude-fable-5 · lint: claude-opus-5 + gpt-5.6-sol · orchestrator: claude-opus-5
+filing_blob: 2b3f51d6b32d19f4329f964dd08c30deff2ea9a9
+filing_ref:  origin/review/airmypc-kernel-2026-12-07
+spec_commit: 1d7ad58fd2e94afa56b72acaf1388b1416a6f4c0
+harvested_by: conjugal (interim kernel steward), 2026-12-09, automated harvest run 20261209T204157Z-ca1c2fe5
+arbiter: gpt-6-astra (high, read-only) · consolidator: claude-fable-5 · lint: claude-opus-5-5 + gpt-6.1-sol (high, read-only) · orchestrator: claude-opus-5-5
 
-# Dispositions for airmypc's filing on specs/fleet-factory-kernel.md r4 (now r5), profiles/code.md r4 (now r5) and profiles/hardware-in-loop.md r2 (declared, not exercised)
+# Dispositions for airmypc's filing of 2026-12-07 (window 2026-12-01T00:00Z .. 2026-12-07T23:59Z; declared kernel r5 / code@r11), adjudicated against specs/fleet-factory-kernel.md r5 (unchanged), profiles/code.md r11 (amended to r12 by this harvest)
 
-19 lines: 17 clause and profile findings (12 ADOPTED · 1 ADOPTED-CONDITIONAL · 4 REJECTED · 0 ROUTED) and 2 Untested
-(2 ROUTED), plus 2 HEADER lines. Filing verdicts (INSTANCE-FAILURE excluded per kernel §5): 8 FIT · 2 FRICTION · 0 BREAK
-· 0 N/A · 2 UNEXERCISED; separately 5 INSTANCE-FAILURE (K3, K5, K9, K11, P:code claims).
+**Supersedes this file's ruling on blob `6d82c652f4eeca3ccf1eb237657af0264e3625cf`** (run 20260917T193405Z-ab7b8aef,
+spec commit `5d1d0d95`; dispositions commit `8e2144b1`, 2026-09-17), which stands in bus history at that dispositions
+commit. None of its 19 `§` dispositions or its 2 `HEADER:` lines is withdrawn, and every route it left open stays
+open: this ruling supersedes that ruling's blob coverage, not its unresolved conditions or routes. There is no
+intermediate unharvested copy; `airmypc-dogfood-20260918` is a separate, HARVESTED filing with its own dispositions
+file, which this ruling does not touch. The filing declares kernel r5 / code@r11, the texts current when it was filed
+and the texts it is assessed against.
 
-Rule: kernel §5, not the owner-bench rule. This filing changed no text. Its two FRICTION lines are `code`-only, so
-neither could amend the kernel, and neither established a missing rule in the profile either — K6 asks for an exception
-the kernel cannot grant, and P:code stress-on-the-kernel describes an instance violating a brief rather than a rule the
-profile lacks. **What it did contribute is a re-measurement that corrected its own earlier accusation**, which is the
-behaviour §AD1 was routed for. This filing's window opened 2026-09-14T22:04:43Z, after the kernel first existed
-(2026-09-14T20:49:38Z) by 1 h 15 m. The hardware-in-loop line was declared and not exercised, so
-`profiles/hardware-in-loop.md` is unchanged at r2. Line format:
-`§<id> "<anchor>" | <DISPOSITION> | <what changed, or why not>`.
+Bus-side facts were VERIFIED by the arbiter: bus HEAD `dbfc9fc53dea048c9230d9df0aede101f1ca1865`; this filing's blob
+equal to the blob on its review ref; the predecessor copy matching the prior dispositions' blob binding;
+`f3a56ea6229d0d8b0fd7410f5a564686960c4092` an ancestor of HEAD, with its commit stat, README diff and implementation
+diff confirming configurable product-bar assembly names and case-insensitive membership matching; and the ledger
+baseline (38 rows; FIT 211 · FRICTION 87 · BREAK 5 · N/A 0 · UNEXERCISED 125), which the arbiter reduced independently
+from `HARVESTS.md` because Python was unavailable to it, so it claims no successful `kernel-e2e.py` run. AirMyPC
+repository measurements, receipts, execution and delivery claims are ATTRIBUTED, not independently reproduced, and are
+adjudicated as attributed evidence. Installation, configuration and successful use of the `f3a56ea6` tooling in the
+filer's repository are unverified.
+
+21 `§` lines: 12 clause findings (11 ADOPTED · 0 ADOPTED-CONDITIONAL · 1 REJECTED · 0 ROUTED), 6 profile findings (5
+ADOPTED · 0 ADOPTED-CONDITIONAL · 1 REJECTED · 0 ROUTED) and 3 Untested readings (0 ADOPTED · 0 ADOPTED-CONDITIONAL ·
+0 REJECTED · 3 ROUTED) — 16 ADOPTED · 0 ADOPTED-CONDITIONAL · 2 REJECTED · 3 ROUTED in all — plus 3 `HEADER:` lines (1
+ADOPTED · 0 ADOPTED-CONDITIONAL · 1 REJECTED · 1 ROUTED). Verdict census as filed (INSTANCE-FAILURE excluded per
+kernel §5): **FIT 8 · FRICTION 6 · BREAK 0 · N/A 0 · UNEXERCISED 1; separately INSTANCE-FAILURE 3.** As ruled: **FIT 7
+· FRICTION 5 · BREAK 0 · N/A 0 · UNEXERCISED 1; separately INSTANCE-FAILURE 5.** Clauses as ruled: 7 FIT (K1, K2, K4,
+K6, K7, K9, K11) · 0 FRICTION · 0 BREAK · 0 N/A · 1 UNEXERCISED (K8) · 4 INSTANCE-FAILURE (K3, K5, K10, K12). Profile
+as ruled: 0 FIT · 5 FRICTION (acceptance-evidence, independent-key, resource-terminals, delivery-target, budgets) · 0
+BREAK · 0 N/A · 0 UNEXERCISED · 1 INSTANCE-FAILURE (subject-identity). Two reclassifications by this ruling: K5
+FRICTION → INSTANCE-FAILURE (the work lacked pre-work declarations; existing K5 permits prospective standing
+declarations, not retroactive receipt binding) and `P:code subject-identity` FIT → INSTANCE-FAILURE (changed-diff
+binding does not establish the default aggregate tree identity or a complete predeclared input manifest; the useful
+non-transfer check is preserved without profile conformance credit). "ADOPTED" on a FIT, UNEXERCISED or
+INSTANCE-FAILURE line records the stated evidence scope; it does not certify complete conformance. Repeated
+instance-map and subject-table observations are answered with their corresponding findings and are not counted again.
+Untested readings and headers are outside the census.
+
+Rule: kernel §5, not the owner-bench rule. **What changed: the kernel is unchanged at r5, 2,867 words (cap 3,500);
+`code.md` moves r11 → r12 in this harvest, changing only the revision marker and four cells — Acceptance evidence
+(K5), Independent key (K6), Resource terminals (K5) and Budgets — for 1,227 → 1,356 words.** The §5 reason: all six
+filings of this harvest run one profile, `code`, so their convergent FRICTION is code-profile FRICTION and amends the
+profile; no qualifying BREAK and no two-profile FRICTION establishes a kernel amendment. INSTANCE-FAILURE lines count
+toward health, never toward conformance or a text change, and UNEXERCISED lines are not evidence about their clause.
+This filing contributed to three of the four cells. Its `P:code acceptance-evidence` FRICTION (synthetic test-adequacy
+escapes), with agent-bridge and corroborated by adobe-ingester, supplies the reachable-domain and binding-invariant
+distinction in Acceptance evidence; its `P:code independent-key` FRICTION joins the convergent finite-budget wording
+there; its `P:code resource-terminals` FRICTION (wall-clock cooldowns) supplies, with agent-bridge, the
+test-fixture-only sentence in Resource terminals; its `P:code budgets` FRICTION is part of the convergent
+delivery-share finding (Budgets). The one-round design cap, the park-to-land ratio and the seven-day trigger stay
+AirMyPC-conditional. Its `P:code delivery-target` FRICTION is historical: bus commit `f3a56ea6` remedies the named
+assembly-name defect, so no Delivery target edit follows, and local pinning and receipt success remain untested. The
+K5 line, now INSTANCE-FAILURE, cannot supply a text-change basis.
+
+Criterion 1: closed end-to-end subjects credited from this filing: 0. Why: changed-diff evidence does not establish
+the required subject identity, and pre-work declarations and inventory evidence are missing. The 49 reported commits
+remain real activity. Unresolved BREAKs: 0 submitted or established.
+
+Line format: `§<id> "<anchor>" | <DISPOSITION> | <reason>`. Anchors are verbatim quotes of the filing.
 
 ## Findings
 
-§K1 "A candidate is never accepted on evidence whose only author is its producer" | ADOPTED | FIT recorded. S3's producer was a Claude Opus 5 session and the acceptance evidence is Codex gpt-5.6-sol verdicts across four rounds; the same-family adjudication panels were correctly not counted as the key. Qualified by the header defect below: the last key round preceded further applied edits, so this supports role separation, not acceptance of the final bytes.
-§K2 "A register entry beats a memory note, a charter or a handoff." | ADOPTED | FIT recorded. LANE_MODEL §5.1 is the register, the unratified-hook removal is a decision taken without asking because the register allowed it, and the one owner item is reserved by an owner rule rather than guessed. That is the observable, met.
-§K3 "One claimant holds a subject at a time, under a lease that expires." | ADOPTED | Recorded as INSTANCE-FAILURE. An adjudication agent briefed never to touch the canonical checkout ran `git checkout HEAD --`, a merge and a merge --abort in it, deleting an ignored MANIFEST later restored byte-exact. §4 excludes INSTANCE-FAILURE from text change. Note for the filer: the kernel's K3 changed this round on dng-auto-processor's BREAK — it no longer mandates an expiring lease, but it does now require that a claim's staleness be decidable **and releasable** by an observer other than the claimant, which this instance has in neither form.
-§K4 "Never exit code, output size or silence." | ADOPTED | FIT recorded, and it is the strongest line in the filing. A Haiku probe reporting rc=1 on both refs was refused and re-measured with each ref's own script (rc 0, rc 0), and a claim that settings.json was already nested was refused against the file. Refusing an agent report and re-measuring is exactly K4's negative case.
-§K5 "Before work starts, a subject declares its profile and profile version." | ADOPTED | Recorded as INSTANCE-FAILURE, on the filing's own admission that S3 recorded no profile line before work and this filing is the first declaration. No retrospective credit; consistent with the 2026-09-15 disposition of this project's §K5 and with every other filing in this corpus.
-§K6 "a key from an independence class other than the producer's." | REJECTED(unsupported kernel exception) | The measured half is credited: an OpenAI key on Anthropic production found 8 required edits across 4 rounds, including a false landing-packet claim and a register row that widened autonomy over owner-only surfaces. The proposed replacement is refused. It would write a same-family carve-out into K6 on one profile's FRICTION, which §5 does not permit, and the kernel does not need it: K6 already says "A profile may require more keys; it may not require fewer", so an instance admitting a same-family panel for ordinary landings is an instance defect — which this project's own 2026-09-15 disposition already called it — not a kernel conflict. Reconciling RULINGS 2026-09-08 with K6 is an owner question, raised through the register, not a kernel amendment.
-§K7 "Acceptance and delivery are separate states." | ADOPTED | FIT recorded. S3 accepted and not delivered, detected by `git cherry host/master 654d100` showing 25 `+` commits. The parked dedicated detector (6/6 fixture assertions, mutation-caught) is noted and not credited: parked is not running.
-§K8 "Running out of quota means rotating or parking the work that needs inference" | REJECTED(unexercised) | No quota event in the window; the filing says so and gives PROOF: n/a.
-§K9 "resumes from the project's tree and the bus alone." | ADOPTED | Recorded as INSTANCE-FAILURE, and this line **discharges §AD1**, which the 2026-09-15 harvest routed. The re-measurement per ref (host/master rc 0, origin/master rc 1, local master rc 1, candidate rc 0, canonical rc 1) both establishes the real defect — the brief imports its queue module from `$PSScriptRoot`, so one tree's script against another tree's root mixes module versions — and withdraws the earlier "hard-codes" accusation about the root. The route is closed; the defect is the instance's.
-§K10 "Provider and model inventory is machine-scoped and probe-derived" | ADOPTED | FIT recorded, narrowly. An ALIGNED drift gate at the opening prompt and dispatch through the launcher a prior probe validated is what is evidenced. It is not evidence of a complete account-bound inventory snapshot, and none is inferred here.
-§K11 "R1–R5, R7, R8 and R9 apply to every report" | ADOPTED | Recorded as INSTANCE-FAILURE. The "hard-codes" correction, a ledger line claiming a filing before it existed, and a commit message asserting a merge before it existed are three false claims; two were caught by the key before commit and one is corrected here by append. Correction on the record is what K11 requires; the failures still count toward health.
-§K12 "Every project that runs the kernel files what happened" | ADOPTED | FIT recorded. The filing exists on review/airmypc-kernel-2026-09-15 and is harvested here, bound to blob 6d82c652. Publication is the observable's first half only; end-to-end conformance is not established by it.
-§P:code subject-identity "git tree OID of the candidate commit as it will be delivered" | ADOPTED-CONDITIONAL(airmypc final-tree-key bench) | The principle is FIT and correctly applied: the r1–r3 keys on e6df5be were not transferred because composing the peer stack changed the tree, so a fresh key ran on the composed tree. The condition is that the fresh key itself returned CONCUR-WITH-CHANGES and both edits were then applied before 654d100, so no key has run on the exact delivered tree. Adopted for the non-transfer rule; conditional on a key bound to the final identity.
-§P:code independent-key "a verifier from another model family (R3)" | ADOPTED | FIT recorded. Four gpt-5.6-sol rounds, each LANE-COMPLETE. Sentinel-complete rounds establish the key class; see the conditional above for which tree they bind to.
-§P:code claims "leases name the subject, owner, expiry and owned processes" | ADOPTED | Recorded as INSTANCE-FAILURE. No lease covered the mutating subagent. The profile row already requires the subject, owner, expiry and owned processes, and separately already treats a mutable checkout another project executes from as a claimed subject; nothing is missing from the text.
-§P:code delivery-target "integration branch via the project's landing path" | REJECTED(unexercised) | S3 was not delivered; the filing gives PROOF: n/a.
-§P:code stress-on-the-kernel "shared-checkout index races, worktree-scoped locks" | REJECTED(instance failure) | The event is real and costly (~40 min of byte-exact restoration) and it is retained in the K3 and P:code claims lines. The replacement is refused: "a brief is not isolation" is true and is already implied by the row's existing content, and an agent violating a read-only brief does not establish a missing profile rule — it establishes that briefs are not enforcement. The filing's own PROOF concedes the point needs "a measured sample" that does not exist. Re-file with the sample, or with the isolation mechanism that replaces the brief.
-§Untested-1 "Whether the astra arbiter's sentinel omission recurs" | ROUTED(Conjugal Astra-sentinel bench) | Routed to Conjugal per §U2, as filed. No AirMyPC run this window and no new reproduction. Noted for the record: the Astra seat in this harvest run returned its sentinel.
-§Untested-2 "K8 at a real quota event; hardware-in-loop acceptance" | ROUTED(airmypc quota and attended-hardware benches) | Two separate benches, neither exercised. The hardware-in-loop half is why `profiles/hardware-in-loop.md` is unchanged at r2 by this filing: a declared profile is not an exercised one.
+§K1 "A candidate is never accepted" | ADOPTED | FIT for attributed non-author acceptance evidence.
+§K2 "Each project keeps one register" | ADOPTED | FIT for sampled autonomous decisions and respected owner boundaries.
+§K3 "still lacks an automated K3 tree-OID subject record" | ADOPTED | INSTANCE-FAILURE for missing required identity/claim evidence. Automation itself is not mandatory.
+§K4 "Work is complete only on positive evidence" | ADOPTED | FIT for refusing unsupported assertions and recording the hardware result as inconclusive.
+§K5 "zero kernel e2e credit" | REJECTED(FRICTION classification; reclassify INSTANCE-FAILURE) | Work lacked pre-work declarations. Existing K5 permits prospective standing declarations, not retroactive receipt binding. Assembly parameterization is now fixed on the bus.
+§K6 "none bypassed cross-family review on code." | ADOPTED | FIT for attributed independent-family review, not complete exact-subject acceptance.
+§K7 "accepted-but-undelivered work" | ADOPTED | FIT for reported delivery separation and remote reconciliation; exact-subject deficiencies remain.
+§K8 "No provider quota exhaustion event occurred" | ADOPTED | UNEXERCISED; no quota-behavior inference follows.
+§K9 "resumed across rotated sessions" | ADOPTED | FIT for attributed session continuity only; independently recoverable inputs and gate output remain necessary for broader conformance.
+§K10 "did not refresh a machine-scoped `probed_under` inventory snapshot" | ADOPTED | INSTANCE-FAILURE for inventory evidence. R19 tier posture is a separate instance-authority issue.
+§K11 "honestly recorded every FAIL, NO-GO, park" | ADOPTED | FIT within those attributed reporting observations; the health/header defects below remain.
+§K12 "missing weekly candidate cadence" | ADOPTED | INSTANCE-FAILURE retained. The prior September dogfood filing remains historical evidence; this ruling does not erase it.
+
+§P:code subject-identity "changed paths, modes, blob OIDs, and base commit" | REJECTED(FIT classification; reclassify INSTANCE-FAILURE) | Changed-diff binding does not establish the default aggregate tree identity or a complete predeclared input manifest. Preserve the useful non-transfer check without profile conformance credit.
+§P:code acceptance-evidence "synthetic test-adequacy escapes" | ADOPTED | Retain FRICTION. Adopt reachable-domain and binding-invariant distinctions; required checks and independent acceptance remain necessary.
+§P:code independent-key "a one-round design cap" | ADOPTED | Retain FRICTION; adopt finite declared budgets. The one-round cap is AirMyPC-conditional, and applicable R19 tier enforcement remains instance-owned.
+§P:code resource-terminals "arbitrary multi-day wall-clock cooldowns" | ADOPTED | Retain FRICTION. Test-only findings alone do not justify cooldowns; genuine resource or owner-resume conditions remain binding.
+§P:code delivery-target "hardcodes Cloudvore's" | ADOPTED | Retain historical FRICTION. f3a56ea6 remedies the named bus defect; local pinning and receipt success remain untested. No Delivery target edit follows.
+§P:code budgets "a rolling park-to-land ratio" | ADOPTED | Retain FRICTION. Adopt shared delivery-share reporting; the park-to-land ratio and seven-day trigger are conditional to AirMyPC, not universal requirements.
+
+## Untested
+
+§Untested-1 "H02 owner-attended hardware sitting" | ROUTED(airmypc hardware-in-loop release bench) | Remains unexercised; preserve H02 and R03 owner gates.
+§Untested-2 "under real provider quota exhaustion" | ROUTED(airmypc quota bench) | Exercise an actual quota event and retain continuation/park evidence.
+§Untested-3 "case-sensitivity defect" | ROUTED(bus membership-tool regression bench) | The fix is verified in f3a56ea6. This route concerns regression verification; the stale allegation does not justify another text change.
 
 ## Header
 
-HEADER: `posture:` is not in R9's computed form (`harvest-status.py` flag POSTURE-NOT-R9-COMPUTED). The line is candid — "not produced by the R9 tool" admits it outright — and the `providers: claude, codex` line is supported by the body's receipts, so the findings are harvested on what the provenance supports. Run the R9 tool for the next filing.
-HEADER: `subjects:` overclaims the acceptance. It reads "S3 Haiku-era range rulings (AirMyPC, accepted by a cross-family key on the delivered tree, not delivered)", but the body records the final round as "CONCUR-WITH-CHANGES, both edits applied before 654d100" — a review followed by further edits does not establish a key on the final bytes, and "the delivered tree" is misleading for a subject the same line says was not delivered. Harvested as: accepted subject to a final-identity qualification, which is why P:code subject-identity is ADOPTED-CONDITIONAL and why the ledger row for this filing says the same. The verdict counts and the 0 end-to-end figure are unaffected.
+HEADER: health | REJECTED(assurance overclaim) | Use assurance=UNSATISFIED operability=PRESSURED. Admitted identity, inventory and declaration failures contradict SATISFIED; zero completions alone would not.
+HEADER: providers | ROUTED(airmypc filing-provenance bench) | Subject review families do not establish sentinel-complete filing lanes. Supply filing receipts or record none evidenced.
+HEADER: posture | ADOPTED | Retain attributed zero-role PARTIAL/NO-CROSS-FAMILY-VALIDATION; it does not establish filing cross-family validation.

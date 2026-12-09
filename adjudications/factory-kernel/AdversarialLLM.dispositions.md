@@ -1,107 +1,96 @@
-filing_blob: 16259d89df03ad4effc8ea00c2b678b9319d9713
-filing_ref:  origin/review/AdversarialLLM-kernel-2026-10-13
-spec_commit: 9b26e44f30056c3c1d052f6b5859f9a5b2a86665
-harvested_by: conjugal (interim kernel steward), 2026-10-17, automated harvest run 20261017T103430Z-1407b1ae
-arbiter: gpt-6-astra (high, read-only) · consolidator: claude-fable-5 · lint: claude-opus-5-5 (Agent alias `opus`) + gpt-5.6-sol (high, read-only) · orchestrator: claude-opus-5-5
+filing_blob: 44f2ee4dba5a214ba95474d255b32533e2f9851c
+filing_ref:  origin/review/AdversarialLLM-kernel-2026-12-07
+spec_commit: 1d7ad58fd2e94afa56b72acaf1388b1416a6f4c0
+harvested_by: conjugal (interim kernel steward), 2026-12-09, automated harvest run 20261209T204157Z-ca1c2fe5
+arbiter: gpt-6-astra (high, read-only) · consolidator: claude-fable-5 · lint: claude-opus-5-5 + gpt-6.1-sol (high, read-only) · orchestrator: claude-opus-5-5
 
-# Dispositions for AdversarialLLM's third kernel filing, on specs/fleet-factory-kernel.md r5 (unchanged) and profiles/code.md r11 (unchanged; subject declared r10)
+# Dispositions for AdversarialLLM's fourth kernel dogfood filing (2026-12-07; window 2026-10-13T21:16:23Z .. 2026-12-08T02:58:00Z; declared kernel r5 / code@r11), adjudicated against specs/fleet-factory-kernel.md r5 (unchanged), profiles/code.md r11 (amended to r12 by this harvest)
 
-**Supersedes this file's ruling on blob `81dbaec38fb3be660ebc0cc52756f083f8a44965`** (run 20261006T020410Z-3d07a159,
-spec commit `1aa182956ab3661bbf03028db0d6b2b7171c2df1`), which stands in bus history at commit
-`61b4698760c64b8ea603d4847b33ce328d15a27f`. **Nothing is withdrawn**: all 67 `§` dispositions and 9 `HEADER:` rulings
-of that ruling survive unwithdrawn, including their conditions, rejections, routes and the first-filing (blob
-`95932dc1`) rulings they preserved; this ruling supersedes blob coverage only and awards no duplicate historical
-evidence credit. The filing was inspected at bus base `9b26e44f30056c3c1d052f6b5859f9a5b2a86665`; the supplied copy's
-hash and the review-ref blob match. VERIFIED population before this run: 10 filings, open=2 (AdversarialLLM STALE,
-conjugal STALE); this ruling covers only AdversarialLLM, and conjugal — the steward's own filing — remains outside
-this run (kernel §5). Bus-side facts — the bus snapshot `8e1321b` and the eight card commits resolving there, `f0e1e9f`, `cos-feedback/adversarialllm/*`,
-TRAPS 27901-27908, R12.3, the prior ledger row and its 67 disposition lines — were VERIFIED directly by the arbiter.
-AdversarialLLM repository contents, receipts, PR records, owner records, model-execution and delivery facts are
-attributed evidence, UNVERIFIED from the bus (that repository is not reachable on this machine), and are adjudicated
-as attributed evidence, not as independently reproduced measurements.
+**Supersedes this file's ruling on blob `16259d89df03ad4effc8ea00c2b678b9319d9713`** (run 20261017T103430Z-1407b1ae,
+spec commit `9b26e44f`; dispositions commit `baed3ea2`, 2026-10-17), which stands in bus history at that dispositions
+commit. None of its 23 `§` dispositions or its 10 `HEADER:` lines is withdrawn, and every route it left open stays
+open: this ruling supersedes that ruling's blob coverage, not its unresolved conditions or routes. One intermediate
+copy was never harvested and has no dispositions file: blob `9d2f5c26`, an earlier copy on the same 2026-12-07 ref,
+listed in the `HARVESTS.md` routing note of 2026-12-08. Answering this blob does not mark `9d2f5c26` HARVESTED on its
+own. The filing declares kernel r5 / code@r11, the texts current when it was filed and the texts it is assessed
+against.
 
-23 `§` lines: 13 subject lines (11 ADOPTED · 1 ADOPTED-CONDITIONAL · 0 REJECTED · 1 ROUTED), 9 card dispositions (6
-ADOPTED · 0 ADOPTED-CONDITIONAL · 1 REJECTED · 2 ROUTED) and 1 standing-fold line (1 ADOPTED) — 18 ADOPTED · 1
-ADOPTED-CONDITIONAL · 1 REJECTED · 3 ROUTED in all — plus 10 `HEADER:` lines. Verdict census as ruled
-(INSTANCE-FAILURE excluded per kernel §5): **FIT 0 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 0; separately
-INSTANCE-FAILURE 1** (K5, ruled by the arbiter for this window and counted once toward health; 0 INSTANCE-FAILURE
-lines submitted). **Reclassifications from the submitted census: none possible** — the filing submits no `K<n> |` and
-no `P:code` verdict lines, so there is no submitted census; missing lines are not UNEXERCISED verdicts, the nine card
-ADOPT/DISTINGUISH/N-A stances are not kernel census entries (a card N-A is not a kernel N/A), and the narrative
-findings manufacture no clause or profile census rows. Historical failures ruled on the first and second filings are
-preserved without recounting them here.
+Bus-side facts were VERIFIED by the arbiter: bus HEAD `dbfc9fc53dea048c9230d9df0aede101f1ca1865`; this filing's blob
+equal to the blob on its review ref; the predecessor copy matching the prior dispositions' blob binding;
+`f3a56ea6229d0d8b0fd7410f5a564686960c4092` an ancestor of HEAD, with its commit stat, README diff and implementation
+diff confirming configurable product-bar assembly names and case-insensitive membership matching; and the ledger
+baseline (38 rows; FIT 211 · FRICTION 87 · BREAK 5 · N/A 0 · UNEXERCISED 125), which the arbiter reduced independently
+from `HARVESTS.md` because Python was unavailable to it, so it claims no successful `kernel-e2e.py` run.
+AdversarialLLM repository measurements, receipts, execution and delivery claims are ATTRIBUTED, not independently
+reproduced, and are adjudicated as attributed evidence. Installation, configuration and successful use of the
+`f3a56ea6` tooling in the filer's repository are unverified.
 
-Rule: kernel §5, not the owner-bench rule. **This round changes no kernel text and no `code.md` text.** The arbiter's
-reason: this filing establishes neither a concrete BREAK nor cross-profile FRICTION on its evidence; the K7 squash
-question is decided by existing text (agent-bridge §W8-a/§Request already rejected a mandatory fast-forward rule,
-and the §Request two-parent predicate is sufficient for its merge form, not a universal ancestry requirement), so no
-spec amendment follows; the K5 timing and the header defects are instance and filing-shape findings, which supply no
-amendment basis. Kernel unchanged at r5, 2,867 of 3,500 words (`6821c4c3`); `code.md` unchanged at r11 (`a31b27a7`).
-The subject is graded against its declared `code@r10`, with the VERIFIED r10/r11 difference disclosed and a
-corrected-shape re-filing against `code@r11` owed. Closed end-to-end subjects for §5 criterion 1 from this filing: 0 —
-SLICE-1E-R and its replacement SLICE-1E-R2 (#264 closed, #268 squash `136e8bec`) are one examined work lineage whose
-K5 declaration (PR body 2026-10-11T19:07:12Z) followed both the package commit (18:55:55Z) and the implementation
-start (18:46:46Z), all ATTRIBUTED/UNVERIFIED; neither the replacement row nor the squash message cures that timing.
-Unresolved BREAKs: 0.
+26 `§` lines: 12 clause findings (12 ADOPTED · 0 ADOPTED-CONDITIONAL · 0 REJECTED · 0 ROUTED), 11 profile findings (10
+ADOPTED · 1 ADOPTED-CONDITIONAL · 0 REJECTED · 0 ROUTED) and 3 Untested readings (0 ADOPTED · 0 ADOPTED-CONDITIONAL ·
+0 REJECTED · 3 ROUTED) — 22 ADOPTED · 1 ADOPTED-CONDITIONAL · 0 REJECTED · 3 ROUTED in all — plus 1 `HEADER:` line (1
+ADOPTED · 0 ADOPTED-CONDITIONAL · 0 REJECTED · 0 ROUTED). Verdict census as filed (INSTANCE-FAILURE excluded per
+kernel §5): **FIT 16 · FRICTION 2 · BREAK 0 · N/A 0 · UNEXERCISED 0; separately INSTANCE-FAILURE 5.** As ruled: **FIT
+16 · FRICTION 2 · BREAK 0 · N/A 0 · UNEXERCISED 0; separately INSTANCE-FAILURE 5.** Clauses as ruled: 8 FIT (K1, K2,
+K3, K6, K7, K8, K9, K11) · 0 FRICTION · 0 BREAK · 0 N/A · 0 UNEXERCISED · 4 INSTANCE-FAILURE (K4, K5, K10, K12).
+Profile as ruled: 8 FIT (subject-identity, artifact-store, determinism-class, acceptance-evidence, independent-key,
+resource-terminals, human-gates, claims) · 2 FRICTION (delivery-target, budgets) · 0 BREAK · 0 N/A · 0 UNEXERCISED · 1
+INSTANCE-FAILURE (dispatch-preflight). No reclassification by this ruling: the census as filed and as ruled is
+identical. "ADOPTED" on a FIT, UNEXERCISED or INSTANCE-FAILURE line records the stated evidence scope; it does not
+certify complete conformance. Repeated instance-map and subject-table observations are answered with their
+corresponding findings and are not counted again. Untested readings and headers are outside the census.
 
-Divergences recorded by the arbiter: (1) **K5** — FIT or UNEXERCISED loses to INSTANCE-FAILURE: real work started
-before the declaration although timely declaration was possible, and replacement packaging cannot retroactively
-satisfy "Before work starts". (2) **Squash identity** — automatic rejection of a tree-equal squash loses to the
-profile's content identity (commit identity and delivered subject identity differ); conversely, automatic delivery
-credit from tree equality loses to the requirement for a retained target-delivery witness. (3) **agent-bridge
-two-parent predicate** — treating it as either satisfied by this squash or universally mandatory loses to its
-expressly sufficient, case-specific scope; the squash needs its own delivery witness. (4) **F-01** — treating APPROVE
-as disposing of every SHOULD loses to the bound acceptance contract: severity labels cannot waive binding
-requirements, and out-of-contract findings require follow-ups. (5) **Review floor** — Adobe's Opus floor, or a new
-kernel-steward floor, loses to R12.3's board-local declared floor. (6) **topbuilder hook** — treating a user-level
-hook as irrelevant because it is outside the repository loses to runtime applicability: machine tooling can affect
-that board. (7) **Profile revision** — retroactive `code@r11` grading loses to the subject's declared `code@r10`
-contract. (8) **Census** — counting card stances, prose observables or missing lines as submitted verdicts loses to
-the actual filing census: there are no `K<n> |` or `P:code` verdict lines.
+Rule: kernel §5, not the owner-bench rule. **What changed: the kernel is unchanged at r5, 2,867 words (cap 3,500);
+`code.md` moves r11 → r12 in this harvest, changing only the revision marker and four cells — Acceptance evidence
+(K5), Independent key (K6), Resource terminals (K5) and Budgets — for 1,227 → 1,356 words.** The §5 reason: all six
+filings of this harvest run one profile, `code`, so their convergent FRICTION is code-profile FRICTION and amends the
+profile; no qualifying BREAK and no two-profile FRICTION establishes a kernel amendment. INSTANCE-FAILURE lines count
+toward health, never toward conformance or a text change, and UNEXERCISED lines are not evidence about their clause.
+This filing contributed to one of the four cells: its `P:code budgets` FRICTION (bookkeeping and queue-only landings
+against product landings) is part of the convergent delivery-share finding with adobe-ingester, agent-bridge and
+airmypc that adds the user-facing delivery-share sentence to Budgets. Its `P:code delivery-target` FRICTION is
+singular: verdict-publication readback is adopted conditionally for its publication bench and changes no text. It did
+not contribute to the Acceptance evidence, Independent key or Resource terminals changes, which rest on the other five
+filings.
+
+Criterion 1: closed end-to-end subjects credited from this filing: 0. Why: the merged subjects lacked pre-work
+declarations, and the prospectively declared R-LIVE-PINS subject is not delivered. The 214 reported merges remain real
+activity. Unresolved BREAKs: 0 submitted or established.
 
 Line format: `§<id> "<anchor>" | <DISPOSITION> | <reason>`. Anchors are verbatim quotes of the filing.
 
-## Subject
+## Findings
 
-§Identity "queue row order 444" | ADOPTED | Record SLICE-1E-R and its named replacement as one attributed work lineage, not two qualifying subjects. Queue identity, ownership and product scope are ATTRIBUTED/UNVERIFIED.
-§Delivery-R2 "bounded, materially corrected single-commit replacement" | ADOPTED | Record the attributed closure of #264 and replacement through #268; inherited product bytes do not inherently disqualify a genuinely new, prospectively declared successor. The patch-id assertion is ATTRIBUTED/UNVERIFIED and corroborates patch equivalence, not complete subject identity or transferred acceptance.
-§Queue-state "Queue state" | ADOPTED | Record the reported SUPERSEDED_DELIVERED derivation as an instance mechanism, ATTRIBUTED/UNVERIFIED. The filing expressly lacks the PR-body read needed to establish its named row-binding premise; the squash message alone does not independently verify that premise.
-§K5 "The declaration followed the first implementation bytes." | ADOPTED | Rule K5 INSTANCE-FAILURE on the ATTRIBUTED/UNVERIFIED chronology: the 19:07:12Z declaration followed both the 18:55:55Z package commit and the 18:46:46Z implementation start. Neither a replacement row nor later inclusion in the squash message cures that failure, so SLICE-1E-R/R2 contributes zero qualifying closed end-to-end subjects.
-§K1 "K1, separate implementer." | ADOPTED | Record the ATTRIBUTED/UNVERIFIED producer and acceptance provenance, including the independent Codex review addressed below. Same-family Claude production and merge authorship neither proves actor identity nor by itself violates role separation; the omitted a6 receipt cannot be credited as head authorship without evidence.
-§K6 "The independent key is the Codex leg." | ADOPTED | On the ATTRIBUTED/UNVERIFIED receipt account, the completed Codex approval bound to `3a1ac9c6` supplies K6’s distinct-class observable against Claude production; the Claude approval is corroboration, not the independent key. This narrow answer supplies neither end-to-end credit nor proof of all code-profile requirements, including static-key authentication of required execution receipts, inventory and account parity.
-§F-01 "That finding is open on master." | ROUTED(AdversarialLLM bound-contract and F-01 follow-up bench) | The open SHOULD and both APPROVEs are ATTRIBUTED/UNVERIFIED; an open SHOULD is compatible with acceptance only if the bound contract permits acceptance and no binding invariant is breached. If out of contract, it must open a follow-up; if it violates the contract or an invariant, APPROVE does not waive it, and this filing supplies neither a follow-up nor enough contract evidence to decide that classification.
-§Gate "Local gate" | ADOPTED | Record the ATTRIBUTED/UNVERIFIED timeout as a resource terminal with zero partial credit, and the later GREEN and three successful checks as separate head-bound evidence. The later success does not convert the earlier timeout into a pass or establish complete acceptance by itself.
-§K7 "Its parent is" | ADOPTED-CONDITIONAL(AdversarialLLM squash-landing witness bench) | A squash with parent equal to the reviewed base and full tree equal to the keyed tree is compatible with code@r10 identity despite lacking the keyed candidate as a parent; agent-bridge §Request’s two-parent predicate is sufficient for its merge form, not a universal ancestry requirement. Delivery credit additionally requires retained evidence linking the accepted identity to the authorized squash and witnessing that squash actually becoming the integration target’s tip; equality, containment and a terminal label alone are insufficient, and the asserted local receipts remain ATTRIBUTED/UNVERIFIED. VERIFIED bus `pr-268.md` names the reviewed head and a prospective merge-when-ci-green verdict, not the completed landing; no spec amendment follows.
-§Honest-1 "is not a master tip." | ADOPTED | Preserve the ATTRIBUTED/UNVERIFIED distinction between keyed commit and landed squash. It neither automatically defeats tree-identity delivery nor proves delivery; §K7 controls.
-§Honest-2 "The subject declared profile" | ADOPTED | Assess the subject under its ATTRIBUTED/UNVERIFIED code@r10 declaration, with the K5 timing failure retained. VERIFIED bus history shows r11 at `8e1321b`; its identity clarification does not justify silently substituting r11 for the declared revision.
-§Honest-3 "This filing claims no K5 credit" | ADOPTED | Zero K5 credit is correct on the ATTRIBUTED/UNVERIFIED chronology, and the repeated disclosure adds no second failure count. The open F-01 remains routed under §F-01.
-§Honest-4 "This is one filed subject and it is not counted." | ADOPTED | Record one examined lineage and zero qualifying completions on ATTRIBUTED/UNVERIFIED local evidence. This filing neither re-grades nor cures the earlier instance findings globally.
+§K1 "Producer, verifier, adjudicator and owner are distinct roles." | ADOPTED | FIT for attributed role separation. K1 does not independently prohibit mechanical landing by the author after valid independent acceptance.
+§K2 "Everything unlisted is autonomous." | ADOPTED | FIT for the named register and sampled autonomous decisions; reserved actions remain reserved.
+§K3 "A subject's identity is a content digest" | ADOPTED | FIT limited to attributed tree binding and recoverable mutex ownership. Tree OIDs and commit SHAs alone do not certify the profile’s outer SHA-256 identity.
+§K4 "Work is complete only on positive evidence" | ADOPTED | INSTANCE-FAILURE for interpreting empty API content as an empty queue. The reported repair does not erase the 17-day failure interval.
+§K5 "Before work starts, a subject declares its profile" | ADOPTED | INSTANCE-FAILURE for undeclared merged subjects. The prospective R-LIVE-PINS declaration supplies timing evidence only; its delivery remains pending.
+§K6 "Every acceptance includes a key" | ADOPTED | FIT for attributed cross-family keys. The two-family registry restriction is instance-local.
+§K7 "Acceptance and delivery are separate states." | ADOPTED | FIT for reservation and remote reconciliation observations, without qualifying acceptance credit.
+§K8 "Work that needs no inference continues." | ADOPTED | FIT for continued unaffected work and parked Claude-dependent work during the reported quota event.
+§K9 "A fresh session on a new account" | ADOPTED | FIT for the attributed cold-session handoff and landing witness; no broader recovery capability is inferred.
+§K10 "Provider and model inventory is machine-scoped and probe-derived" | ADOPTED | INSTANCE-FAILURE. Static model registries and observed model labels do not supply account-bound inventory and parity preflight.
+§K11 "including dogfood filings under this kernel." | ADOPTED | FIT scoped to the filing’s candid disclosures and stated reporting practices, not certification of every reporting observable.
+§K12 "AdversarialLLM did not file" | ADOPTED | INSTANCE-FAILURE for filing/publication lag. The separate bus case-matching complaint is verified remedied by f3a56ea6.
 
-## Card dispositions
+§P:code subject-identity "merged squash tree OID equals reviewed head tree OID" | ADOPTED | FIT for the attributed squash-tree equality link; retain full identity and delivery witnesses for any closure claim.
+§P:code artifact-store "build outputs are not the subject." | ADOPTED | FIT for git source storage and separately digested generated outputs.
+§P:code determinism-class "flaky suites are declared per test" | ADOPTED | FIT scoped to disclosed timeout classification and retained retries; a timeout classification is not a universal flake declaration.
+§P:code acceptance-evidence "Every PR runs full" | ADOPTED | FIT for reported exact-head checks and pinned environment. Missing pre-work K5 declarations remain disqualifying.
+§P:code independent-key "static review charters authenticating execution receipts by digest" | ADOPTED | FIT for the attributed independent keys. Duplicate execution is an instance choice; static authentication remains permitted.
+§P:code resource-terminals "typed terminals, no partial green" | ADOPTED | FIT for quota and timeout exclusion from acceptance credit.
+§P:code delivery-target "leaving valid review verdicts unpublished" | ADOPTED-CONDITIONAL(AdversarialLLM verdict-publication bench) | Retain FRICTION. Require publication readback in this instance’s declared closure procedure; no universal separate verdict-publication transaction is added.
+§P:code human-gates "anything the project's register lists" | ADOPTED | FIT for the reported owner gates and enforced destination boundary.
+§P:code budgets "bookkeeping/queue-only landings versus product landings" | ADOPTED | Retain FRICTION. Adopt the convergent delivery-share observable; source/test-path touch alone does not prove user-facing capability delivered.
+§P:code claims "a prompt or working directory is not enforcement." | ADOPTED | FIT within the attributed isolation evidence. Tool restrictions and HEAD checks alone do not establish every filesystem/process boundary or complete canonical-state audit.
+§P:code dispatch-preflight "no `probed_under` account-parity or weekly-quota preflight" | ADOPTED | INSTANCE-FAILURE for missing required account/inventory preflight. The profile does not separately mandate this particular weekly-quota mechanism.
 
-§Card-26f6a93 "mlv-app 26f6a93" | ADOPTED | The VERIFIED card supports measurement, load attribution and paired loaded-comparable claims without relaxing the quiet gate. Record the project’s ATTRIBUTED/UNVERIFIED adoption stance and reported starvation episode; queued work and a timeout do not establish delivery of that protocol.
-§Card-00bbc29 "mlv-app 00bbc29" | ADOPTED | Record N-A as the project’s ATTRIBUTED/UNVERIFIED assertion that this shared-budget launch mechanism is absent. The VERIFIED card concerns reserving a child’s full timeout within a shared beat; separate admission and suite budgets are a relevant distinction, not a kernel N/A verdict.
-§Card-2ca0fd2 "mlv-app 2ca0fd2" | ADOPTED | Record the ATTRIBUTED/UNVERIFIED, explicitly undelivered reservation proposal as a local response to the VERIFIED card. A temp-file-plus-hard-link reservation is not evidence that the card’s bounded replacement retries and safe rewriting obligations are implemented wherever existing state is replaced.
-§Card-6020535 "mlv-app 6020535" | ADOPTED | The VERIFIED card expressly scopes its regression to 0.161.0 and later, records a passing 0.160.1 elevated control, and discloses the unelevated workaround’s isolation and egress limitations. The claimed 0.160.1 runtime therefore supports the distinction if accurate, while remaining ATTRIBUTED/UNVERIFIED; retaining NOT RUN for setup failures is consistent with the card and grants no blanket exemption after upgrades.
-§Card-e426a45 "mlv-app e426a45" | ADOPTED | The VERIFIED card identifies an unimplemented proposal to the bus cli-currency owner, so record the project-local N-A stance on its ATTRIBUTED/UNVERIFIED absence of upgrade-smoke tooling. Its separate NOT RUN adoption is relevant but does not repair the bus smoke or establish that every runtime read succeeds.
-§Card-b825b4f "topbuilder b825b4f" | ROUTED(AdversarialLLM machine-hook and review-access bench) | The VERIFIED card explicitly concerns a user-level guard, so its location outside this repository does not establish non-applicability: determine whether this board uses it and whether a reset wake survives a failed helper. Retaining enforced read-only review while rejecting access-only output as NOT RUN is a legitimate distinction from the card’s danger-full-access workaround, but successful runtime access and the claimed local mechanisms remain ATTRIBUTED/UNVERIFIED.
-§Card-09b9cb5 "adobe-ingester 09b9cb5" | ADOPTED | The VERIFIED commit contains three separate cards; record the ATTRIBUTED/UNVERIFIED adoption grounded specifically in fixing self-tripping gates at their source. Diagnostic product/control work and a held CLI-pin row do not establish completed adoption of the other two cards.
-§Card-f4b8a49 "adobe-ingester f4b8a49" | ROUTED(AdversarialLLM board hub and runtime-contract authority) | VERIFIED R12.3 makes each board’s own declared runtime floor govern, and the VERIFIED Adobe card declares Adobe’s floor only; the bounded-tier distinction is therefore sound in principle. Route validation of AdversarialLLM’s ATTRIBUTED/UNVERIFIED operative floor and actual review seats to its board authority, with any unresolved binding-doctrine conflict reserved to the owner; the kernel steward neither sets a replacement floor nor certifies those inaccessible records.
-§Card-W5-W8 "agent-bridge W5-W8" | REJECTED(automatic delivery failure misreads the standing tree-identity ruling) | The VERIFIED trap’s fast-forward wording must be read with agent-bridge §W8-a/§Request, which rejected a mandatory fast-forward rule; a keyed commit never becoming master tip does not alone make tree-form delivery fail. Preserve the ATTRIBUTED/UNVERIFIED no-master-push restriction and receipt-attribution stance, but apply §K7’s squash witness requirement and §W8-b’s rule that a minimal K1/K6/K7 list cannot waive remaining kernel, profile or bound-contract obligations.
+## Untested
 
-## Standing fold input
-
-§Fold "is a standing fold input for this project." | ADOPTED | VERIFIED at `8e1321b`: the directory and all six named PR files exist, and `pr-268.md` names head `3a1ac9c6`, last changed by `f0e1e9f`. Record the standing read-and-disposition commitment; actual complete reads and closure of unanswered CoS findings remain ATTRIBUTED/UNVERIFIED.
+§Untested-1 "3-family independence implementation" | ROUTED(AdversarialLLM alternate-key bench) | Demonstrate declared eligible substitutions and completed acceptance without co-producer review.
+§Untested-2 "D12 widening for R14.1" | ROUTED(AdversarialLLM register and D12-boundary bench) | Resolve through the existing authorized change process; this ruling widens no destination allowlist.
+§Untested-3 "Isolating shared temp dirs/mutexes" | ROUTED(AdversarialLLM factory-contracts performance bench) | Benchmark isolated parallel execution with equivalent checks and retained results.
 
 ## Header
 
-HEADER: project — Preserve `adversarialllm` as the header name and `AdversarialLLM` as its established filing/ledger alias; count one project, not a non-filer caused by case mismatch.
-HEADER: kernel — VERIFIED `fleet-factory-kernel r5`, still CANDIDATE/DOGFOODING; unchanged at 2,867 words. Revision agreement establishes no conformance.
-HEADER: profile — `code@r10 (declared; bus now r11; r11 re-filing owed)`. Grade the subject against r10 and existing kernel obligations; disclose the VERIFIED revision difference without retroactive r11 grading or implied current-profile coverage.
-HEADER: instance — Listed paths, operative amendments, mechanisms and DOGFOOD-PENDING status are ATTRIBUTED/UNVERIFIED. This ruling grants no adoption or launch authority.
-HEADER: subjects — `0 closed end-to-end; 1 examined lineage SLICE-1E-R/R2; late K5 declaration; window-opened-before-kernel=no`. Do not count the predecessor and successor separately.
-HEADER: window — The stated UTC endpoints are ordered: `2026-10-05T19:18:26Z .. 2026-10-13T21:16:23Z`; the claimed merge-author cutoff and completeness of local coverage are ATTRIBUTED/UNVERIFIED.
-HEADER: health — Defective: prose declining re-grading does not supply §4’s ordered pair. On this ruling’s limited evidence use `assurance=UNSATISFIED operability=UNEVALUABLE`; K5 supplies the assurance failure, while this filing supplies no complete current operability assessment.
-HEADER: providers — `none` is supportable only as no evidenced sentinel-complete filing-review lanes. The attributed Claude author receipt and product reviewers do not establish filing-review completion; any content review of the carrying PR must be reconciled with this header.
-HEADER: posture — VERIFIED `POSTURE-NOT-R9-COMPUTED`; the submitted prose is neither R9 output nor the exact `no model review` exception. Use that exception only if no model review contributed to this filing’s content; otherwise disclose the actual computed posture and its limitations.
-HEADER: missing clause/profile lines — VERIFIED absence of all twelve required K1–K12 verdict lines and every exercised `P:code` field line. Require corrected filing shape, but harvest the supported narrative assertions now; missing lines are not UNEXERCISED verdicts, and card N-A stances are not kernel N/A entries.
+HEADER: providers/posture | ADOPTED | “none” and “no model review” are consistent with the explicit filing-authorship account. Product reviews do not constitute filing-review lanes; sentinel absence remains attributed.

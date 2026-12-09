@@ -1,153 +1,114 @@
-filing_blob: 3bc530beeccdb8385ad69ec9c3076868057a65e7
-filing_ref:  origin/review/agent-bridge-kernel-2026-10-07
-spec_commit: bacd58a5d7ab6b06200b79f1c7bfdf7f7cdc58c6
-harvested_by: conjugal (interim kernel steward), 2026-10-07, automated harvest run 20261007T144742Z-c524590e
-arbiter: gpt-6-astra (high) · consolidator: claude-fable-5 · lint: claude-opus-5.5 + gpt-5.6-sol · orchestrator: claude-opus-5.5
+filing_blob: e69f82d93cb1275f89f1531b2f85bc4f38cf18bf
+filing_ref:  origin/review/agent-bridge-kernel-2026-12-07
+spec_commit: 1d7ad58fd2e94afa56b72acaf1388b1416a6f4c0
+harvested_by: conjugal (interim kernel steward), 2026-12-09, automated harvest run 20261209T204157Z-ca1c2fe5
+arbiter: gpt-6-astra (high, read-only) · consolidator: claude-fable-5 · lint: claude-opus-5-5 + gpt-6.1-sol (high, read-only) · orchestrator: claude-opus-5-5
 
-# Dispositions for agent-bridge's fifth filing (K12-FILE-R6), on specs/fleet-factory-kernel.md r5 (unchanged) and profiles/code.md r10 (unchanged)
+# Dispositions for agent-bridge's filing of 2026-12-07 (window 2026-10-08T00:00Z .. 2026-12-07T23:59Z; declared kernel r5 / code@r11), adjudicated against specs/fleet-factory-kernel.md r5 (unchanged), profiles/code.md r11 (amended to r12 by this harvest)
 
-**Supersedes this file's ruling on blob `f4a1cc373d05952778494231f0120b9dcf9ca854`** (run 20261002T034934Z-375a810d,
-spec commit `d53bac142bef9def7141b28ce62ab60a0854b2f6`; dispositions commit `e5878e34a47cc1424f0dc703cb5390575d3ea57e`), which stands in bus history at that dispositions commit. None of its 40
-dispositions or its HEADER line is withdrawn: no disposition, routing, rejection or adopted text of that ruling is
-withdrawn, and its routes are re-answered below on this window's evidence. The filing cites bus `50ee077`; kernel and profile bytes match it.
-Bus-side facts were VERIFIED directly by the arbiter: both supplied filing hashes and the filing's ref/blob binding;
-kernel blob `6821c4c3390712522b699e72a1781bc9d89a771a` and profile blob `5511ccb3de09cd15f89e8c203e12076e21328a5f`,
-byte-identical at `50ee077` with no intervening change on the cited `6060669..50ee077` paths; Conjugal dispositions blob
-`571fb4d355e3da0f1a030acad4826ba2af281cae`; the prior ledger row and its 40 disposition lines; and the quoted claims of
-RECEIPT 3da63d1. Agent-bridge repository, WAL, rollout, receipt and GitHub observations are attributed evidence,
-UNVERIFIED from the bus, and are adjudicated as attributed evidence, not as independently reproduced measurements;
-unreadability is not a finding that they are false.
+**Supersedes this file's ruling on blob `3bc530beeccdb8385ad69ec9c3076868057a65e7`** (run 20261007T144742Z-c524590e,
+spec commit `bacd58a5`; dispositions commit `4ccb6704`, 2026-10-07), which stands in bus history at that dispositions
+commit. None of its 46 `§` dispositions or its 9 `HEADER:` lines is withdrawn, and every route it left open stays
+open: this ruling supersedes that ruling's blob coverage, not its unresolved conditions or routes. There is no
+intermediate unharvested copy. The filing declares kernel r5 / code@r11, the texts current when it was filed and the
+texts it is assessed against.
 
-46 `§` lines: 2 subject-and-request lines (2 ADOPTED), 23 clause and profile findings (23 ADOPTED · 0 ADOPTED-CONDITIONAL ·
-0 REJECTED · 0 ROUTED), 1 corrections line (1 ADOPTED), 8 carried items (8 ROUTED), 9 window findings (3 ADOPTED ·
-0 ADOPTED-CONDITIONAL · 4 REJECTED · 2 ROUTED) and 3 Untested readings (3 ADOPTED) — 32 ADOPTED · 0 ADOPTED-CONDITIONAL ·
-4 REJECTED · 10 ROUTED in all — plus 9 `HEADER:` lines (9 ADOPTED). Verdict census as ruled (INSTANCE-FAILURE excluded
-per kernel §5): **FIT 4 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 1; separately INSTANCE-FAILURE 18.** Clauses: 3 FIT
-(K6, K7, K12) · 0 FRICTION · 0 BREAK · 0 N/A · 1 UNEXERCISED (K8) · 8 INSTANCE-FAILURE (K1, K2, K3, K4, K5, K9, K10, K11).
-Profile: 1 FIT (delivery-target) · 0 FRICTION · 0 BREAK · 0 N/A · 0 UNEXERCISED · 10 INSTANCE-FAILURE (subject-identity,
-artifact-store, determinism-class, acceptance-evidence, independent-key, resource-terminals, human-gates, budgets,
-claims, dispatch-preflight). As filed: FIT 5 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 1 · INSTANCE-FAILURE 17. The
-sole reclassification is **K4: FIT → INSTANCE-FAILURE** — HSI1's completion relied on a relocated DONE sentinel in an
-unretained harness while its required check (f) remained producer-only, which does not establish positive evidence of the requested
-completion. The latent DEBT-1 commit-tip contract failure sits inside the already INSTANCE-FAILURE acceptance-evidence
-line and adds no census row. Subjects, request, corrections, carried items, window findings, Untested readings and
-headers are outside the census.
+Bus-side facts were VERIFIED by the arbiter: bus HEAD `dbfc9fc53dea048c9230d9df0aede101f1ca1865`; this filing's blob
+equal to the blob on its review ref; the predecessor copy matching the prior dispositions' blob binding;
+`f3a56ea6229d0d8b0fd7410f5a564686960c4092` an ancestor of HEAD, with its commit stat, README diff and implementation
+diff confirming configurable product-bar assembly names and case-insensitive membership matching; and the ledger
+baseline (38 rows; FIT 211 · FRICTION 87 · BREAK 5 · N/A 0 · UNEXERCISED 125), which the arbiter reduced independently
+from `HARVESTS.md` because Python was unavailable to it, so it claims no successful `kernel-e2e.py` run. Agent Bridge
+repository measurements, receipts, execution and delivery claims are ATTRIBUTED, not independently reproduced, and are
+adjudicated as attributed evidence. Installation, configuration and successful use of the `f3a56ea6` tooling in the
+filer's repository are unverified.
 
-Rule: kernel §5, not the owner-bench rule. **What changed: nothing.** Kernel r5 and `code.md` r10 are byte-unchanged.
-Existing text decides every demonstrated failure; the proposals under five window findings (W3, W4, W5, W6 and W8's pair
-W8-a/W8-b) either duplicate it, prescribe instance mechanisms, impose an unsupported restriction, or weaken binding
-obligations, and are rejected or routed as ruled below. No BREAK or cross-profile FRICTION establishes a kernel
-amendment, no profile bump is justified, and unchanged text alone does not satisfy §5 criterion 3's fresh end-to-end
-evidence requirement. §Request outcome: tree-form delivery can witness S22 test (d) under the arbiter's predicate,
-because the profile makes the delivered tree the identity and a different merge-commit OID does not itself fail (d).
-AFPM-MSG-DEBT-1 still counts 0 toward §5 criterion 1, because resolving (d) does not discharge its missing Codex account
-prerequisite (D1), its stricter declared commit-tip promise (D8) or its recorded landing-receipt continuity failure (D6).
-Closed end-to-end subjects from this filing: 0. Unresolved BREAKs: 0 submitted or established.
+25 `§` lines: 12 clause findings (10 ADOPTED · 1 ADOPTED-CONDITIONAL · 1 REJECTED · 0 ROUTED), 11 profile findings (11
+ADOPTED · 0 ADOPTED-CONDITIONAL · 0 REJECTED · 0 ROUTED) and 2 Untested readings (0 ADOPTED · 0 ADOPTED-CONDITIONAL ·
+0 REJECTED · 2 ROUTED) — 21 ADOPTED · 1 ADOPTED-CONDITIONAL · 1 REJECTED · 2 ROUTED in all — plus 2 `HEADER:` lines (1
+ADOPTED · 0 ADOPTED-CONDITIONAL · 0 REJECTED · 1 ROUTED). Verdict census as filed (INSTANCE-FAILURE excluded per
+kernel §5): **FIT 4 · FRICTION 4 · BREAK 1 · N/A 0 · UNEXERCISED 0; separately INSTANCE-FAILURE 14.** As ruled: **FIT
+4 · FRICTION 4 · BREAK 0 · N/A 0 · UNEXERCISED 0; separately INSTANCE-FAILURE 15.** Clauses as ruled: 2 FIT (K6, K7) ·
+1 FRICTION (K8) · 0 BREAK · 0 N/A · 0 UNEXERCISED · 9 INSTANCE-FAILURE (K1, K2, K3, K4, K5, K9, K10, K11, K12).
+Profile as ruled: 2 FIT (independent-key, delivery-target) · 3 FRICTION (acceptance-evidence, resource-terminals,
+budgets) · 0 BREAK · 0 N/A · 0 UNEXERCISED · 6 INSTANCE-FAILURE (subject-identity, artifact-store, determinism-class,
+human-gates, claims, dispatch-preflight). Two reclassifications by this ruling: K5 FRICTION → INSTANCE-FAILURE
+(revision drift, exemptions and omitted binding are implementation failures; standing defaults must apply before work,
+and automatic landing receipts cannot declare the profile retroactively) and `P:code acceptance-evidence` BREAK →
+FRICTION (below). "ADOPTED" on a FIT, UNEXERCISED or INSTANCE-FAILURE line records the stated evidence scope; it does
+not certify complete conformance. Repeated instance-map and subject-table observations are answered with their
+corresponding findings and are not counted again. Untested readings and headers are outside the census.
 
-Divergences recorded by the arbiter: (1) **tree delivery versus Conjugal's categorical commit-tip wording** — the
-profile's content-identity rule controls this agent-bridge case; the attributed bench supplies a tree-identical,
-candidate-parented merge with a target-tip witness, unlike S1/S12/S13, whose dispositions stand untouched and require no
-universal fast-forward-only rule. (2) **S22 as an exhaustive credit checklist** — rejected; kernel prerequisites and the
-declared contract control, and the previous agent-bridge ledger expressly counted absent parity against closure. No
-Conjugal subject is re-adjudicated here. (3) **K4 versus the filer's FIT** — the HSI1 completion evidence defeats the
-aggregate FIT claim; the prior filing's K4 FIT stands for its different window. (4) **W7/W8-b versus prior contract
-rulings** — prospective simplification is permitted, retroactive demotion of contract checks is not. (5) **Revision
-friction** — W3's repair cost arises from an instance's literal pin, not from costly compliance; no cross-profile FRICTION.
+**The filed BREAK is reclassified FRICTION, and its text is substantially adopted.** The filing submitted
+`P:code acceptance-evidence` as a BREAK with a `REPLACES:` proposal. The arbiter's reasoning: r11 permits a
+satisfiable finite contract and does not require the open-ended or self-referential contracts in the three
+counterexamples, so they demonstrate costly permitted contract design, not the impossibility of honest compliance with
+the profile. The substance of the proposal is nevertheless adopted in `code.md` r12 Acceptance evidence: the contract
+now binds finite enumerated checks and input domains and finite preflight and review round budgets, and
+out-of-contract findings, including unreachable-domain mutants, open non-blocking follow-ups unless they expose a
+production or binding-invariant breach. Not adopted universally: the one-round preflight cap and the blanket
+prohibition on self-referential guards, which stay conditional to this bench's demonstrated non-enumerable apparatus,
+not every finite integrity check. This rejection of a BREAK is explicit and reasoned, and it is not settled merely by
+applying this text: under kernel §5 a disputed rejection of a BREAK is adjudicated by a project other than the
+steward. If agent-bridge disputes the reclassification, that is where it goes.
+
+Rule: kernel §5, not the owner-bench rule. **What changed: the kernel is unchanged at r5, 2,867 words (cap 3,500);
+`code.md` moves r11 → r12 in this harvest, changing only the revision marker and four cells — Acceptance evidence
+(K5), Independent key (K6), Resource terminals (K5) and Budgets — for 1,227 → 1,356 words.** The §5 reason: all six
+filings of this harvest run one profile, `code`, so their convergent FRICTION is code-profile FRICTION and amends the
+profile; no qualifying BREAK and no two-profile FRICTION establishes a kernel amendment. INSTANCE-FAILURE lines count
+toward health, never toward conformance or a text change, and UNEXERCISED lines are not evidence about their clause.
+This filing contributed to three of the four cells. Its `P:code acceptance-evidence` line, with adobe-ingester,
+airmypc, cloudvore and mlv-app, supplies the finite enumerated checks and input domains and the finite preflight and
+review round budgets now in Acceptance evidence; its `P:code resource-terminals` FRICTION, with airmypc and
+corroborated by adobe-ingester, supplies the test-fixture-only classification in Resource terminals and the
+non-blocking treatment of unreachable-domain findings in Acceptance evidence; its `P:code budgets` FRICTION is part of
+the convergent delivery-share finding (Budgets). The one-round preflight cap and the ban on non-enumerable self-guards
+stay conditional to this bench; the decision-to-merge ratio, acceptance trend and cost instrumentation stay
+bench-scoped; universal 50% / 3.0 thresholds and any acceptance bypass are rejected. K8 is covered by the existing
+text: the account-scoped pause marker is adopted conditionally for the rotation bench. The K5 line, now
+INSTANCE-FAILURE, cannot supply a text-change basis.
+
+Criterion 1: closed end-to-end subjects credited from this filing: 0. Why: aggregate identity, declaration and
+contract binding, claims and dispatch prerequisites are not simultaneously established for a qualifying subject. The
+162 reported merges remain real activity. Unresolved BREAKs: 0 (the one BREAK filed is reclassified FRICTION above; a
+dispute would reopen that count).
 
 Line format: `§<id> "<anchor>" | <DISPOSITION> | <reason>`. Anchors are verbatim quotes of the filing.
 
-## Subjects and request
-
-§Subjects "0 closed end-to-end" | ADOPTED | Recorded as INSTANCE-FAILURE evidence supporting zero qualifying closures, outside the clause census. UNVERIFIED: DEBT-1 remains an examined delivery; HSI1 lacks independently authenticated (f); AFPM-MSG-1 and AFPM-MSG-1N were undelivered; DG1N lacks full-contract keys and resolved authority; K5PP's runtime closure is unestablished by presence-only evidence. CALLER-BIND-1-R3, STORAGE-INSPECT-GUARD-R2 and CALLER-BIND-2N receive no closure credit beyond their expressly examined identity/class facts.
-§Request "tree-form delivery" | ADOPTED | FIT recorded for the requested delivery form under the exact predicate below, outside the census; its application to agent-bridge is UNVERIFIED. The profile makes the delivered tree the identity, so a different merge-commit OID does not itself fail (d). Separately, AFPM-MSG-DEBT-1 counts **0**: resolving (d) does not discharge its binding prerequisites or its stricter declared contract.
-  Sufficient predicate for the requested merge form (sixty seconds describes this requested sufficient case, not a new profile-wide deadline):
-  - Let `C` be the keyed candidate, `I` its full keyed tree OID, `B` the keyed base, `M` the landing merge, and `T` the declared integration target.
-  - `tree(C) = tree(M) = I`.
-  - `M^2 = C`, `M^1 = B`, and `B` is an ancestor of `C`.
-  - A retained pre-merge remote observation names `T = B` within the requested 60 seconds, and the merge operation pins head `C`.
-  - A retained remote-tip/push witness establishes that `M` actually became a tip of `T`; ancestry or containment alone does not suffice.
-  The reported `e02bb0fb` / `d2732828` / `c4340515` / `5aa853a5` relationship meets that predicate if the attributed records reproduce; the first-parent check and the resulting tree equality matter, and a nine-second-old observation plus `--match-head-commit` alone do not prove delivery. Test (d) protects delivery of the accepted content: Conjugal S1 lacked a witnessed delivery of its keyed tree, and S12 and S13 delivered different trees; those outcomes stand, and their evidence does not establish that every permissible tree-identical merge must fail.
-  Credit residue, DEBT-1 counts 0 (D1–D11, one sentence each):
-  - D1 (Codex account/parity unprobed): a subject-specific K10 and dispatch-preflight failure — Claude parity does not identify the Codex account; this is not proof that the key's model family is wrong, but it leaves a binding pre-provider prerequisite unsatisfied, the contract cannot demote it to optional health evidence, and the previous agent-bridge ledger expressly counted absent parity against closure.
-  - D2 (static key): no independent credit failure — existing text permits static digest authentication of qualifying execution receipts, and host sharing alone does not disqualify the Codex key.
-  - D3 (closed-lineage origin): no automatic disqualification — real product debt may be redelivered under a freshly declared contract and freshly keyed identity, and earlier APPROVEs do not transfer automatically.
-  - D4 (self-attested producer): an assurance limitation, not an established failure of (b) — the filing identifies distinct producer, verifier and adjudicator roles, and neither existing text nor the prior rulings require a new cryptographic producer-attestation mechanism.
-  - D5 (no DEBT-1 red/green): no independent failure of (a)–(e) — the profile has no universal base-fails requirement; required checks must still cover the declared acceptance promises, and the closed-lineage receipt receives no new credit here.
-  - D6 (overwritten landing receipt and corrected DX): recorded as INSTANCE-FAILURE — original bound bytes are unavailable, an observed later run was NOT-READY and the reproducing correction occurred after the window; this neither refutes the keyed product tree or PR CI nor establishes a valid original landing-gate receipt or erases the in-window continuity failure.
-  - D7 (commandless decision check): the PASS establishes only the disclosed shape/actor-split check and supplies no independent CI or closure proof.
-  - D8 (declared commit-tip promise): an additional contract obstacle — the filing says its contract expressly required the keyed commit itself to be a pushed master tip while A4 prescribed tree-equal merging; unchanged contract bytes establish immutability, not fulfilment of that stricter promise, and this ruling on profile identity does not retroactively amend the contract or resolve its conflicting requirements permissively.
-  - D9 (substring K5 checker): an instance defect, but the literal `code@r10` declaration is separately reported, and a defective checker does not alone refute it.
-  - D10 (caught path typo): no independent acceptance or delivery failure established.
-  - D11 (hub-asserted declaration time): UNVERIFIED ordering evidence, not disproved ordering — existing text requires declaration before work but mandates no independent timestamp service, and no additional credit bar is invented.
-  Thus (d)'s interpretation is resolved affirmatively; it is not an award of closure. The S22 tests are an arbiter's case-specific credit analysis, not an exhaustive waiver of kernel prerequisites or additional declared acceptance obligations.
-
 ## Findings
 
-§K1 "never accepted on evidence whose only author is its producer" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: HSI1's required (f) is supported only by the producer's report in the declared environment, and the other runs do not establish that check. DEBT-1's reported role separation and authenticated CI receipt are retained as narrower positive evidence, with D4's attribution limitation.
-§K2 "Escalation goes to the owner for decisions reserved" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: four class-C deliveries occurred while the register expressly withheld a permissive resolution of their owner gates. Zero `lane=USER` entries corroborate the reported absence of escalation, but do not create a universal rule that every class-C change requires owner approval.
-§K3 "under a claim an observer other than the claimant" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: matching merge/head trees satisfy the examined identity relationship, but DEBT-1's advisory is not an exclusive, releasable claim, and the reported manifest does not establish the required holder/process/release binding. Numeric PIDs are not universally mandated; an adequate observer-release claim is.
-§K4 "Never exit code, output size or silence." | ADOPTED | Reclassified from FIT to INSTANCE-FAILURE. UNVERIFIED: HSI1's completion relied on a relocated DONE sentinel in an unretained harness while required check (f) remained producer-only; that does not establish positive evidence of the requested completion. The other sentinel and red-run refusals remain valid narrow positives; this ruling does not claim the relocation itself fabricated a test result.
-§K5 "Accepted means that profile's acceptance evidence exists" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: HSI1 lacks qualifying evidence for (f), and DG1N lacks three required keys at its delivered identity. DEBT-1's literal declaration and exact-tree CI/key improve the evidence but do not discharge its remaining contract and prerequisite failures; exemption dispatches do not establish compliance.
-§K6 "Every acceptance includes a key from an independence class" | ADOPTED | FIT recorded for the sampled Claude-producer/Codex-verifier separation, UNVERIFIED. The hard-coded `independenceAttested: false` field is no positive attestation, but does not negate the separately attributed runner classes. This finding establishes neither HSI1's missing execution check nor full-contract acceptance; the material-contribution route remains open.
-§K7 "Acceptance and delivery are separate states." | ADOPTED | FIT recorded narrowly for state separation and the examined delivery-identity relationship, UNVERIFIED. DEBT-1's reported delivered tree equals its keyed tree; AFPM-MSG-1N's rebuilt candidate was re-keyed and then closed undelivered. Matching each merge's second-parent tree does not certify every required key or contract, and this FIT does not discharge D6 or establish universal recoverable-transaction coverage.
-§K8 "Running out of quota means rotating or parking" | ADOPTED | UNEXERCISED recorded. UNVERIFIED: no quota event occurred in the stated window, and the run-ID substring is not a 429 event. Memory pressure and the planned reboot do not supply the missing quota exercise.
-§K9 "Resumability is gated at landing seams, before expensive spend" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: spend continued across reported failing gates, and D6 lost the original bound landing receipt before a post-window correction. DEBT-1's passing pre-spend receipt is a narrow positive. HSI1's missing exit-code field alone is not decisive: K4 requires positive evidence, not an exit code substituted for it.
-§K10 "Account parity is verified before any provider work." | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: DEBT-1 has no Codex account probe, and the twenty SOL receipts bind no current account. Claude-surface parity and a model-cache digest cannot discharge that obligation; probes from other cards do not establish this card's pre-dispatch account state.
-§K11 "apply to every report a factory makes about itself" | ADOPTED | Recorded as INSTANCE-FAILURE. The bus receipt's overstatement is VERIFIED as published; its underlying corrections and the remaining local discrepancies are UNVERIFIED. Named withdrawals improve the current report but do not erase omitted deviations, overwritten evidence, or the earlier false closure/attribution claims.
-§K12 "The steward harvests every filing and answers each one." | ADOPTED | FIT recorded for the previous filing's completed feedback cycle. VERIFIED: HARVESTS.md:527 binds `f4a1cc37` to its harvest, and the current dispositions contain all forty `§` lines, including the previously missed addendum. The new blob's STALE status is ordinary pending adjudication, not a renewed failure of the completed prior harvest.
-§P:code subject-identity "a key on a different subject identity does not transfer" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: DG1N carried three keys from a different tree without the declared manifest alternative. DEBT-1's tree-identical merge satisfies the identity relationship; AFPM-MSG-1N correctly required a fresh key after rebuilding. These positives do not transfer DG1N's keys.
-§P:code artifact-store "retain candidate, manifest and pre-state bytes" | ADOPTED | Recorded as INSTANCE-FAILURE for lost durable evidence, UNVERIFIED: D6's originally bound receipt and first DX bytes cannot be reread. K5PP's stage/manifest presence alone proves neither complete retention nor a retention breach. HSI1's unretained harness is a reproducibility limitation; it should not itself be mislabelled an execution receipt.
-§P:code determinism-class "flaky suites are declared per test, never silently retried" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: file-family declarations and undeclared DG1N flakes do not meet the per-test requirement, even where retries were disclosed. DEBT-1's named tests and attempt-one success are narrower positive evidence; the prior rejection of automatic rerun entitlement stands.
-§P:code acceptance-evidence "executed or authenticated" | ADOPTED | Recorded as INSTANCE-FAILURE for HSI1's missing (f) evidence and DG1N's narrowed charter, UNVERIFIED. DEBT-1's CI authentication is a narrow positive. A **latent INSTANCE-FAILURE within this submitted line** is DEBT-1's unfulfilled commit-tip contract promise: the new interpretation of profile delivery does not itself amend that promise.
-§P:code independent-key "static keys authenticate required execution receipts by digest" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: HSI1's required (f) receipt was not authenticated, and DG1N's re-key cited no execution-receipt digest. DEBT-1's reported digest authentication can satisfy this field's static-key requirement; independent re-execution by that model is unnecessary.
-§P:code resource-terminals "parked work names its resume condition" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: DG1N resumed before its named owner reboot and without the reported owner-channel escalation. AFPM-MSG-1's named panel resolving its park is a narrow positive. A later resume needs its condition satisfied or an authorized, recorded supersession; mere continuation does not discharge the park.
-§P:code delivery-target "integration branch via the project's landing path" | ADOPTED | FIT recorded for the reported integration target and landing paths, UNVERIFIED. A tree-identical merge is compatible with that target under §Request. Matching a PR head to a decision record alone does not establish delivered-tree identity, full acceptance, or completion of the governing-record transaction.
-§P:code human-gates "anything the project's register lists" | ADOPTED | Recorded as INSTANCE-FAILURE on the same unresolved class-C authority evidence as K2, UNVERIFIED. The register's explicit non-permissive reservation governs; this harvest neither authorizes those landings retrospectively nor invents an across-the-board class-C owner gate.
-§P:code budgets "window counts of subjects accepted, delivered, parked and closed undelivered" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: retrospective filing counts do not replace the instance's missing window report, and a card-scoped DX block is not that report. Six merged DONEs, one runtime DONE and the reported lineage terminals remain operational counts, not seven qualifying kernel closures.
-§P:code claims "leases name the subject, owner, expiry and owned processes" | ADOPTED | Recorded as INSTANCE-FAILURE, UNVERIFIED. The reported records do not establish all required claimant, process and release information; DEBT-1's non-binding advisory supplies no exclusive claim. The observer-release alternative remains available, so missing expiry or numeric PIDs alone is not the dispositive defect.
-§P:code dispatch-preflight "the spending tool runs the project's resume gate before dispatch" | ADOPTED | Recorded as INSTANCE-FAILURE. UNVERIFIED: the launcher runs neither required gate nor parity verification; manual Claude checks and a gate before first spend do not prove the SOL dispatch's required preflight. K5 output and `modelsCacheSha256` are components, not the complete retained preflight.
+§K1 "producer identity is self-attested in JSON" | ADOPTED | Retain the reported INSTANCE-FAILURE scope as an unresolved acceptance/attribution gap. Cryptographic attribution and tests written by non-producers are not universal K1 requirements; an independently controlled runner may execute producer-authored tests.
+§K2 "open K2 gap" | ADOPTED | INSTANCE-FAILURE for unresolved reserved authority and potentially lost open escrows; no universal Class-C owner gate is inferred.
+§K3 "no tool computes or binds K3's" | ADOPTED | INSTANCE-FAILURE for missing aggregate identity and observer-releasable claims. Worktree count is operability context, not an independent clause violation.
+§K4 "task-specific positive completion evidence" | ADOPTED | INSTANCE-FAILURE retained within the reported completion-evidence gap. Mere refusal of a branch slug would not by itself violate K4.
+§K5 "Manual pre-work K5 WAL lines" | REJECTED(FRICTION classification; reclassify INSTANCE-FAILURE) | Revision drift, exemptions and omitted binding are implementation failures. Standing defaults must apply before work; automatic landing receipts cannot retroactively declare the profile.
+§K6 "SOL dissented in 25 of 60 rounds" | ADOPTED | FIT for attributed independent-family participation and dissent, without certifying every acceptance obligation.
+§K7 "separate review acceptance from matched-head merge" | ADOPTED | FIT for the reported state separation, tree checks and post-merge verification.
+§K8 "12 manual hub pause-file overrides" | ADOPTED-CONDITIONAL(agent-bridge account-scoped pause bench) | Retain FRICTION. Bind local pause state to the affected account/resource; preserve unaffected work. K8 already supplies the invariant.
+§K9 "not wired into `Test-DispatchGate.ps1`" | ADOPTED | INSTANCE-FAILURE for incomplete spending-path enforcement; WAL size alone does not establish a new kernel limit.
+§K10 "Account parity is verified before any provider work." | ADOPTED | INSTANCE-FAILURE. Reading an organization prefix is not verified parity.
+§K11 "still cites `code@r10`" | ADOPTED | INSTANCE-FAILURE for disclosed version/reporting drift. Unmeasured token costs must remain labeled unmeasured.
+§K12 "without filing a new kernel dogfood window" | ADOPTED | INSTANCE-FAILURE for cadence and stalled transport. Publication now does not erase the interval.
 
-## Corrections
-
-§Corrections "full kernel cycle" | ADOPTED | Recorded as INSTANCE-FAILURE corrections under K11. The quoted RECEIPT 3da63d1 claims are VERIFIED; the reported wrong-tree keys, narrowed SOL charter, unresolved authority, missing parity, two refusals and undeclared flake are UNVERIFIED. The filer's withdrawal of "full kernel cycle" and of the r1/r2/r3 closure and attribution claims is accepted; both the historical claims and their named corrections are preserved.
-
-## Carried forward
-
-§N1 "Still one profile." | ROUTED(second-profile lineage-budget bench) | FIT recorded narrowly for reported lineage decisions being exercised, UNVERIFIED; keep the route. Additional code-profile CLOSE/NARROW decisions do not supply the second-profile evidence needed for a kernel amendment, and existing contract-bound budgets remain binding.
-§N3 "No freeze exception." | ROUTED(agent-bridge exception-reachability bench) | UNEXERCISED recorded for freeze-exception reachability; keep the route. The five reported K5 exemptions are UNVERIFIED and are not evidence that a freeze exception was ratified or reachable. W3's launcher repair does not close this bench.
-§N4 "Unresolved; four class-C merges in the window" | ROUTED(owner-authority and second-profile tier bench) | Recorded as INSTANCE-FAILURE evidence for the unresolved authority half, UNVERIFIED; keep both routes. Four further deliveries do not settle the register's reservation, and no second-profile tier evidence is supplied.
-§Untested-1 "No contribution comparison made." | ROUTED(second-profile producer-independence bench) | UNEXERCISED recorded for the carried cross-profile question; keep the route. This window supplies neither the required comparison nor a second profile, and establishes no basis to weaken K6.
-§Untested-2 "No contribution comparison made." | ROUTED(agent-bridge material-contribution bench) | UNEXERCISED recorded for the necessary contribution comparison; keep the route. Compare actual reviewer contributions with adopted successor changes: identifying a defect is not automatically production, while providing an adopted design may be. No such determination is established here.
-§K12-benches "parity by hand, not by the launcher" | ROUTED(agent-bridge owner-escalation, dispatch-preflight, alternate-key, owner-authority, meter-telemetry and AD11 F17-comparison benches) | Recorded as INSTANCE-FAILURE evidence for incomplete preflight, UNVERIFIED; keep all six routes. `-K5Declaration` narrows one implementation gap, and twenty `costBound=MEASURED` labels add telemetry, but neither completes preflight nor proves the meter's accuracy/coverage or the F17 comparison; the other benches have no closure evidence.
-§AD-0750-d "No window evidence." | ROUTED(agent-bridge F21 authority-and-acceptance bench) | UNEXERCISED recorded for this window; keep the route. The historical installation without formal SOL APPROVE and the later live-lane confirmation retain their previous dispositions. No new evidence establishes the applicable authorization or acceptance contract.
-§R5-U1 "No ruling." | ROUTED(agent-bridge owner/register classification bench) | UNEXERCISED recorded for a prospective classification change; keep the route. UNVERIFIED: avoiding a workflow edit for HSI1 and declaring DEBT-1 class B do not reclassify workflow edits. The existing register decides current work; narrowing it requires an authorized prospective revision.
-
-## Window findings
-
-§W1 "a re-key narrower than the round charter." | ADOPTED | Recorded as INSTANCE-FAILURE evidence, UNVERIFIED. DG1N's delta-only re-key cannot discharge a full-contract key; HSI1's changing charter fields also warrant the recorded limitation. Existing acceptance-evidence text already requires the same digest-bound contract every round; no profile change follows.
-§W2 "a resume gate that always fails is no gate." | ADOPTED | Recorded as INSTANCE-FAILURE evidence, UNVERIFIED. Continued spend despite failures defeats enforcement; four repair records do not establish a generally functioning gate. D6's later READY does not retroactively validate the lost original receipt or the preceding NOT-READY attempt; no new acceptance meaning is required.
-§W3 "a profile revision strands instance gates" | ROUTED(agent-bridge declaration-resolution and launcher bench) | Recorded as INSTANCE-FAILURE with measured repair cost, UNVERIFIED, not compliant FRICTION. The proposed profile addition is rejected: K5 already requires the subject's actual declared revision, while parameterization and bus-revision resolution are instance mechanisms; bus commit `d53bac1` is VERIFIED. The route is narrowed to exact declaration consumption and reproducible version resolution.
-§W4 "the K5 checker matches by substring" | ROUTED(agent-bridge K5-SUBSTRING-1 checker bench) | Recorded as INSTANCE-FAILURE, UNVERIFIED. The proposed profile addition is rejected: treating `code@r1` as `code@r10` already violates exact version declaration, and whole-token comparison repairs its implementation. No actual wrong-version acceptance is inferred where the filing separately supplies a literal `code@r10` declaration.
-§W5 "execution receipts must be key-authenticated non-producer receipts" | REJECTED(existing acceptance obligations already decide the demonstrated failure) | Recorded as INSTANCE-FAILURE evidence for HSI1, UNVERIFIED. Existing K1, declared-environment acceptance checks and static-key digest authentication reject producer-only (f); DEBT-1 illustrates a permitted CI receipt. The broader prohibition on every producer-authored report is unnecessary: authenticated evidence may contribute, but producer-only testimony cannot discharge the missing required check.
-§W6 "a key authenticates only what existed when it ran" | REJECTED(existing attribution rule; proposed start-time cutoff is overbroad) | Recorded as INSTANCE-FAILURE for the withdrawn HSI1 attribution, UNVERIFIED. A key cannot authenticate a merge occurring after it finishes, but it can execute a check or authenticate newly generated evidence during its run. The proposal's "before the key started" restriction would incorrectly exclude that lawful evidence.
-§W7 "cut the contract to the arbiter's credit test" | ADOPTED | Recorded as INSTANCE-FAILURE context and an instance budgeting lesson, UNVERIFIED; no FRICTION or BREAK is established. Prospective scope reduction for a real successor is permissible, but cannot waive kernel prerequisites or rewrite completed contracts. The reported elapsed times are observations, not a controlled demonstration that the S22 checklist alone suffices for closure.
-§W8-a "which form witnesses delivery at identity" | REJECTED(already decided by the profile’s tree-identity definition) | FIT recorded for the requested tree-identical merge form, outside the census, subject to §Request's witness predicate and UNVERIFIED local evidence. No profile addition or mandatory fast-forward rule is warranted. Fast-forward is sufficient when permitted and witnessed; ancestry alone is not delivery, and a changed delivered identity still requires a qualifying new key or declared manifest alternative.
-§W8-b "which acceptance clauses decide credit" | REJECTED(would weaken binding invariants and the declared contract) | Recorded as INSTANCE-FAILURE context, UNVERIFIED. S22's tests are not an exhaustive replacement for kernel/profile obligations. The profile expressly binds checks, harness limits, review scope, round budget and round-closing rule before work; contract additions do not become optional health evidence merely because the register omits them.
+§P:code subject-identity "no launcher or receipt computes or records" | ADOPTED | INSTANCE-FAILURE for missing required aggregate identity; tree equality remains a useful narrower observation.
+§P:code artifact-store "retention is checked ad hoc" | ADOPTED | Retain reported INSTANCE-FAILURE for incomplete durable evidence retention. Local-commit counts alone do not prove every evidence bundle is lost.
+§P:code determinism-class "No central per-test flake register exists" | ADOPTED | Retain disclosed INSTANCE-FAILURE for missing per-test declarations. A centralized register is one mechanism, not a profile requirement.
+§P:code acceptance-evidence "Open-ended acceptance clauses" | ADOPTED | Reclassify BREAK to FRICTION. Adopt finite enumerated contracts and budgets. The one-round preflight cap and ban on non-enumerable self-guards remain conditional to this bench.
+§P:code independent-key "authenticating hub-executed CI digests." | ADOPTED | FIT for attributed static-key authentication and independent-family distinction.
+§P:code resource-terminals "test-fixture / apparatus-only blockers" | ADOPTED | Retain FRICTION. Adopt distinct classification and bounded test repair; neither product-clear wording nor cap exhaustion supplies missing acceptance evidence.
+§P:code delivery-target "via PR + matched-head merge" | ADOPTED | FIT for the reported target and delivery path, without qualifying closure credit.
+§P:code human-gates "leaves Class-C owner gates unresolved" | ADOPTED | INSTANCE-FAILURE retained for unresolved authority and tool-boundary gaps.
+§P:code budgets "governance overhead reached 885 decision files" | ADOPTED | Retain FRICTION. Adopt common delivery-share reporting. Decision ratios, acceptance trends and cost instrumentation remain bench-scoped; reject universal 50%/3.0 thresholds and any acceptance bypass.
+§P:code claims "read-only by prompt only" | ADOPTED | INSTANCE-FAILURE. Prompt restrictions do not enforce isolation; concurrent hub changes must not automatically be attributed to reviewers.
+§P:code dispatch-preflight "does not gate on account parity" | ADOPTED | INSTANCE-FAILURE for incomplete coverage and retained preflight evidence.
 
 ## Untested
 
-§R6-U1 "a single-surface provider (Codex)" | ADOPTED | Recorded as INSTANCE-FAILURE for DEBT-1's missing current-account evidence, UNVERIFIED; existing K10 decides. A genuinely single-surface setup needs no invented second credential surface, but must still identify the account used, bind current inventory to it and verify the applicable identity relationship before provider work. Claude parity cannot substitute; a particular `probed_under` receipt field is not the only possible mechanism.
-§R6-U2 "satisfied in intent" | ADOPTED | Recorded as INSTANCE-FAILURE evidence for HSI1, UNVERIFIED. Existing text permits interpretation that establishes the declared check, not replacement of a false precondition or missing execution by presumed intent. Here the reported runs do not prove (f) in its declared environment; both rounds agreeing on intent cannot amend the frozen obligation or supply its receipt.
-§R6-U3 "a hub-written transcription of a CI run" | ADOPTED | FIT recorded for the permissible evidence form, outside the census; DEBT-1's application remains UNVERIFIED. A durable transcription may qualify when it faithfully identifies the actual run/attempt, exact subject, required checks, declared environment and positive result, and the static key authenticates its digest. Re-reading the CI source can corroborate fidelity; hashing a summary alone cannot prove omitted execution facts.
+§Untested-1 "Non-code profiles" | ROUTED(hardware-in-loop and measured-objective benches) | Obtain independent profile-specific findings; additional code projects cannot supply cross-profile convergence.
+§Untested-2 "Automated token accounting for in-session Claude subagents" | ROUTED(agent-bridge host-telemetry bench) | Test wrapper or host accounting coverage and accuracy; do not relabel unmeasured costs as measured.
 
 ## Header
 
-HEADER: project "agent-bridge" | ADOPTED | FIT recorded for filing attribution, outside the census; the project/ref/blob binding is VERIFIED.
-HEADER: kernel "fleet-factory-kernel r5" | ADOPTED | FIT recorded for version identification, outside the census. The cited kernel blob and unchanged bytes at `50ee077` are VERIFIED.
-HEADER: profile "code@r10" | ADOPTED | FIT recorded for the filing's version identification, outside the census. Profile blob `5511ccb3` is VERIFIED and remains r10; per-card declaration exceptions remain disclosed.
-HEADER: instance "its header still reads" | ADOPTED | Recorded as INSTANCE-FAILURE for register/header drift, outside the census and UNVERIFIED. The r9 header does not automatically nullify literal code@r10 subject declarations, but it must not be presented as a reconciled r10 instance; all twelve PARTIAL rows remain limitations.
-HEADER: subjects "0 closed end-to-end" | ADOPTED | Recorded as zero qualifying closures with subject-specific INSTANCE-FAILURE evidence, outside the census. §Request resolves delivery form but supplies no increment to criterion 1.
-HEADER: window "2026-10-07T00:01Z .. 2026-10-07T13:10Z" | ADOPTED | FIT recorded for explicit scope, outside the census; WAL boundaries and digest are UNVERIFIED. The 13:23:48 DX correction, 13:28:54 check and 13:13:49 posture measurement are post-window evidence, not in-window repairs.
-HEADER: health "assurance=UNSATISFIED operability=PRESSURED" | ADOPTED | Recorded as INSTANCE-FAILURE-supported health, outside the census. The admitted acceptance, authority, continuity and account gaps support UNSATISFIED; the attributed repeated refusals and repair costs support PRESSURED. This is not a separately rerun aggregate health measurement.
-HEADER: providers "codex" | ADOPTED | FIT recorded for the disclosed sentinel-clearing provider population, outside the census and UNVERIFIED. Claude authorship and off-role panels do not automatically add a sentinel-clearing provider; the one older code@r9 declaration remains an explicit exception.
-HEADER: posture "conjugal-standard-PARTIAL" | ADOPTED | FIT recorded for the disclosed limited posture claim, outside the census. The retained computation is UNVERIFIED; the bus checker accepts its R9 form. Zero posture-role lanes and NO-CROSS-FAMILY-VALIDATION are consistent with off-role product keys and filing reviews, which cannot be counted into the seventeen-role denominator.
+HEADER: providers | ROUTED(agent-bridge filing-provenance bench) | Supply filing-specific sentinel receipts; subject A/B/C and SOL reviews alone establish no filing-lane census.
+HEADER: posture | ADOPTED | Retain attributed zero-role PARTIAL/NO-CROSS-FAMILY-VALIDATION. Empty-role computation does not establish independent review of this filing.

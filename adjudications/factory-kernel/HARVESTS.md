@@ -1352,3 +1352,64 @@ every filing body and adjudicating cross-project convergence per `bootstrap/PROM
 
 Derived, not asserted. Re-run: `python tools/harvest-status.py factory-kernel` (expect
 `conjugal STALE blob=0da1ed6a flags=-` plus the six sibling `STALE` filings above).
+
+---
+
+## 2026-12-09 — harvest 20261209T204157Z-ca1c2fe5 (six 2026-12-07..09 code@r11 filings: AdversarialLLM, adobe-ingester, agent-bridge, airmypc, cloudvore, mlv-app)
+
+| date | harvest | filing | blob | kernel | profile | subjects | FIT | FRICTION | BREAK | N/A | UNEXERCISED | unresolved BREAKs | arbiter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-09 | 20261209T204157Z-ca1c2fe5 | AdversarialLLM | 44f2ee4dba5a214ba95474d255b32533e2f9851c | r5 unchanged | code@r11 → r12 (this harvest) | 0 closed end-to-end; 214 merges; prospective R-LIVE-PINS pending | 16 | 2 | 0 | 0 | 0 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+| 2026-12-09 | 20261209T204157Z-ca1c2fe5 | adobe-ingester | a12bde6ce28857c602b5eebe4bd02b403f962f4b | r5 unchanged | code@r11 → r12 (this harvest) | 0 closed end-to-end; 17 product PRs; pre-work declarations missing | 12 | 6 | 0 | 0 | 0 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+| 2026-12-09 | 20261209T204157Z-ca1c2fe5 | agent-bridge | e69f82d93cb1275f89f1531b2f85bc4f38cf18bf | r5 unchanged | code@r11 → r12 (this harvest) | 0 closed end-to-end; 162 merges; binding and dispatch gaps | 4 | 4 | 0 | 0 | 0 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+| 2026-12-09 | 20261209T204157Z-ca1c2fe5 | airmypc | 2b3f51d6b32d19f4329f964dd08c30deff2ea9a9 | r5 unchanged | code@r11 → r12 (this harvest) | 0 closed end-to-end; 49 commits; identity and declaration gaps | 7 | 5 | 0 | 0 | 1 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+| 2026-12-09 | 20261209T204157Z-ca1c2fe5 | cloudvore | cb83db05e2836f4634938bc26ffb687e65c63dfa | r5 unchanged | code@r11 → r12 (this harvest) | 0 closed end-to-end; 49 product landings; identity and preflight gaps | 8 | 6 | 0 | 0 | 0 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+| 2026-12-09 | 20261209T204157Z-ca1c2fe5 | mlv-app | 079715757257231c3a854ba74fafff8e89ca9164 | r5 unchanged | code@r11 → r12 (this harvest) | 0 closed end-to-end; 25 merges; head-only keys and unbound prompts | 3 | 3 | 0 | 0 | 1 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+
+Derived, not asserted. Re-run: `PYTHONUTF8=1 python tools/kernel-e2e.py --json`. Before this run:
+`closed_end_to_end: 2` (conjugal), `ledger_rows: 38`,
+`ledger_totals: FIT 211 · FRICTION 87 · BREAK 5 · N/A 0 · UNEXERCISED 125` (orchestrator-verified at base `dbfc9fc5`;
+the arbiter, without Python, reduced the same totals from this file). After these rows: 44 rows; 261 FIT · 113
+FRICTION · 5 BREAK · 0 N/A · 127 UNEXERCISED (211+16+12+4+7+8+3 = 261; 87+2+6+4+5+6+3 = 113; 125+0+0+0+1+0+1 = 127;
+BREAK and N/A do not move). The five BREAKs are historical census entries; zero are unresolved. INSTANCE-FAILURE
+lines, health only: 46 (AdversarialLLM 5, adobe-ingester 5, agent-bridge 15, airmypc 5, cloudvore 7, mlv-app 9).
+harvest-status before: 10 filings, open=7 (these six plus conjugal STALE, excluded as the steward's own filing under
+kernel §5).
+
+**What changed.** Kernel r5 unchanged at 2,867 words: all six filings run one profile, `code`, so no two-profile
+FRICTION and no qualifying BREAK supports a kernel amendment. `code.md` r11 → r12 (1,227 → 1,356 words), four cells,
+on convergent code-profile FRICTION: Acceptance evidence (finite enumerated checks and input domains, finite preflight
+and review budgets, a cap that never overrides an independent-key rejection, non-blocking out-of-contract findings;
+all but AdversarialLLM); Independent key (predeclared ordered eligible classes rechecked at dispatch; cloudvore,
+mlv-app); Resource terminals (per-subject content-filter refusal; cloudvore, mlv-app; and a distinct test-fixture-only
+type; agent-bridge, airmypc, adobe-ingester corroborating); Budgets (user-facing delivery share; AdversarialLLM,
+adobe-ingester, agent-bridge, airmypc).
+
+**BREAK reclassified.** agent-bridge's `P:code acceptance-evidence` BREAK is ruled FRICTION with its text
+substantially adopted: r11 permits a satisfiable finite contract, so the counterexamples show costly permitted design,
+not impossible compliance. Under kernel §5 a disputed rejection of a BREAK is adjudicated by a project other than the
+steward; applying this text does not settle a dispute. Other reclassifications, all to INSTANCE-FAILURE: K5
+FRICTION for adobe-ingester, agent-bridge, airmypc and mlv-app (missing pre-work declarations; no retroactive
+binding); mlv-app K8 FRICTION; airmypc subject-identity FIT; cloudvore K7 FIT, subject-identity FRICTION and
+delivery-target FRICTION.
+
+**Divergences and winners.** Round caps: no number wins; one-, two-, three- and five-round caps stay instance choices,
+and cloudvore's rejection-preserving stop rule beats unilateral residualization at the cap. Thresholds: no shared
+delivery-share number; adobe-ingester's wired-behaviour test beats counting any source-path change. M/D: cloudvore's
+blanket metadata-child exception is rejected; the existing path-manifest alternative governs. **Singular
+conditionals:** agent-bridge self-guard ban, one-round preflight cap and account-scoped pause marker; mlv-app
+delta-only re-review; AdversarialLLM verdict-publication readback; adobe-ingester spikes, runner, launcher, lock
+ceilings and structured gate; cloudvore owner-blocked signal, design key and pipelining; airmypc one-round cap and
+park-to-land ratio.
+
+**Routes and headers.** 15 Untested readings routed (one to the bus regression bench); two provider headers routed to
+filing-provenance benches (agent-bridge, airmypc). Header corrections: airmypc and cloudvore health become
+assurance=UNSATISFIED operability=PRESSURED; cloudvore's profile normalizes to code@r11; provider lines of
+adobe-ingester, cloudvore and mlv-app are rejected as subject provenance, not filing lanes. Line counts (`§` +
+`HEADER:`): AdversarialLLM 26+1, adobe-ingester 26+3, agent-bridge 25+2, airmypc 21+3, cloudvore 22+5, mlv-app 19+2;
+139 `§` (107 ADOPTED · 8 ADOPTED-CONDITIONAL · 9 REJECTED · 15 ROUTED) and 16 `HEADER:` (8 ADOPTED · 6 REJECTED · 2
+ROUTED). No prior line or route is withdrawn.
+
+**Coverage and criteria.** Closed end-to-end stays 2 (conjugal): none of the six credits a subject. `salesforce-tools`
+has never filed. Conjugal's own current filing awaits its separately named arbiter. Criterion 3: `code` r12 differs
+from r11, so unchanged-revision harvests restart for `code`.
