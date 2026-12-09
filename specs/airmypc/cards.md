@@ -199,3 +199,39 @@ mechanism: AirMyPC 2026-12-07..08: [1754] unmute-restores-sent-level spiraled th
 check: git -C C:\temp\AirMyPC log 4d692c13^..2242cc01 --oneline ([1754], [1755], [1756] landed)
 supersedes: none
 evidence: measured
+
+## airmypc/20261209-third-seat-adjudication-breaks-review-spirals
+rule: when an implementer-vs-reviewer loop exceeds 2 rounds or drifts past its narrow contract, invoke
+  one read-only third-seat adjudication over the diff and transcripts to cut appeasement bloat, reverse
+  reviewer-induced regressions, and freeze accepted baseline residuals.
+mechanism: AirMyPC 2026-12-08: after [1754] burned 19 Sol code rounds adding six 4-hop chasing loops
+  and [1755] spent 6 Sol design rounds that trapped single-user legacy uninstalls in disable-only
+  bit-16 orphans, one read-only Carbon adjudication resolved both in a single turn. Following its
+  verdict landed [1754] (4d692c13), [1755] (e6199a6b), and [1756] (2242cc01) back-to-back in ~1h 35m.
+check: git -C C:\temp\AirMyPC log 4d692c13^..2242cc01 --format="%h %ai %s"
+supersedes: none
+evidence: measured
+
+## airmypc/20261209-pin-encoded-powershell-command-length-and-ps51-quirks
+rule: exercise generated Windows PowerShell 5.1 elevated helper scripts offline against compiled CLR
+  fakes (never PSCustomObject), normalize CRLF to LF before Base64 encoding, and pin the full
+  -EncodedCommand length well below Windows' 32,767-char CreateProcessW limit on worst-case inputs.
+mechanism: AirMyPC 2026-12-08 ([1755] e6199a6b, [1756] 2242cc01): offline CLR-fake runs + size tests
+  caught three fatal PS 5.1 bugs before hardware: a 33,976-char (and 39,547-char 11-path) command
+  overflowing CreateProcessW, a case-insensitive variable collision ($GP vs $gp), and throwing COM
+  getters silently coercing to $null; compacting + LF normalization cut 11-path Fix to 29,275 chars.
+check: dotnet test --filter "FullyQualifiedName~PublicNetworkOptInTests|NetworkReadinessHelperIsolationTests"
+supersedes: none
+evidence: measured
+
+## airmypc/20261209-run-source-pins-before-spending-review-key
+rule: run the App Debug build (TreatWarningsAsErrors=true), focused unit tests, all touched source-pin
+  and mirror-parity GateTests, and dependency-lock policy checks locally before minting a diff-bound
+  review key, so structural pin breaks never waste post-review re-attestations or 25-minute gates.
+mechanism: AirMyPC 2026-12-08: [1754] spent 4 post-review re-attestations fixing parameter-order and
+  line-adjacency source pins discovered only at gate time. Moving the pin/parity/lock suite ahead of
+  Sol review on [1756] caught 5 breaks upfront (CA1508, duplicate wording, PS inline-if, verbatim
+  return unchanged, SyncMirrorOutputSettings) and passed the full pre-commit gate on the first try.
+check: git -C C:\temp\AirMyPC show 2242cc01 --stat (first-try COMMIT_EXIT=0 gate pass)
+supersedes: none
+evidence: measured

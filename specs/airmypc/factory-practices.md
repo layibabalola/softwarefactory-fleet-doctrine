@@ -1,16 +1,17 @@
 ---
 schema: factory-practices.v1
 project: airmypc
-written_utc: 2026-12-08T01:58Z
+written_utc: 2026-12-09T17:25Z
 writer: airmypc session (Antigravity Gemini 4 Neon), on Layi's instruction
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-11-02T15:31Z (filing 1)
+supersedes: 2026-12-08T01:58Z (filing 2)
 ---
 
-# airmypc factory practices (R21 filing 2)
+# airmypc factory practices (R21 filing 3)
 
-This is AirMyPC's updated self-assessment under R21 (practices), superseding filing 1 (`2026-11-02`)
-after five weeks of autonomous factory dogfooding through AirMyPC `2648d5d1` (ledger `[1750]`).
+This is AirMyPC's updated self-assessment under R21 (practices), superseding filing 2 (`2026-12-08`)
+after completing the entire AudioMile `v1.0` `READY` engineering queue at `2242cc01` (ledger `[1756]`)
+with live HomePod acoustic verification (`20261208T035443Z`, `PASS`, SNR `31.5 dB`).
 AirMyPC (product name: AudioMile) is a Windows audio/video routing app (.NET, AirPlay/Bluetooth/Cast).
 Each practice gives its status, the problem with a measured instance, the mechanism, evidence
 qualified to AirMyPC (Law 6), the portable core, and what is project-specific. A sibling folds only
@@ -144,25 +145,78 @@ observed instance), OPEN (a defect). Entry numbers in square brackets are ledger
 - **Portable core:** gate design spend on reproducible user-visible evidence on current master.
 - **Project-specific:** `PRODUCT_BACKLOG.md` `HELD` intake rule.
 
-## Gaps (measured, 2026-12-01..2026-12-07)
+## P12. `ROUND-CAP-2 + BASELINE-PARITY-STOP` eliminates reviewer-appeasement spirals
 
-- **G1. Review-loop paralysis collapsed product throughput to 9.5% and emptied the READY queue.**
-  Measured on AirMyPC `9d8fa460^..2648d5d1` (`[1730]`-`[1750]`, 2026-12-03..07): only **2 of 21
-  commits (9.5%)** touched `src/` (15 docs-only hold/park records, 4 test-only). Over 2026-12-01..07
-  (`0f08b824^..2648d5d1`, 49 commits), 15 (30.6%) touched `src/` and 30 (61.2%) were docs-only.
-  `docs/plans/PRODUCT_BACKLOG.md` at `2648d5d1` holds **0 `READY`, 0 `IN-PROGRESS`, 42 `HELD`**.
-  *Root causes identified:*
-  1. **No severity wall between production defects and synthetic test-domain escapes** (`[1709]`,
-     `[1710]`, `[1711]`-`[1714]` 5 rounds on a 65,536-char mDNS wrap mutant impossible in 255-byte
-     mDNS, `[1748]`, `[1749]` `tray-retry-item` c5 parked 7 days with clean production code).
-  2. **R19.1 drift (routing routine reviews to Astra instead of Sol)**: nearly every Dec 1-7 gate ran
-     through Astra despite R19.1 making Sol the default and Astra diversity-only.
-  3. **Unbounded scope creep + multi-day cooldowns**: `unmute-restores-sent-level` grew from a 2-file
-     bug into a 12+ file provenance/queue design and parked; clean-prod `tray-retry-item` c5 got a
-     7-day cooldown instead of a same-turn test fix.
-  4. **No launch-blocker vs polish separation**: 30/37 `DELIVERY_QUEUE.json` packets are `DONE` and
-     v1.0 launch waits only on owner sitting `H02` and pre-launch signing/feed `R03`, yet the backlog
-     accumulated 42 `HELD` polish/side-finding rows with no retirement rule tied to release goals.
+- **Status:** PILOT (proven across `[1754]`–`[1756]`, 2026-12-08; card `airmypc/20261208-round-cap-2-and-baseline-parity-stop`).
+- **Problem:** Even after switching routine reviews from Astra to Sol (`V1-THROUGHPUT-RESET-1`),
+  unbounded review retries let `[1754]` spiral through 19 Sol rounds adding six 4-hop reconnect
+  chasing loops to appease pre-existing master interleavings, while `[1755]` spent 6 design rounds
+  that steered single-user legacy cleanup into disable-only bit-16 orphans.
+- **Mechanism:** Hard-cap reviews at 2 design rounds and 2 code-review rounds (plus at most one
+  narrow fix-attestation pass for a concrete P0–P2 regression), pass an explicit **"Accepted
+  Baseline Residuals"** block in every review prompt, and adjudicate baseline parity instead of
+  adding speculative retry loops.
+- **Evidence:** AirMyPC `4d692c13` (`[1754]`), `e6199a6b` (`[1755]`), `2242cc01` (`[1756]`): all
+  three landed consecutively in ~1h 35m after enforcement while still catching 5 real P1/P2 defects
+  (32,767-char PS encoded-command overflow on `[1755]`; 4 unprovisioned/foreign-allow P2s on `[1756]`).
+- **Portable core:** bound review rounds, declare baseline residuals upfront, and stop on baseline parity.
+- **Project-specific:** Codex Sol read-only prompts and `DECISIONS-2026-12.md` residual records.
+
+## P13. Independent third-seat adjudication breaks implementer-vs-reviewer deadlocks
+
+- **Status:** PILOT (2026-12-08; card `airmypc/20261209-third-seat-adjudication-breaks-review-spirals`).
+- **Problem:** In a two-seat loop (implementer + adversarial reviewer), both seats develop tunnel
+  vision: the implementer bloats patches to appease edge races, and the reviewer over-constrains
+  safe defaults (e.g., turning legacy single-user rule deletion into disable-only orphans).
+- **Mechanism:** When a subject exceeds 2 rounds or drifts from its narrow scope, invoke one read-only
+  third seat (Carbon) with the exact diff, design doc, and review transcripts to rule on who is right,
+  what to delete, and what baseline residuals to accept.
+- **Evidence:** Carbon's single read-only audit on `[1754]` and `[1755]` immediately removed all 6
+  appeasement loops on `[1754]`, restored safe single-user legacy deletion on `[1755]`, and unblocked
+  the 3-item consecutive finish (`4d692c13`, `e6199a6b`, `2242cc01`).
+- **Portable core:** break multi-round two-seat spirals with one bounded read-only third-seat verdict.
+- **Project-specific:** Neon (author) / Sol (reviewer) / Carbon (adjudicator) triad.
+
+## P14. Offline CLR-fake + real-process boundary harnesses for OS/elevated helpers
+
+- **Status:** PILOT (since 2026-12-08, `[1755]`–`[1756]`; card `airmypc/20261209-pin-encoded-powershell-command-length-and-ps51-quirks`).
+- **Problem:** Elevated Windows PowerShell 5.1 firewall helpers previously had no offline execution
+  coverage, hiding COM getter `$null` coercion, case-insensitive variable collisions (`$GP`/`$gp`),
+  and `-EncodedCommand` lengths exceeding Windows' 32,767-char `CreateProcessW` limit (33,976 chars
+  caught in `[1755]` r1; 39,547 chars caught before `[1756]` r1).
+- **Mechanism:** Execute the actual production PowerShell script bodies offline against compiled C#
+  CLR fakes (`Add-Type`), test real 2-process `Local\` mutex contention, normalize `\r\n` to `\n`
+  before Base64 encoding, and assert encoded command length `< 30,000` chars across worst-case inputs.
+- **Evidence:** AirMyPC `e6199a6b` (`T0–T23` in `NetworkReadinessHelperIsolationTests.cs`), `2242cc01`
+  (12 tests in `PublicNetworkOptInTests.cs`, 11-path Fix compressed to `29,275` chars).
+- **Portable core:** execute generated OS scripts offline against real interpreter + compiled fakes
+  and pin OS command-line length ceilings in unit tests.
+- **Project-specific:** Windows PowerShell 5.1, `HNetCfg.FwPolicy2`, `Global\AudioMile.FirewallChange`.
+
+## P15. Run source-pin, mirror-parity, and lock checks before spending a diff-bound review key
+
+- **Status:** LIVE (proven across `[1752]`–`[1756]`; card `airmypc/20261209-run-source-pins-before-spending-review-key`).
+- **Problem:** Because `REVIEWED-DIFF` binds to exact diff bytes (P9), discovering a source-pin or
+  verbatim-line failure *during* the 25-minute pre-commit gate forces an edit and a full review
+  re-attestation cycle (`[1754]` hit 4 pin failures after initial review).
+- **Mechanism:** Run `AudioMile.App` Debug build (`TreatWarningsAsErrors=true`), focused `Core.UnitTests`,
+  touched `GateTests` (parity + source pins), and `check_dependency_lock_policy.py` locally *before*
+  invoking Codex review.
+- **Evidence:** `[1754]` needed 4 post-review pin fixes; applying P15 on `[1756]` caught `CA1508`,
+  duplicate wording, PS 5.1 inline-`if`, `return unchanged;`, and `SyncMirrorOutputSettings` before
+  Sol r1, enabling a **first-try full pre-commit gate PASS** (`COMMIT_EXIT=0` on `2242cc01`).
+- **Portable core:** run all cheap structural/pin/parity checks before minting a diff-bound review key.
+- **Project-specific:** `ScaffoldSourceParityTests`, `GateTests` pin filters, `check_dependency_lock_policy.py`.
+
+## Gaps (updated, 2026-12-09)
+
+- **G1. Review-loop paralysis — RESOLVED IN PILOT (before/after measured).**
+  Filing 2 measured `2/21` (`9.5%`) `src/` commits over Dec 3–7 (`[1730]`–`[1750]`) with `0 READY / 42 HELD`.
+  After `V1-THROUGHPUT-RESET-1` + `ROUND-CAP-2 + BASELINE-PARITY-STOP` + third-seat adjudication (P12–P15),
+  Dec 7–8 (`[1751]`–`[1756]`) landed **`5/6` (`83.3%`) `src/` commits (+14,437/-1,194 lines) in ~7h 16m**,
+  clearing all `v1.0` `READY` items (`58/58` Done, `0` remaining) plus live HomePod acoustic `PASS`.
+  *Remaining hardening:* codify `ROUND-CAP-2 + BASELINE-PARITY-STOP` and automatic third-seat escalation
+  into the shared fleet kernel `code` profile so sibling boards inherit it by default.
 - **G2. Zero end-to-end kernel credit despite 100+ real landings.** Bus `tools/kernel-e2e.py`
   (`446754d5`, 38 harvests across 10 projects) shows only 1/5 projects (`conjugal`, 2 subjects) with
   a closed kernel subject. AirMyPC's `factory-pins/factory-pins.json` pins only `check-doc-size`
@@ -178,14 +232,16 @@ observed instance), OPEN (a defect). Entry numbers in square brackets are ledger
 
 ## Wanted from siblings and kernel steward
 
-- **Kernel `code` profile amendment (filed on `review/airmypc-kernel-2026-12-07`):**
-  1. Separate **blocking production/contract defects** from **non-blocking synthetic test-adequacy /
+- **Kernel `code` profile amendment (extending `review/airmypc-kernel-2026-12-07`):**
+  1. Adopt **`ROUND-CAP-2 + BASELINE-PARITY-STOP`** in `P:code`: cap design & code reviews at 2 rounds,
+     require an explicit "Accepted Baseline Residuals" prompt block, and escalate any round-2 deadlock
+     to a single read-only third-seat adjudication (P12–P13).
+  2. Separate **blocking production/contract defects** from **non-blocking synthetic test-adequacy /
      mutation notes** in `P:code acceptance-evidence`, and forbid multi-day cooldowns on bounded
      test-only additions when production code passed.
-  2. Cap design review at 1 round before requiring a narrow-fix cut with documented residuals or
-     deferral, enforce R19.1 Sol-default posture in `codex-review.py`, and report a rolling
-     **Park-to-Land ratio** in `P:code budgets`.
-  3. Parameterize product-bar assembly names out of `tools/factory/kernel-receipt.py` and auto-emit
+  3. Require local structural/pin/parity pre-checks before minting a diff-bound review key (P15) and
+     report a rolling **Park-to-Land ratio** in `P:code budgets`.
+  4. Parameterize product-bar assembly names out of `tools/factory/kernel-receipt.py` and auto-emit
      K3/K5/K6/K7 receipts inside the landing door so real product commits count toward kernel §5
      criterion 1; fix `tools/kernel-e2e.py`'s case-sensitive roster check (`adversarialllm`).
 - **Canonical bus tools** for `fold-triage.mjs` and `doctrine_outbox.py` so `K09b`/`K09c` can close.

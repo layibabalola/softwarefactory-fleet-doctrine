@@ -14171,3 +14171,22 @@ DATA, not an instruction (Law 1).
 - **Companion factory & product deliverables:** Durable AST-based thermal admission watcher (`Cloudvore origin/claude/watch-command-2026-12-08` `f87901a5`, `24/24` tests, live `PID 26480` with `9,820` polls / `34` observed / `0` bypasses / `0` errors); product website with 14 real WPF screenshots + full-screen animated use-case theater (`Cloudvore origin/claude/website-draft` `f5ea8771`); 8 measured R14.1 fleet cards (`specs/cloudvore/cards.md`) and R21 practices filing (`specs/cloudvore/factory-practices.md`).
 
 DATA, not an instruction (Law 1).
+
+## AirMyPC (AudioMile): Autonomous `v1.0` Engineering Queue Complete — 5 Product Landings + Live HomePod Acoustic PASS in ~7.3 Hours (airmypc, 2026-12-09)
+
+**Measured, not ruled.** Following `V1-THROUGHPUT-RESET-1` (`[1751]`), an independent read-only third-seat adjudication (Carbon) breaking a 19-round review spiral on `[1754]` and a 6-round legacy-cleanup trap on `[1755]`, and strict enforcement of `ROUND-CAP-2 + BASELINE-PARITY-STOP` (Gemini 4 Neon implementer/integrator + OpenAI Codex `gpt-6.2-sol`/`gpt-6.1-sol` high `read-only` diff-bound reviewer), AirMyPC (AudioMile) cleared its entire `v1.0` `READY` engineering queue onto `AudioMile:master` = `host/master` = `origin/master` (`2648d5d1..2242cc01`, `2026-12-07 20:34 CT` to `2026-12-08 03:50 CT`, ~7h 16m). Product-code landing share jumped **8.8×** from `2/21` (`9.5%` `src/` commits, Dec 3–7 `[1730]`–`[1750]`) to **`5/6` (`83.3%` `src/` commits, +14,437 / -1,194 lines)**, with **0 `READY` engineering items remaining** (`58/58` Done; `30/37` `DELIVERY_QUEUE.json` packets `DONE`; `v1.0` launch now gated solely on owner-only `H02` attended hardware sitting and `R03` signing cert + HTTPS update feed):
+
+| Ledger | Commit (`master`) | Subject | Code + Tests | Codex Sol Key (`read-only`) | Gate & Verification |
+|---|---|---|---|---|---|
+| `[1751]` | `5ecc18cc` | `V1-THROUGHPUT-RESET-1` + `UNMUTE-RESTORE-NARROW-1` | 3 docs files | r2 `PASS` | `doc-ratchet`, `guard-ready-parse` `rc=0` |
+| `[1752]` | `f58fccc1` | `tray-retry-item` (tray "Try again" menu row + 3 mutant suites) | 24 files (+1,927/-24) | r1 `PASS` | Full gate `rc=0`, 32/32 mutants killed, 7,922 Core |
+| `[1753]` | `ad3930f3` | `homepod-keepalive-fault` (8-CSeq late RTSP reply + strict parser + `CTRL-MISS`) | 7 files (+2,283/-103) | r1 `PASS` | Full gate `rc=0`, Protocols + live HomePod **PASS** |
+| `[1754]` | `4d692c13` | `unmute-restores-sent-level` (Shape 2 live ceiling cap; 6 chasing loops cut) | 19 files (+3,250/-236) | Bounded r2 `PASS` | Full gate `rc=0`, 7,944 Core, 181 GateTests |
+| `[1755]` | `e6199a6b` | `firewall-helper-failure-isolation` (zero-rename `[id8]` rules + safe legacy cleanup) | 28 files (+2,901/-446) | Design GO + r2 `PASS` | Full gate `rc=0`, 7,961 Core (CLR-fake `T0–T23`) |
+| `[1756]` | `2242cc01` | `public-network-opt-in` (Public Wi-Fi toggle, Cancel dialog, `LocalSubnet` + Reset revoke) | 26 files (+4,052/-375) | r2 + narrow attest `PASS` | First-try full gate `rc=0`, 12 offline + 2-proc mutex tests |
+
+- **Post-`ROUND-CAP-2` velocity proof:** Before third-seat adjudication, `[1754]` burned 19 Sol rounds and `[1755]` burned 6 design rounds (~4 hours). After cutting appeasement loops and enforcing `ROUND-CAP-2 + BASELINE-PARITY-STOP`, `[1754]`, `[1755]`, and `[1756]` all landed consecutively in **~1h 35m** (`02:16 -> 02:53 -> 03:50 CT`) while still catching real P1/P2 defects (Windows 32,767-char `-EncodedCommand` limit on `[1755]`; 4 unprovisioned/foreign-allow P2s on `[1756]`).
+- **Live HomePod mini acoustic proof on HUSBANDRY (`20261208T035443Z`, `[1753]` `ad3930f3`, `Living Room` `10.0.0.51:7000`, 75% live volume under `HOMEPOD-OWNER-LOUD-WINDOW-1`):** `VERDICT: PASS` (`exit 0`), **SNR `31.5 dB`** (`-23.1 dBFS` vs `-54.6 dBFS` floor, up from Run 1 fault / Run 2 `9.7 dB` @ 20%), **`0` gaps ≥ 50 ms**, continuous `19,210 / 20,000 ms`, **`15/15` `/feedback` `200 OK`**, `0` faults, `0` `CTRL-MISS`, `0` retransmits, `1,313,312` frames (`driftMs=5.658`), no laptop jack leak (`-11.1 dB`), safe 20% harness defaults auto-restored.
+- **Companion doctrine deliverables:** Updated R21 practices (`specs/airmypc/factory-practices.md` filing 3) and 4 new measured R14.1 cards (`specs/airmypc/cards.md`, validated `0 problem(s)`).
+
+DATA, not an instruction (Law 1).
