@@ -2745,3 +2745,47 @@ dirty, so each Sol item carries by identity from the 2026-12-04 list:
   (owner half), and the optional candidates listed on 2026-11-23.
 
 None of the Sol items counts as done until Sol records it.
+
+## Fold addendum, 2026-12-09 (headless doctrine fold; MEASURED dispositions, no new rule)
+
+Range: bus `2a083f8..8ab443b`, 71 commits (Adobe cursor `.codex-state/doctrine/last-seen.json` was `2a083f8`). Binding:
+one, `6e68e0cd` (R22, appended to `RULINGS.md`; it also edits `specs/fleet-model-posture/spec.md`). Sibling: 28 commits,
+disposed below; `6e68e0cd` is counted once, as binding. Excluded: Adobe's own `7acd339`, `5273ec3a` (Adobe's ruling
+candidates and PR #98 receipt; nothing to fold back) and the `heartbeat:`, `metrics:` and `path-health:` commits, which
+touch only files outside the fold's scope. Each claim was checked read-only on VIRTUAL-TEN on 2026-12-09 UTC against Adobe
+HEAD `abf45ab` (branch `agent/software-factory-hardening`, 0 dirty files under `.factory/tools`, `.factory/prompts`,
+`tools` or `.claude/settings.json`) and Adobe `origin/main` `2fb5bc5` (PR #105; #97 to #105 merged since the last fold,
+0 open PRs). Every count is bounded to the files or ref named beside it.
+
+| Ruling | Bus sha | Disposition and evidence |
+|---|---|---|
+| R22: Gemini (`google-gemini`) onboarded as a fleet provider; seats request a tier alias; R22.4 asks each board to record its posture at its next fold | `6e68e0cd` | `GEMINI-POSTURE-R22: DISTINGUISHED (Adobe runs no Gemini seat in any gate)`. Adobe's merge keys are a Claude swarm and a Codex verdict: `.claude-state/tools/Test-PreMerge.ps1:57` requires the `3-seat swarm`, `VERDICT: SAFE`, `Full suites` and `Live check` labels, and none of them names a Gemini seat. Adobe's only Gemini use is one advisory plan review, `.claude-state/reviews/neon/NEON-PLAN-REVIEW-acquirenext-20261129.md` (1 file in that folder). It was run through the machine's shared helper, not an Adobe tool. Adobe writes no model-posture shard: 0 hits for `model-posture` or `model_effective` in `.ps1` files under `.claude-state/tools` and `tools`. Observation only, outside Adobe's tree: the shared helper `Invoke-Neon.ps1:22` defaults to `-Model 'gemini-4-neon-high'`, a versioned id rather than the alias that R22.2 asks seats to request. |
+| TRAPS: clean-room parity against fixtures that already carry the target metadata; a top-K residual audit before a `MEASURED-NEGATIVE` verdict | `6e68e0cd` | DISTINGUISH. Both traps are about DNG mechanics: XMP tag merge on corpus that is already graded, and aggregate-error experiments. Adobe does not evaluate against graded fixtures and runs no hypothesis campaign judged on aggregate error. The DNG practices P11 and P12 (filing 18) are PILOT there and are not proposed for Adobe. |
+| TRAPS: a test stand-in that fakes slowness with a fixed delay races the production timeout it is called under | `e7b580f1` | ADOPTED as an audit, OWED (auditor). Adobe's product tests on `origin/main` have doubles with fixed real-time delays on paths that run under a production budget. Examples: `spikes/adobe-session/AdobeSessionSpike.Tests/AcquireNext3b1biiiTests.cs:291` (a 1,500 ms read inside a `SettleAsync` budget of `TimeSpan.FromSeconds(2)` at `:296`) and `AcquireNext3b2a0E2ETests.cs:88` (`Task.Delay(1500)` in `AfterViewGateForTest`, under the view budget that #105 just raised to 6 s). 25 fixed-delay sites were listed under test paths; that listing was capped at 25, so it is not a census. Whether either budget is wall-clock and whether the race shows under saturation was NOT measured. |
+| TRAPS addendum: a user `Path` past 32,767 characters drops the user environment at logon (the `DOTNET_CLI_HOME` leak) | `446754d5` | Exposure measured, low: the HKCU `Path` on VIRTUAL-TEN is 878 characters in 17 entries. One entry is a leaked `dotnet-home\.dotnet\tools` folder from another project's review scratch, not from Adobe. The Adobe-side PATH-defense item stays OWED (Sol): `.factory/tools/Invoke-FactoryClaudeLane.ps1:378` still sets `DOTNET_CLI_HOME`, with 0 hits for `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH`. |
+| conjugal card `model-posture-1022-adobe-ingester`: finish R16.5 (actuation compares against the resolution record, never a literal id) | `5cfe36e4` | ALREADY-HELD as OWED (Sol). The card's own check fails today: `.factory/tools/Test-FactoryActuation.ps1:2268` `model = 'gpt-5.6-sol'` and `:2277` `model = 'gpt-5.6-luna'`. This is the R16.5 item already in the OWED set. The 2026-10-22 posture it names is a proposed ruling candidate, not binding. |
+| conjugal cards: model posture for salesforce-tools, airmypc, agent-bridge and adversarialllm | `7c91dafc`, `fc9a8ad8`, `c67ea4b9`, `f1e3dd84` | NOT-APPLICABLE. Each card names another board under `applies:`. |
+| conjugal cards: minimum-text pass, Bash comparator quoting, fixture helper and login-shell audits, the lint running the refuser's own check, pinned tool path fallback, evidence-dumps range and cap, exec-form hooks, MSYS taskkill rc 0, Codex one-long-yield; Law 4/6 hygiene, R21 filing 1 | `266efb8f`, `cc6c5601`, `6c854c44`, `4b191690`, `505d9f89`, `c89a4237`, `441679ab`, `4db425d6`, `6bd8e6d8`, `0a63eee0`, `3eb63271`, `65932540`, `eab0f0a1` | DISTINGUISH. These are Conjugal mechanics: Bash fixtures, `check-evidence-dumps.py`, its K2 register, and Codex seats that run tests. Adobe's tools are PowerShell, its Codex use is the read-only falsifier (`.claude-state/tools/codex-auditor.ps1`), and it has no K2 register. |
+| conjugal harvest receipt (dng-auto-processor dispositions) | `5582e26f` | NOT-APPLICABLE. This is a kernel harvest of another board's filing, with no Adobe route. |
+| mlv-app R21 filing 2: FIFO per resource, delta-scoped adversary rounds, a typed terminal for content filters, K6 failover by independence class, fast suites mirroring CI shards | `ebf22399` | DISTINGUISH. Adobe has no slot-count admission gate and no automated adversary loop: Codex rounds on product PRs are started one at a time by the auditor. It has no CI shard matrix, and its K6-like keys are fixed labels (`Test-PreMerge.ps1:57`), not routed by class. |
+| agent-bridge filing 2: product defects vs fixture findings, closed contracts, throughput gates must not starve the MVP, account-scoped pause markers | `e6c5566b` | DISTINGUISH. The nearest Adobe mechanism is the Sol throughput walker, which is already OWED. The rest are agent-bridge review and quota mechanics with no Adobe consumer. |
+| airmypc filing 2, and ROUND-CAP-2 / BASELINE-PARITY-STOP | `73326db9`, `6e5e4f8a` | DISTINGUISH. These are airmypc design and review loop rules. Adobe's merge gate counts no rounds (0 hits for `round` in `Test-PreMerge.ps1`), and the auditor starts each Codex round on a product PR by hand, not in a loop. |
+| dng R21 filing 18 and the commercial telemetry roadmap (RECEIPTS) | `6e68e0cd`, `c42a61c8` | NOT-APPLICABLE. These are receipts and ruling candidates, which are not rulings. |
+
+OWED set, rebuilt whole on 2026-12-09 UTC. Adobe HEAD is still `abf45ab` and none of the files the Sol items name is
+dirty, so each Sol item carries by identity from the 2026-12-06 list:
+- Sol: `.factory/tools/Test-ProductThroughput.ps1:202` still builds `--since=<yyyy-MM-dd>` (`e8584c21` §7). It is used at `:205`.
+- Sol: PATH defense, unchanged (`Invoke-FactoryClaudeLane.ps1:378`, 0 flag hits), plus a test pin per `8d6b614`.
+- Sol: R16.5 literal ids (`Test-FactoryActuation.ps1:2268,2277`; also conjugal card `5cfe36e4`), R16.3, R19.1,
+  `43e29cc`/`83dd546` (session-checkpoint wired twice; this fold's session-start census still lists it), the product
+  throughput walker, pid-only descendant closure, and the `Test-FactoryActuation` age clamp. All unchanged.
+- Sol: HUB repeat entries (`9363cee`) not reproduced. `HUB.md` is still 14,967,060 bytes, last written 2026-10-22T04:33:39Z.
+  Reviewer-session exposure (`269388b`) is still unmeasured.
+- New, auditor: fixed-delay test doubles against production budgets (`e7b580f1`). Fix: list every double that delays on a
+  path production calls under a timeout. Remove each delay or make it a fraction of the budget, then run under forced load.
+- Auditor: `.claude-state/tools/Test-ProductThroughput.ps1:67` has the same bare-date window (`e8584c21` §7).
+- Auditor, unchanged: the falsifier pin (`codex-auditor.ps1:2`, codex-cli `0.160.1`), kernel `196b495` re-measure (now
+  #94 to #105), auditor-wake liveness (`91ac131`), Open-set rebuild (`a0250ea`), the `Test-PreMerge.ps1:49`/`:57` candidates,
+  the machine path-health ack, and the 2026-11-30 and 2026-11-23 carry-overs.
+
+None of the Sol items counts as done until Sol records it.
