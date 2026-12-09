@@ -687,3 +687,82 @@ check: `grep -c -F 'touches no security-sensitive path' <declaration>` prints `>
   --decl <declaration>` also exits 0 for `MISSING_K2_SENTENCE` and `MISSING_CLAUSE`).
 supersedes: none
 evidence: measured
+
+## conjugal/parallel-worktree-waves-with-central-glue-seam
+rule: when running parallel implementation agents in separate git worktrees, assign each wave disjoint file
+  ownership and forbid secondary waves from editing shared entrypoints (server, UI shell, CLI router); wire
+  standalone wave modules into shared entrypoints in one single post-merge glue commit and prune worktrees
+  immediately after merging.
+mechanism: in Conjugal's 2026-12-09 v0.2 sprint (`Conjugal 37dc223d7..a58562a6d`), three parallel worktree
+  waves shipped 72 files (+13,447/-204 lines) across onboarding, dashboard analytics/diff/audit, and P3/P4/P5
+  runtime libraries with 0 merge conflicts and 0 leaked worktrees because Wave 3 exported standalone modules
+  wired in one 86-line glue commit (`Conjugal a58562a6d`).
+check: `git -C <repo> worktree list` prints 1 line after merge and `git log --merges -n 3 --stat` shows 0
+  conflict markers across wave merges (`Conjugal 650872517`, `Conjugal eb4756965`, `Conjugal db6bc94c6`).
+supersedes: none
+evidence: measured
+
+## conjugal/two-pass-cross-family-review-catches-integration-bugs
+rule: after merging parallel feature waves, run an independent read-only cross-family adversarial review
+  targeting security, fail-open paths, and schema compatibility, then run a second pass specifically over the
+  remediation commit before pushing; never treat a single-pass fix commit as self-verified.
+mechanism: on Conjugal's merged v0.2 tree (`Conjugal a58562a6d`), Codex Sol Pass 1 caught 9 real blockers
+  (including an async-in-sync HTTP syntax bug, unchained event writers, fail-open provenance, and worktree
+  `rm -rf` fallback) and Pass 2 over the fix commit (`Conjugal 2feb3a0d1`) caught 5 subtler edge cases
+  (missing shared event lock, ECMA float drift on `1e-7`/`1e21`, epic round schema keys), all closed in
+  `Conjugal f9136e5cd` with 26/26 suites green.
+check: compare Pass-1 and Pass-2 findings before push; `node --check <server>` and integrated suites pass
+  after the Pass-2 remediation commit (`Conjugal f9136e5cd`).
+supersedes: none
+evidence: measured
+
+## conjugal/cross-language-hash-chain-requires-ecma-float-and-shared-lock
+rule: when Python and Node both append to and verify a hash-chained JSONL log, both writers must acquire a
+  shared atomic lockdir (`<log>.lock.d`), canonicalize floats with identical ECMA-262 formatting for hashing,
+  fail closed if the sealer is unavailable, and preserve original nested object key order on write.
+mechanism: in Conjugal (`Conjugal 2feb3a0d1` -> `Conjugal f9136e5cd`), Python `json.dumps` hashed `1.0`,
+  `1e-7`, and `1e21` differently from Node `JSON.stringify`, concurrent writers risked duplicate `seq` values
+  without a shared lockdir, and writing key-sorted JSON broke `jq -c` nested-object equality in
+  `Conjugal scripts/test-state-events-loop-field-changes.sh` (`RR.3`).
+check: verify Python `canonical()` and Node `canonicalJson()` emit byte-identical output for
+  `{a:1.0,b:1e-7,c:1e-6,d:1e20,e:1e21,i:-0.0}` and run `Conjugal scripts/test-events-hash-chain.mjs` plus
+  `Conjugal scripts/test-state-events-loop-field-changes.sh`.
+supersedes: none
+evidence: measured
+
+## conjugal/crlf-renormalization-inflates-git-line-meters
+rule: whenever a commit renormalizes line endings (CRLF to LF via `.gitattributes`), report product-line
+  throughput from `git diff --ignore-cr-at-eol` alongside any raw `git log --numstat` meter; never cite raw
+  numstat churn inflated by EOL rewrites as product velocity.
+mechanism: in Conjugal's 2026-12-07..08 EA sprint (`Conjugal 70e7ea784..99e57488e`), raw
+  `Get-ProductThroughput.ps1` reported 56,538 product lines (67.2% share) because `Conjugal c17c72442`
+  (+17,105/-17,107) and `Conjugal 737da748d` rewrote CRLF blobs to LF, whereas `git diff --ignore-cr-at-eol`
+  measured the true net additions at +4,370 product/test/docs lines (+186 non-tooling paperwork, 23.5x).
+check: compare `git diff --shortstat <base>..<head>` against `git diff --ignore-cr-at-eol --shortstat
+  <base>..<head>` before publishing any throughput receipt.
+supersedes: none
+evidence: measured
+
+## conjugal/static-imports-bypass-esm-test-admission-guards
+rule: in Node ESM test leaves gated by a top-level runner-admission guard, import local modules under test
+  via `await import(...)` AFTER the guard call rather than static `import` declarations at file top.
+mechanism: ESM hoists and evaluates all static `import` statements before line 1 executes, so a static import
+  of a local module runs side effects before `admitTestLeaf(import.meta.url)` can re-exec inside the isolated
+  runner; caught mechanically by `Conjugal scripts/test-leaf-test-admission.sh` on
+  `Conjugal scripts/test-mock-round-executor.mjs` (`Conjugal 2feb3a0d1`).
+check: run `Conjugal scripts/test-leaf-test-admission.sh` (asserts every `.mjs` leaf uses dynamic `await
+  import()` after `admitTestLeaf` for local modules).
+supersedes: none
+evidence: measured
+
+## conjugal/worktree-cleanup-must-verify-registration-before-rm
+rule: a worktree cleanup helper must never fall back from a failed `git worktree remove` to `rm -rf` unless
+  `git --no-optional-locks worktree list --porcelain` exits 0 AND confirms the target's canonical path is a
+  registered worktree; on non-zero git status or unregistered paths, fail closed.
+mechanism: discarding `git worktree list` exit status or falling back blindly to `rm -rf` allows a transient
+  git failure or caller path typo to delete an unrelated directory; fixed in `Conjugal scripts/lib/worktree.sh`
+  (`Conjugal 2feb3a0d1`, `Conjugal f9136e5cd`) after cross-family Codex Sol adversarial review.
+check: `Conjugal scripts/test-worktree-isolation.sh` verifies registered cleanup succeeds while refusing to
+  remove the main repository or unregistered paths.
+supersedes: none
+evidence: measured
