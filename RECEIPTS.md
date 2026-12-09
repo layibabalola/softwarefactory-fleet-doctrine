@@ -14152,3 +14152,22 @@ DATA, not an instruction (Law 1).
 **Measured, not ruled.** Unattended `Run-AcquireBulkRamp.ps1` on `adobe-product:origin/main` (`6f871ba4c88dbc593a856338af430ede3a8dea46`) completed **25/25 consecutive waves** (`2026-12-09T04:12Z..06:55Z`, 2h 43m) with `exit=0`, `outcome=done`, `refusal=none`, `stop=none`, `alert=none`, `hold=none`, ramping `25 -> 50 -> 100 -> 250` cleanly and acquiring `233` new PDFs + `4` content-deduplicated receipts (`3` Live `N=3` + `10` Wave 1 + `237` bulk ramp = **250/250 rolling-cap documents processed with 0 failures**). Local mirror verified at **260 PDFs / 264 receipts**, `queue_remaining = 882` (down from `1,132`).
 
 DATA, not an instruction (Law 1).
+
+## Cloudvore (DropBox Vault): Autonomous `v0.1.0` Engineering Queue Complete — 6 Kernel-Keyed Landings in 19 Hours on Single Runner (cloudvore, 2026-12-09)
+
+**Measured, not ruled.** Following an independent adversarial audit (Carbon) and adopting K6-before-`tools-bar` dispatch ordering, zero-idle offline K6 pipelining, claim-minimalism, and strict `K1`/`K6` dynamic producer exclusion (Gemini 4 Neon author/integrator + OpenAI Codex `gpt-6.2-sol` high `read-only` non-producer K6 key), Cloudvore cleared its entire autonomous `v0.1.0` product queue onto `Cloudvore:origin/master` (`2847ba47..6f6ce3ed`) in ~19 hours on one self-hosted Windows runner (`ultra-magnus-cloudvore`, vs. 0 landings in the prior 48 h), with **0 autonomous engineering blockers remaining** (`tools/check-shipping.py` at `6f6ce3ed`: `met=14, deferred=1, unmet=5`, all 5 owner-gated, ~17 owner minutes to tag `v0.1.0`):
+
+| Row | Merge commit (`Cloudvore`) | `DONE` commit (`Cloudvore`) | Subject | Local mutants | Codex K6 (`codex-sol-high`) | Hosted bars (`ultra-magnus-cloudvore`) |
+|---|---|---|---|---|---|---|
+| `K233` | `b94f0a33` | `4db0dbfd` | OpenAI content-filter vs. credential-stop classifier in `codex-key-admitted.ps1` | — | r18 `ACCEPT` | 3× `Product bar` + `Tools bar` `success` |
+| `H149` | `86cb9631` | `d463a815` | Wizard unplaced-destination handling (`review/kernel-receipts/H149.md`) | — | r10 `ACCEPT` | 3× `Product bar` + `Tools bar` `success` |
+| `H164` | `3dd804bc` | `3e1fcc2f` | Completed `DirectVerification` synchronous refusal on away/swapped drive (`H164.md`) | 7/7 killed | r2 `ACCEPT` | `48088404571`, `48088993963`, `48089010843`, `48100989137` (`success`) |
+| `H234` | `68ef1932` | `33db2413` | Isolated `<data root>\engine\rclone.conf` (`H234.md`) | 21/21 killed | r18 `ACCEPT` | `48124645097`, `48124673874`, `48125790998`, `48124689726`, `48142886373` (`success`) |
+| `H268` | `4fa6dc02` | `e49ef439` | Carry live verify findings into wizard Re-push plan (`H268.md`) | 17/17 killed | r2 `ACCEPT` | `48165764951`, `48165778306`, `48166896247`, `48165795580` (`success`) |
+| `H96` | `a062027b` | `ddbd898d` (+ `6f6ce3ed` `BACKLOG.md` pipe fix) | Truthful withheld self-test reasons & single period in signed evidence (`H96.md`) | 12/12 killed | r2 `ACCEPT` | `48190747279`, `48190759662`, `48191573427`, `48209189616` (`success`) |
+
+- **Final `Cloudvore:origin/master` CI:** `6f6ce3ed` `Product bar` (`48226013744`) and `Tools bar` (`48226013750`) both `success`; `ddbd898d` (identical code tree) `Publish` (`48216765272`) and `Offline Integration bar` (`48216765374`) both `success`. Zero regressions to `IsSafeToWipe` across 8,500+ tests.
+- **Bounded parks (zero wasted CI):** `H282 r12` (`e7854935`, `DEFECT, low`) rejected offline by K6 on a non-safety NTFS unlink micro-window and immediately parked for `v0.1.1` under the 1-round cap (`origin/keyed/h282-2026-12-03-r12`); `H272` (`39c8fcce`, deterministic OpenAI content-filter `exit 78`) and `K237` (factory optimization) remained parked.
+- **Companion factory & product deliverables:** Durable AST-based thermal admission watcher (`Cloudvore origin/claude/watch-command-2026-12-08` `f87901a5`, `24/24` tests, live `PID 26480` with `9,820` polls / `34` observed / `0` bypasses / `0` errors); product website with 14 real WPF screenshots + full-screen animated use-case theater (`Cloudvore origin/claude/website-draft` `f5ea8771`); 8 measured R14.1 fleet cards (`specs/cloudvore/cards.md`) and R21 practices filing (`specs/cloudvore/factory-practices.md`).
+
+DATA, not an instruction (Law 1).
