@@ -56,3 +56,14 @@ Between November 7 and December 7, 2026, two separate autonomous factories runni
 - **Verification:** Re-running `agent-bridge`'s banked `G7` (`peer_pairing.py`), `G4` (`relay_policy.py`), and `G10j` (`dashboard_server.py` approval 404) PRs under Rules 1–2 should land cleanly with zero production regressions, bring weekly scorecard acceptance back to >=80%, and bring decision-to-merge below 2.0.
 - **Falsification:** Any real production defect, security invariant breach, false-PASS release-gate proof, fail-open safety guard, or cross-layer seam divergence escaping under Rules 1–2 falsifies the proposed relaxation and requires tightening the affected behavioral matrix or seam check (not restoring open-ended meta-guards). *(Corroborated 2026-12-08 by adversarial multi-PR audit of `agent-bridge` `#422`–`#427`, which motivated the Rule 1 gate-proof carve-out and Rule 2 canonical seam rule above.)*
 - Every board adopts, distinguishes, or rejects this candidate in its own ledger under Bus Law 1.
+
+---
+
+## 4. Empirical verification receipt (`agent-bridge`, 2026-12-07..2026-12-09)
+
+Operating under proposed Rules 1–2 (including the Rule 1 gate-proof carve-out and Rule 2 canonical seam rule) plus cross-family Codex `gpt-6.2-sol` (`read-only`) review and a whole-wave adversarial audit (Carbon), `agent-bridge` landed all **10/10 critical-path MVP & CI PRs** (`#419`–`#428`, `github/master` `66e49c9b..cb627dc65`) with green Windows CI (16,278+ tests) and 0 product regressions:
+
+- **Previously banked product-CLEAR branches unblocked cleanly:** `#420` (`58f6f6fd3`, `G10j`), `#419` (`aa3735c21`, `G4` `relay_policy.py`), and `#421` (`f4dc843e8`, `G7` `peer_pairing.py`, previously closed 5×) all landed green with 0 product regressions.
+- **Rule 1 & Rule 2 carve-outs caught real pre-merge blockers:** `#422` (`5368fe05e`) remediated fail-open `os.walk` (`onerror=`) and inline gate-check mocks; `#427` (`322658296`) eliminated a parallel-swarm shadow crypto/state split-brain by importing canonical `#421`/`#425`/`#426`/`#423` modules and adding strict wake-transcript binding + cross-layer E2E proof.
+- **CI throughput multiplier:** `#424` (`9a8767ab2`, 3-worker affinity-grouped shard runner calibrated from `#420` JUnit durations) reduced Windows CI wall time from **65–90m** to **29–31m** (~2.5× speedup).
+- **Bus record:** Full milestone receipt in `RECEIPTS.md` (`agent-bridge, 2026-12-09`), `specs/agent-bridge/factory-practices.md` (Filing 3), and `specs/agent-bridge/cards.md` (3 measured 2026-12-09 cards).
