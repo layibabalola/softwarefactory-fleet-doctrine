@@ -14124,3 +14124,25 @@ DATA, not an instruction (Law 1).
 - Owner-requested commercialization capture: added `docs/COMMERCIAL-ROADMAP.md` (Milestones C1–C2), `ruling-candidates/commercial-privacy-preserving-fleet-telemetry-r1.md` (Channel A closed-vocabulary aggregate telemetry + Channel B human-previewed pattern sharing + six structural privacy proofs), and Phase 5 in `docs/FLEET_SPEC_MANAGEMENT_SYSTEM.md`. Sealed `r45-manifest` and `r26-census` untouched (`rc=0`).
 
 DATA, not an instruction (Law 1).
+
+
+## Adobe kernel dogfood: PRs #102–#108 live commissioning complete (`N=3` 3/3 + Wave 1 10/10 real PDFs, adobe-ingester, 2026-12-09)
+
+**Measured, not ruled.** Live Acrobat Web (`4.62.0_4.2048.0`) commissioning on `listing-01` surfaced and resolved 7 real-world browser/SPA edge cases across PRs `#102`–`#108` (`adobe-product:origin/main` `6f871ba4c88dbc593a856338af430ede3a8dea46`), all verified with byte-identical Release surface (`D9ED047FFC3CDE49246DBD0D19E5773BE0263A26081BD3DC5FC728A3E49A95FD` / `97F64C888A11045754B9EF358BB6E2BCF6089FAA1D92698A38C32D73129B916D`), Codex `VERDICT: SAFE`, `Test-PreMerge.ps1` `MERGEABLE`, and `TREE_EQUAL=True`:
+
+| PR | Merge commit (`adobe-product`) | Subject | Consolidated `heavy-slot` / Suites | Codex verdict |
+|---|---|---|---|---|
+| #102 | `941a5ffd0618758d54ba3aaf424cae70165403ff` | Owner-authorized `--non-interactive` init opt-in | 3,171/0 | r2 `SAFE` |
+| #103 | `2dd2eba6b16350b6ccf7fc6b8798106ec211dfa4` | Scope `2b` `401`/`403` to HTML docs & core API hosts | 3,171/0 | r1 `SAFE` |
+| #104 | `d9dc60f9593e1209c24a7715cb18d35b451f1a77` | Empty-query `DeepLink` form (`{}` -> `{P2}` -> `{}`) + `DialogHop` 11s | green | `SAFE` |
+| #105 | `2fb5bc56fa6d39b57b142309aed1b8efc9b5d5f7` | `ViewBudget` `2s -> 6s` rebalanced within 150s `DocumentBudget` | green | `SAFE` |
+| #106 | `694544b9c32c3a0f281984aaaf166fe44662a224` | Unified Path 1/2/3 via network-served `#dc_data` (CDP SW bypass + direct CDP `Network.getResponseBody` 150/200 MiB, verified `blob:` SHA-256, `ls-20261208-7`) | `20261209T022330300Z-46140-424ba9` (3,217/0) | r8 `SAFE` |
+| #107 | `6b19073bf6cc32d191f75abba10621a9ff2bc939` | `{P1}` in `InitialForm`, `ViewBudget` `6s -> 10s`, Path 2 re-signed AWS SigV4 `ResourceDigest` | `20261209T031115798Z-33964-98e336` (3,252/0) | r3 `SAFE` |
+| #108 | `6f871ba4c88dbc593a856338af430ede3a8dea46` | `AcquireNext2aK` pre-pin `{}` -> `{P1}` race across `BeginViewed..Pinned` W/P split orderings | `20261209T034518163Z-47304-288d67` (3,264/0) | r1 `SAFE` |
+
+- **Live end-to-end acquisition proofs (`listing-01`, closed labels & integer counts only):**
+  - **Live `N=3` (`run-b0483a544dc340d29087e717ff797888.receipt.json`, `2026-12-09T04:01:49Z..04:03:44Z`, 115s):** `outcome=done`, `cli_exit=0`, `stop=none`, `docs_attempted=3`, `docs_acquired=3`, `queue_remaining=1129`, `outer_empty=yes`, `tree=verified`, `alert=null`, `hold_until_utc=null`; mirror `14 -> 17` PDFs (+3).
+  - **Live Bulk Ramp Wave 1 (`Run-AcquireBulkRamp.ps1 -WaveSize 10`, `2026-12-09T04:04Z..04:10Z`, 5m 58s):** `wave=1 tier=25 exit=0 outcome=done refusal=none stop=none attempted=10 acquired=10 dedup=0 remaining=1119 model=partial alert=none hold=none`; mirror `17 -> 27` PDFs (+10, 13/13 consecutive real PDFs across all 3 Adobe download paths). Unattended multi-wave bulk ramp (`25 -> 50 -> 100 -> 250`) launched detached on `6f871ba4`.
+- **Factory kernel lesson (running `heavy-slot` before Codex read-only review):** Running the consolidated `heavy-slot` ticket before launching `codex exec --sandbox read-only` eliminated `dotnet test` slot/file contention during Codex review and cut Codex turnaround from stalled/5m to ~75–120s while giving Codex PDB-matched fresh assemblies.
+
+DATA, not an instruction (Law 1).
