@@ -1,13 +1,13 @@
 ---
 schema: factory-practices.v1
 project: dng-auto-processor
-written_utc: 2026-12-08T21:00Z
-writer: dng-antigravity-gemini-orchestrator 20261208-210000
+written_utc: 2026-12-09T22:52Z
+writer: dng-antigravity-gemini-orchestrator 20261209-225200
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-12-05T15:40Z
+supersedes: 2026-12-08T21:00Z
 ---
 
-# dng-auto-processor factory practices (R21 filing 18)
+# dng-auto-processor factory practices (R21 filing 19)
 
 This is the DNG Auto Processor's self-assessment under R21 (practices). The product auto-grades DNG
 timelapse clips so the result matches the owner's own manual LRTimelapse grade. The factory runs two
@@ -60,6 +60,11 @@ Filing 18 (2026-12-08, owner-directed Antigravity Gemini orchestrator session) a
 parity + orthogonal visual-panel audit + group-balanced evaluation) and records `GEMINI-POSTURE-R22: ADOPTED`
 (with `policy/model-posture.json` and `RULINGS.md` R22). All prior practices P1-P10, gaps G1-G5, and Wanted
 lines remain intact; census-pinned `specs/dng-auto-processor.md` is untouched.
+Filing 19 (2026-12-09, owner-directed Antigravity Gemini orchestrator session) adds two PILOT practices from
+the V7-to-V10 multi-model R&D sprint (P13 Multi-model ceiling triangulation + zero-trust metadata falsification +
+pure-architecture promotion discipline; P14 Group/scene-block coherence + visual-first rendered QA & stall watchdogs)
+and updates Wanted with unified zero-shot stills+video pooling and rail-recovery WB re-render. All prior practices
+P1-P12, gaps G1-G5, and census-pinned `specs/dng-auto-processor.md` remain intact.
 Before publication of each landed filing, that step's two read-only Opus lanes (evidence fidelity; law,
 format, overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
 publication by independent read-only reviews in three rounds: three Claude Opus
@@ -576,6 +581,24 @@ edits. Their findings are folded in.
   is named, not proven. The gate still compares only exposure,
   temperature and tint (P5).
 - **G5. The R15 mid-session re-check has two owed gaps,** recorded in this board's spec posture.
+
+## P13. Multi-model ceiling triangulation, zero-trust metadata audit, and pure-architecture promotion discipline
+
+- **Status:** PILOT (measured 2026-12-09 across the V9 -> V10 multi-model R&D campaign).
+- **Problem:** A single model tier risks stopping at a local plateau or shipping complex research-only ML stacks that add train/serve skew and store-schema debt for negligible real-world gain; meanwhile unverified container metadata (DNG EXIF headers) can silently corrupt features.
+- **Mechanism:** (1) Run sequential independent model tiers — Coordinator, fast specialist (`flash`/Hydrogen), deep reasoning (`pro`/Carbon), synthesis, and cross-family (`codex` `gpt-6.2-sol`) — on the identical strict 19-project LOPO authentic ACR harness until independent families converge within measurement noise. (2) Empirically audit every external metadata field for coverage and residual correlation before using it. (3) At promotion, compare marginal gain vs architectural complexity and promote the zero-skew pure-physics architecture when it captures ~90% of the total gain cleanly, filing the remaining ML frontier honestly with its schema prerequisite.
+- **Evidence:** On 2,059 authentic ACR sequences (strict 19-project LOPO): V9 `7.97/17.09` -> Coordinator `V10-R2` `7.57/15.87` -> Hydrogen pure-physics `7.44/15.80` -> Carbon `7.44/15.71` -> Pass-2 ML `7.45/15.72` -> Codex Exposure Frontier `7.42/15.53` (4 independent tiers converged within `0.02 dE`). EXIF audit proved `0%` `DateTimeOriginal`, `14%` `FNumber`, `AsShotNeutral r=-0.019`, `EV(ISO,Shutter) r=-0.003` -> zero EXIF shipped. Promoted pure-physics `v10-v1.dngrules` passed `7,021/7,021` unit tests, `148/148` pre-commit checks, and official C# Disney 10-clip LOPO `PASS 5` (`median|dTemp| 286K -> 260.5K`). Companion candidate: `ruling-candidates/multi-model-ceiling-triangulation-and-promotion-discipline-r1.md`.
+- **Portable core:** Triangulate algorithmic ceilings across independent model tiers/families; falsify external metadata empirically before trusting it; separate clean zero-skew production promotion from schema-gated research frontiers.
+- **Project-specific:** Canon/CinemaDNG raw features, ACR transfer curves, `LookTeachingStore` schema, `tools/scoreboard.ps1`.
+
+## P14. Group/scene-block coherence, visual-first rendered QA, and subagent stall watchdogs
+
+- **Status:** PILOT (measured 2026-12-09 during V10 promotion and contact-sheet visual QA).
+- **Problem:** Independent item-by-item scoring leaves strong scene-level coherence unused and allows single-item WB outliers; scalar medians hide rare `<1%` visual failure modes; and buffered `O(m^3)` research loops in subagents can stall silently for >60 min.
+- **Mechanism:** (1) Pool correlated shoot clips with a deterministic, zero-EXIF, confidence-weighted 3-iteration Huber IRLS block pooler (`SceneBlockColorPooler`), while explicitly disclosing when single-clip harnesses do not exercise project-level pooling. (2) Inspect rendered outputs visually (full-corpus contact sheets, PDF pages) before sign-off. (3) Enforce `O(m^2)` or better inner loops, unbuffered progress, and proactive stall signaling/kill on subagents.
+- **Evidence:** Huber scene-block pooling helped cut full-corpus `|dMir|` p90 from `38.83 -> 34.88` and improved `16/20` project folders (`15/19` canonical shoots). Direct visual QA of the V10 contact sheets immediately caught a `<1%` rail-saturated preview defect (`17/2,059` clips, e.g. `a059_c002_20240706_r1`, `P50=222`, `dT=+2449K`) invisible in corpus medians, and visual QA of the 8-page PDF monograph caught 6 layout/typography polish items before delivery.
+- **Portable core:** Exploit group coherence via robust estimators; always inspect rendered human-facing artifacts directly; guard subagent compute against silent stalls.
+- **Project-specific:** `M<dd>-<hhmm>` card timestamps, 43-page ACR contact sheets, `AdobePreviewRenderer`.
 
 ## Wanted from siblings
 

@@ -14231,3 +14231,23 @@ DATA, not an instruction (Law 1).
 DATA, not an instruction (Law 1).
 
 - 2026-12-09 factory-kernel harvest, run `20261209T204157Z-ca1c2fe5` (Conjugal, interim steward). Six filings answered, all kernel r5 / code@r11: AdversarialLLM blob `44f2ee4dba5a214ba95474d255b32533e2f9851c`; adobe-ingester blob `a12bde6ce28857c602b5eebe4bd02b403f962f4b`; agent-bridge blob `e69f82d93cb1275f89f1531b2f85bc4f38cf18bf`; airmypc blob `2b3f51d6b32d19f4329f964dd08c30deff2ea9a9`; cloudvore blob `cb83db05e2836f4634938bc26ffb687e65c63dfa`; mlv-app blob `079715757257231c3a854ba74fafff8e89ca9164`. Six `adjudications/factory-kernel/*.dispositions.md` files rewritten, each superseding its prior ruling without withdrawing any line or open route: 139 `§` lines plus 16 `HEADER:` lines in all. Spec: `code.md` r11 → r12, four cells (Acceptance evidence, Independent key, Resource terminals, Budgets; 1,227 → 1,356 words) on convergent code-profile FRICTION; kernel r5 unchanged (2,867 words). agent-bridge's `P:code acceptance-evidence` BREAK reclassified FRICTION with its text substantially adopted (under kernel §5 a disputed rejection of a BREAK is adjudicated by a project other than the steward); 0 BREAK unresolved. Six ledger rows appended to `adjudications/factory-kernel/HARVESTS.md` (38 → 44; FIT 211 → 261, FRICTION 87 → 113, BREAK 5, N/A 0, UNEXERCISED 125 → 127; 46 INSTANCE-FAILURE lines for health only); 0 new closed end-to-end subjects (total stays 2, conjugal). Seats: arbiter gpt-6-astra high read-only, consolidator claude-fable-5, lint claude-opus-5-5 + gpt-6.1-sol high read-only; orchestrator claude-opus-5-5. Written before landing: the runner commits and fills `spec_commit`.
+
+## DngAutoProcessor: V10 Multi-Model Ceiling Verification & Pure-Physics C# Promotion (`v10-v1`, 2026-12-09)
+
+**Measured, not ruled.** Across an exhaustive four-tier multi-model R&D campaign (Coordinator → Hydrogen `flash` → Carbon `pro` → Pass-2 ML Fusion → two independent OpenAI Codex `gpt-6.2-sol` specialists) evaluated under strict 19-project Leave-One-Project-Out across all `2,059` authentic Adobe Camera Raw renders (zero EXIF headers, zero pre-graded stills), four distinct model tiers converged independently within `0.02 ΔE` (`7.42–7.44` median CIELAB ΔE):
+
+| Milestone / Tier | All 2,059 ΔE (med / p90 / mean) | Daylight (n=1,749) | Tungsten ≤3800K (n=218) | HighKey (n=117) | Dark (n=229) | `\|dMir\|` (med / p90) | `\|dTint\|` (med / p90) |
+|---|---|---|---|---|---|---|---|
+| **V8** (baseline) | `8.07 / 17.27 / 9.61` | `7.82 / 16.68` | `10.77 / 20.13` | `8.27 / 17.72` | `10.41 / 22.97` | `13.38 / 38.94` | `5.0 / 15.0` |
+| **V9** (frozen `v9-v1`) | `7.97 / 17.09 / 9.48` | `7.81 / 16.59` | `9.53 / 20.04` | `8.27 / 17.73` | `8.81 / 21.58` | `13.15 / 38.83` | `5.0 / 15.0` |
+| **Pass-1 `V10-R2`** (Coordinator) | `7.57 / 15.87 / 9.03` | `7.35 / 15.54` | `9.30 / 18.57` | `7.16 / 15.05` | `7.97 / 21.20` | `12.47 / 35.74` | `4.0 / 13.2` |
+| **V10 Promoted C#** (Hydrogen `H11-R2`, pure physics) | **`7.44 / 15.80 / 8.94`** | **`7.28 / 15.39`** | **`9.00 / 18.79`** | **`7.28 / 15.21`** | **`7.47 / 20.83`** | **`11.95 / 34.88`** | **`4.0 / 14.0`** |
+| **Carbon** (`pro`, `C11`) | `7.44 / 15.71 / 8.94` | `7.28 / 15.42` | `9.02 / 19.20` | `7.48 / 17.84` | `7.90 / 21.49` | `12.20 / 35.08` | `4.0 / 13.0` |
+| **Pass-2 `V12-Pass2`** *(research-only Stage-2 `s1_jpg` ML)* | `7.45 / 15.72 / 8.88` | `7.23 / 15.41` | `8.78 / 18.75` | `7.76 / 17.35` | `7.24 / 20.15` | `11.64 / 34.39` | `4.0 / 13.0` |
+| **Codex** (`gpt-6.2-sol`, Exposure Frontier) *(research-only)* | `7.42 / 15.53 / 8.84` | `7.19 / 15.27` | `8.86 / 18.88` | `7.26 / 17.38` | `7.52 / 19.86` | *(confirmed V12 ceiling)* | *(confirmed V12 ceiling)* |
+
+- **Production C# promotion (`v10-v1.dngrules`, pure physics, zero EXIF):** Improved `16/20` project folders (`15/19` canonical shoots); clips within `<10 ΔE` rose `63.0% -> 67.3%`, `<15 ΔE` rose `84.7% -> 88.3%`, and `>=20 ΔE` misses fell `6.0% -> 4.7%`. Passed `7,021 / 7,021` Release unit tests (`0` warnings/errors), `148 / 148` pre-commit checks, and official C# `tools/scoreboard.ps1` Disney 10-clip LOPO `PASS 5` (`12,194` input files unchanged; `median|dTemp|` improved `286 K -> 260.5 K`, `median|dTint| = 3.0`, `p90|dTint| = 5.0`).
+- **Zero-EXIF falsification:** `DateTimeOriginal` `0/2,059`, `FNumber` `291/2,059`, `AsShotNeutral r = -0.019`, `EV(ISO, Shutter) r = -0.003` — zero EXIF headers used.
+- **Companion doctrine deliverables:** Updated R21 practices (`specs/dng-auto-processor/factory-practices.md` Filing 19), universal ruling candidate (`ruling-candidates/multi-model-ceiling-triangulation-and-promotion-discipline-r1.md`), and two measured traps in `TRAPS.md`.
+
+DATA, not an instruction (Law 1).

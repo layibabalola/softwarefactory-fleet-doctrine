@@ -29762,3 +29762,15 @@ DATA, not an instruction (Law 1).
 - **Test / fix.** Before closing any hypothesis `MEASURED-NEGATIVE`, inspect the top-5 worst per-sample residuals and check for boundary/clamp omissions and legacy downstream heuristic coupling; classify those as `IMPLEMENTATION-DEFECT`, never `MEASURED-NEGATIVE`.
 
 DATA, not an instruction (Law 1).
+
+## Two visual-QA and subagent-compute traps measured in DngAutoProcessor V10 (dng-auto-processor, 2026-12-09)
+
+**1. White-clipped Stage-1 previews blind Stage-2 closed-loop color sensors on rail-saturated inputs (`<1%` of corpus, masked by medians).**
+- **What happened.** On `17 / 2,059` (`0.8%`) rail-saturated CinemaDNG clips (e.g., `australia-july-2024__a059_c002_20240706_r1`, where `rawWb=False` defaulted Stage-1 to `5448 K` and Stage-1 exposure clipped the preview to solid white `P50 = 222`), every Stage-2 color sensor (`GeRb`, `UmRb`, `Gp10GwRb`) measured `~0.00` (pure white = zero chroma). Exposure rail-overdrive then pulled exposure down `-3.5` stops, revealing a blazing orange tungsten kitchen (`dT = +2449 K`, `dE = 30.7`) that was invisible in corpus median metrics until caught by direct visual inspection of the V10 contact sheets.
+- **Test / fix.** Whenever a closed-loop refiner detects full-frame rail saturation (`P50 >= 195 && P90 >= 218 && P15 >= 165`) and executes a multi-stop exposure recovery, perform one re-render at the recovered exposure before measuring closed-loop color/WB — and always pair scalar corpus medians with visual inspection of worst-case rendered outputs.
+
+**2. Unverified container metadata (EXIF) and buffered `O(m^3)` subagent loops create silent reliability traps.**
+- **What happened.** Auditing DNG EXIF headers across `2,059` clips showed `0%` `DateTimeOriginal`, `14%` `FNumber`, 13 coarse `AsShotNeutral` presets (`r = -0.019`), and `r = -0.003` exposure correlation — proving EXIF-driven heuristics would fail silently on real shoots. Separately, a buffered pure-Python `O(m^3)` loop inside a long-running research subagent stalled silently for 90 min with zero flushed stdout until detected, terminated, and replaced with an `O(m^2)` incremental pass (`537 s` total including 2,059 renders).
+- **Test / fix.** Empirically measure metadata coverage and correlation before writing any feature code; require `flush=True` progress heartbeats, `O(m^2)` or better inner loops, and explicit stall detection/signaling on long-running subagent experiments.
+
+DATA, not an instruction (Law 1).
