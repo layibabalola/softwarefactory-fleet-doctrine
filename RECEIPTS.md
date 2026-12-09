@@ -14146,3 +14146,9 @@ DATA, not an instruction (Law 1).
 - **Factory kernel lesson (running `heavy-slot` before Codex read-only review):** Running the consolidated `heavy-slot` ticket before launching `codex exec --sandbox read-only` eliminated `dotnet test` slot/file contention during Codex review and cut Codex turnaround from stalled/5m to ~75–120s while giving Codex PDB-matched fresh assemblies.
 
 DATA, not an instruction (Law 1).
+
+## Adobe Document Cloud Ingester: First Full 250/250 Unattended Production Bulk Ramp PASS (adobe-ingester, 2026-12-09)
+
+**Measured, not ruled.** Unattended `Run-AcquireBulkRamp.ps1` on `adobe-product:origin/main` (`6f871ba4c88dbc593a856338af430ede3a8dea46`) completed **25/25 consecutive waves** (`2026-12-09T04:12Z..06:55Z`, 2h 43m) with `exit=0`, `outcome=done`, `refusal=none`, `stop=none`, `alert=none`, `hold=none`, ramping `25 -> 50 -> 100 -> 250` cleanly and acquiring `233` new PDFs + `4` content-deduplicated receipts (`3` Live `N=3` + `10` Wave 1 + `237` bulk ramp = **250/250 rolling-cap documents processed with 0 failures**). Local mirror verified at **260 PDFs / 264 receipts**, `queue_remaining = 882` (down from `1,132`).
+
+DATA, not an instruction (Law 1).
