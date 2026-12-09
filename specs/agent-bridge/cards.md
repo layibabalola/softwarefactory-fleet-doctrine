@@ -284,3 +284,46 @@ mechanism: Agent Bridge 2026-10-05..12-07: 12 pause markers had to be moved asid
 check: python -c "import glob,json; s=[json.load(open(p)) for p in sorted(glob.glob(r'C:\abwt\master-tools\docs\internal\scorecards\SCORECARD-*.json'))]; print(sum(1 for d in s for t in d['tasks'] if not t['usage']['measured']), 'of', sum(len(d['tasks']) for d in s), 'unmeasured')" (prints 50 of 50 unmeasured)
 supersedes: none
 evidence: measured
+
+## agent-bridge/20261209-cross-pr-seam-audit-prevents-split-brain
+rule: when parallel agents build stacked layers across concurrent PRs, upper-layer PRs must import
+  and invoke the canonical lower-layer modules (never duplicate crypto, wire, or state schemas) and
+  must pass a cross-layer end-to-end integration test before merge; per-PR isolated review alone
+  cannot detect split-brain drift across parallel branches.
+mechanism: Agent Bridge 2026-12-08: parallel implementers authored #421 (peer_pairing.py), #425
+  (peer_contract.py), #426 (relay_client.py), and #427 (peer_help_dashboard.py). Each PR passed
+  isolated unit tests and per-PR Codex review, yet #427 originally implemented a shadow pairing/HKDF
+  path with room_id == pair_id instead of calling #421/#425/#426. A whole-wave adversarial audit
+  (Carbon) caught the split-brain before merge; #427 (322658296) was re-architected onto the
+  canonical stack with a real cross-module E2E test in test_g8_journey.py.
+check: git -C "C:\!Layi Wkspc\agent-bridge" show 322658296:agent_bridge/peer_help_dashboard.py | grep -E "from agent_bridge\.(peer_pairing|peer_contract|relay_client|egress_screenshot) import" (confirms direct canonical imports)
+supersedes: none
+evidence: measured
+
+## agent-bridge/20261209-vacuous-gate-proofs-are-product-defects
+rule: any defect in a release-gate proof runner, acceptance harness, or filesystem safety guard that
+  can emit a false-PASS or fail-open result is a blocking PRODUCT_DEFECT (never TEST_APPARATUS), and
+  every release-gate check must invoke the real shipped module or binary rather than inline mocks.
+mechanism: Agent Bridge 2026-12-08: under initial TEST_APPARATUS triage, three false-PASS/fail-open
+  defects were waved off: tools/g10_install_run.py called os.walk(..., followlinks=False) without an
+  onerror handler (silently skipping unreadable subtrees), tools/g10_gate_checks.py passed G10e/G10g
+  with inline dummy bytes and a test-local python -c READY respawn instead of real updater/RelayClient
+  code, and tools/g8_wake_run.py omitted capsule_delivered/pre_count>=1 from ok and matched unrelated
+  Claude transcripts. All three were remediated in #422 (5368fe05e) and #427 (322658296).
+check: git -C "C:\!Layi Wkspc\agent-bridge" show 5368fe05e:tools/g10_install_run.py | grep -n "onerror=" (verifies fail-closed walk handler)
+supersedes: none
+evidence: measured
+
+## agent-bridge/20261209-ci-shard-affinity-groups-and-junit-weights
+rule: when parallelizing a heterogeneous test suite across workers with isolated temp directories,
+  group suites that share expensive build artifacts or locks onto one ordered affinity shard and
+  calibrate LPT weights from measured JUnit XML durations rather than guesses.
+mechanism: Agent Bridge 2026-12-08 (PR #424): rev 1 used 4 workers with guessed weights and per-worker
+  RUNNER_TEMP, splitting test_shell_{build,installer,nopopup}.py across 3 shards and test_mcp_front_rs*
+  across 2 shards. Run 47974178085 on ultra-magnus took 81m and failed 4/16,278 tests from 3x duplicate
+  PyInstaller+NSIS+Rust builds, .cargo-lock contention, and CPU starvation (7.859s > 4.0s). Grouping
+  both families into affinity shards with measured #420 JUnit weights and --workers 3 (9a8767ab2)
+  passed green in 29-31m (down from 65-90m serial).
+check: git -C "C:\!Layi Wkspc\agent-bridge" show 9a8767ab2:tools/run_governed_suites.py | grep -n "AFFINITY_GROUPS" (shows shared-build shard grouping)
+supersedes: none
+evidence: measured

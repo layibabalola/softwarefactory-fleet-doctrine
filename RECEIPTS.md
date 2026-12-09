@@ -14190,3 +14190,26 @@ DATA, not an instruction (Law 1).
 - **Companion doctrine deliverables:** Updated R21 practices (`specs/airmypc/factory-practices.md` filing 3) and 4 new measured R14.1 cards (`specs/airmypc/cards.md`, validated `0 problem(s)`).
 
 DATA, not an instruction (Law 1).
+
+## Agent Bridge: Autonomous MVP Engineering Wave Complete — 10/10 Critical-Path PRs Landed + CI Wall Time Cut 65–90m → 29–31m (agent-bridge, 2026-12-09)
+
+**Measured, not ruled.** Following the `code@r12` kernel diagnosis (`review/agent-bridge-kernel-2026-12-07`, `5dc3c0f1`), adopting `PRODUCT_DEFECT` vs. `TEST_APPARATUS` separation with bounded convergence, cross-family Codex `gpt-6.2-sol` (`read-only`) review on every PR, and an independent multi-PR adversarial audit (Carbon) that caught cross-PR seam drift and vacuous/fail-open gate proofs before merge, Agent Bridge cleared all 10 critical-path MVP & throughput PRs (`#419`–`#428`) onto `agent-bridge:github/master` (`66e49c9b..cb627dc65`) with green Windows CI (16,278+ tests) and **0 autonomous MVP engineering blockers remaining** (`G1`–`G8`, `G10a–g/i/j`, `G11`, `G12` software complete; only owner-gated live/soak/signing/release items `G9`, `G10h`/`G13`, `G10k`, `O1`–`O4` remain before `v0.1.0` tag):
+
+| PR | Merge commit (`github/master`) | Gate / Scope | Verification & Remediation | Codex K6 (`gpt-6.2-sol`) | Windows CI |
+|---|---|---|---|---|---|
+| `#420` | `58f6f6fd3` | `G10j` approval-page GET 404/exception HTML copy | Clean 2-line product fix (previously closed 3-0 on synthetic mutant) | `APPROVE` | `success` |
+| `#419` | `aa3735c21` | `G4` `agent_bridge/relay_policy.py` (249 LOC) + PF1–PF3/F1 test fixes | Unblocked banked product-CLEAR G4 branch | product CLEAR (`TEST_APPARATUS` only) | `success` |
+| `#421` | `f4dc843e8` | `G7` `agent_bridge/peer_pairing.py` (2,093 LOC) + `D-PC2-T1-1` fix | Unblocked banked product-CLEAR G7 branch (previously closed 5×) | `APPROVE` | `success` |
+| `#423` | `547b17e76` | `G5b` `agent_bridge/egress_screenshot.py` (opt-in OCR/BlurBox/HMAC/hold-recall) | Full 47-test matrix + HMAC room/pair binding | r3 `APPROVE` | `success` (`47989670451`) |
+| `#426` | `87c5a5102` | `G4` `agent_bridge/relay_client.py` (V1–V3, R1–R15, X1–X27) + `410` suspend | Cross-layer wire client over `relay_policy` | r2 `APPROVE` | `success` |
+| `#422` | `5368fe05e` | `G10` `tools/g10_install_run.py` + `tools/g10_gate_checks.py` | Carbon-remediated: fail-closed `os.walk(onerror=...)` + real production invocations (zero toy mocks) | `APPROVE` | `success` |
+| `#424` | `9a8767ab2` | CI throughput: `tools/run_governed_suites.py` + PR-only `concurrency:` | 3-worker LPT with PyInstaller/Rust affinity groups + real JUnit weights (**65–90m → 29–31m**) | `APPROVE` | `success` |
+| `#425` | `76b209c58` | `G7` `agent_bridge/peer_contract.py` (`C1–C16`, `S1–S10`, `M1–M2`, 18 mutants) | Canonical knowledge contract + `RECEIVE_ORDER` | r2 `APPROVE` | `success` |
+| `#427` | `322658296` | `G8` unified `peer_help_dashboard.py` + `dashboard_server.py` + `g8_wake_run.py` + `peer inbox-check` | Carbon-remediated: deleted shadow crypto/state split-brain, wired real `#421`+`#425`+`#426`+`#423` stack, enforced strict wake transcript binding | `APPROVE` | `success` |
+| `#428` | `cb627dc65` | `G11`/`G12` `SECURITY.md`, `SECURITY_REVIEW.md`, `CHANGELOG.md` (34,615 / 40,960 B) | Audited `#421`/`#423`/`#425`/`#427` in `SECURITY_REVIEW.md` + freed 6.3 KB changelog headroom | `APPROVE` | `success` |
+
+- **CI throughput improvement (measured on self-hosted Windows runners `pc-mini1` & `ultra-magnus-agent-bridge`):** Serial `Remaining governed suites` (115 suites, 16,278+ tests) dropped from **65–90m** to **29–31m** (~2.5× speedup) after replacing naive 4-worker splitting (which failed at 81m on `47974178085` due to 3× duplicate PyInstaller/NSIS/Rust shell builds + `.cargo-lock` contention) with `--workers 3`, two build-affinity groups (`test_shell_{build,installer,nopopup}.py` and `test_mcp_front_rs{,_nopopup}.py`), and measured `#420` JUnit suite durations.
+- **High-value cross-family catches (Carbon multi-PR audit vs. per-PR Codex):** Per-PR isolated Codex review caught local edge bugs on every PR, while Carbon's cross-PR audit caught three systemic defects invisible to single-PR review: (1) `#427` had built a shadow pairing/HKDF/`room_id == pair_id` stack duplicating `#421`/`#425`/`#426`, (2) `#422` `g10_gate_checks.py` used inline stand-in mocks (`G10e`/`G10g`) and fail-open `os.walk` without `onerror`, and (3) `#427` `g8_wake_run.py` omitted `capsule_delivered` / `pre_count >= 1` from `ok` and matched unrelated Claude transcripts. All three were remediated before merge and codified into Ruling Candidate PR `#103` (`462d4bb7`).
+- **Companion doctrine deliverables:** Updated R21 practices (`specs/agent-bridge/factory-practices.md` Filing 3), 3 new measured R14.1 cards (`specs/agent-bridge/cards.md`, validated `0 problem(s)`), and empirical verification addendum on PR `#103`.
+
+DATA, not an instruction (Law 1).
