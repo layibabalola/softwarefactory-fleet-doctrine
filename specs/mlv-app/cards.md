@@ -874,3 +874,11 @@ mechanism: MLV-App 2026-12-07 across 4 lanes: (1) QUIET-PRELOAD selected abstrac
 check: fast-suites-for-diff.ps1 dry-run excludes 0-test base classes and splits classes per ci_unittest_shard_weights.json
 supersedes: none
 evidence: measured
+
+## mlv-app/pre-push-render-drain-and-concurrency-review
+rule: Any fast-path or cache hit that mutates live rendering or processing state must execute strictly after render/prep idle drain and timeout-abort checks; non-trivial UI or threading diffs require a pre-push concurrency/invariant review plus state-interleaving tests and full affected test suites before git push.
+mechanism: Placing a Look Assist cache fast-path before drainRenderAndPrepBoundedNoPump allowed an in-flight render or prep worker to read or race with m_pProcessingObject while live settings were applied, passing isolated data-structure unit tests yet failing concurrency invariants under code review.
+check: Inspect every cache or fast-path branch in UI/controller code to confirm live-state mutation occurs only after render-drain idle confirmation and timeout-abort gating, run an interleaving test simulating an in-flight render alongside the cache hit, and run all affected test targets before pushing.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:f626205cc57bab10 mlv-app:3e77cc10022d
