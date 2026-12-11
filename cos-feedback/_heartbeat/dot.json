@@ -2,7 +2,7 @@
   "schema": "cos-heartbeat.v1",
   "agent": "dot",
   "writer": "dot",
-  "last_beat_utc": "2026-12-11T16:11:14.537Z",
+  "last_beat_utc": "2026-12-11T17:21:28.016Z",
   "mode": "normal",
   "seat": "dot",
   "handoffs": [],
