@@ -1,0 +1,144 @@
+{
+  "schema": "fleet-host-headroom.v1",
+  "machine": "PC-MINI4",
+  "window_hours": 168.0,
+  "span_hours": 140.1,
+  "first_sample_utc": "2026-12-06T16:37:30Z",
+  "samples": 28583,
+  "excluded_quiet_window_samples": 0,
+  "coverage": 1.0,
+  "elevated_frac": 1.0,
+  "hardware": {
+    "logical_processors": 32,
+    "cores": 16,
+    "ram_gb": 93.7,
+    "cpu_model": "AMD Ryzen 9 9955HX 16-Core Processor"
+  },
+  "cpu": {
+    "busy_pct_p50": 1.4,
+    "busy_pct_p95": 10.9,
+    "burst_frac": 0.0,
+    "saturated_frac": 0.0,
+    "heavyslot_loaded_frac": 0.0035,
+    "queue_per_lp_p95": 0.0,
+    "freq_pct_quiet_p50": 64.0,
+    "freq_pct_busy_p10": 85.0,
+    "phys_cores_free_p50": 16.0,
+    "phys_cores_free_p90": 14.0,
+    "sampler_late_p95_s": 0.7
+  },
+  "memory": {
+    "avail_gb_p5": 69.88,
+    "avail_gb_p50": 72.3,
+    "commit_pct_p95": 24.4,
+    "hard_faults_p95": 152.0,
+    "pressure_frac": 0.0
+  },
+  "disk": {
+    "busy_pct_p95": 1.8,
+    "latency_ms_p95": 1.24,
+    "saturated_frac": 0.0031
+  },
+  "thermal": {
+    "rows": 251348,
+    "covered_hours": 140.2,
+    "feed_age_s": 1.0,
+    "cpu_ge80_frac": 0.0,
+    "cpu_pct_p95": 11.6,
+    "temp_c_p95": 77.1,
+    "temp_ge90_frac": 0.005,
+    "package_w_p99": 73.31,
+    "at_power_ceiling_frac": 0.0133
+  },
+  "canary": {
+    "runs": 1681,
+    "single": {
+      "p10_ms": 251.4,
+      "p50_ms": 253.9,
+      "p95_ms": 271.7,
+      "slowdown_p95": 1.08
+    },
+    "wide": {
+      "p10_ms": 255.3,
+      "p50_ms": 256.9,
+      "p95_ms": 273.1,
+      "slowdown_p95": 1.07
+    },
+    "disk": {
+      "p10_ms": 24.5,
+      "p50_ms": 27.0,
+      "p95_ms": 34.6,
+      "slowdown_p95": 1.41
+    }
+  },
+  "heavy_slot": null,
+  "attribution": {
+    "snapshots": 6725,
+    "unattributed_frac": 0.816,
+    "families_cores_p95": {
+      "build": 0.0,
+      "defender": 0.89,
+      "headroom-sampler": 0.06,
+      "llm-cli": 0.06,
+      "other": 0.28,
+      "shell": 0.08,
+      "test": 0.2,
+      "wmi": 0.05
+    }
+  },
+  "projects": [
+    {
+      "project": "_sampler",
+      "active_frac": 0.109,
+      "cores_p50": 0.04,
+      "cores_p95": 0.06,
+      "cores_max": 0.07,
+      "ram_gb_p95": 0.08
+    },
+    {
+      "project": "_unattributed",
+      "active_frac": 1.0,
+      "cores_p50": 0.22,
+      "cores_p95": 1.24,
+      "cores_max": 5.5,
+      "ram_gb_p95": 8.55
+    },
+    {
+      "project": "conjugal",
+      "active_frac": 0.166,
+      "cores_p50": 0.02,
+      "cores_p95": 0.17,
+      "cores_max": 0.74,
+      "ram_gb_p95": 1.92
+    },
+    {
+      "project": "dropbox-vault",
+      "active_frac": 0.107,
+      "cores_p50": 0.0,
+      "cores_p95": 0.09,
+      "cores_max": 2.3,
+      "ram_gb_p95": 1.6
+    },
+    {
+      "project": "fleet-doctrine",
+      "active_frac": 0.007,
+      "cores_p50": 0.0,
+      "cores_p95": 0.0,
+      "cores_max": 0.19,
+      "ram_gb_p95": 0.0
+    }
+  ],
+  "headroom": {
+    "verdict": "ROOM",
+    "reasons": [],
+    "heavy_slot_verdict": "NO-GATE",
+    "phys_cores_free_p90": 14.0,
+    "ram_gb_free": 55.8,
+    "ram_reserve_pct": 15.0,
+    "agents_max_rule": 8,
+    "scope": "host CPU, memory, disk, power and the HeavySlot gate only; provider (Claude/Codex) quota is not covered",
+    "confirmed": true
+  },
+  "published_utc": "2026-12-12T12:46:56Z",
+  "tool_commit": "5aa3710802960d33690b3a137dcde3a2bfc6a0f9"
+}
