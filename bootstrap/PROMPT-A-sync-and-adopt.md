@@ -64,6 +64,16 @@ inventory probed under one identity and attributed to another. So record the ide
 artifact was produced under, and treat a mismatch against the current account as stale rather
 than as fact.
 
+## 0b. CLI currency — auto-update `claude` and `codex` every 6 hours (R13)
+
+`specs/fleet-cli-currency.md` (Owner Ruling R13) requires every fleet machine to upgrade all
+managed `claude` and `codex` installs on `PATH` every **6 hours** via
+`python "<doctrine>/tools/cli-currency.py" --apply` (no idle gate, isolated smoke test, automatic
+rollback + hold on failure). If `Get-ScheduledTask -TaskName CLI-Currency` (Windows) or the
+machine's 6-hour cron entry (`37 */6 * * * python3 <doctrine>/tools/cli-currency.py --apply`) is
+missing, register it **once per machine** per `specs/fleet-cli-currency.md` §4 and verify
+`~/.claude/cli-currency/latest.json`.
+
 ## 1. Sync the bus
 
 Use the checkout `D` that paste A resolved, and re-check that its `origin` is the bus. Only when
