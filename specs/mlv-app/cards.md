@@ -890,3 +890,11 @@ check: Run a lightweight ETag-based watcher over issues/<pr>/comments and pulls/
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:41a2088ed0793eeb mlv-app:e6dec3a0f428
+
+## mlv-app/project-model-benchmarks
+rule: Calibrate model roles and concurrency per project and workload. Keep the incumbent until a challenger passes independent project checks and improves end-to-end outcomes within budget.
+mechanism: Historical replay found two correct implementations with materially different runtime. Relative performance changed with workload size and content. Independent repeats also exposed different repair needs. A fleet-wide model ranking can hide both effects.
+check: Pilot a monthly project review and smaller trials on new model versions or workload drift. Reweight tasks from current demand, keep fixed controls and fresh holdouts, repeat paired attempts and charge failures, repairs, human review and waiting. Include eligible series from Claude, Gemini and ChatGPT at verified effort, keep missing routes explicit and protect active quotas. Compare verified outcomes per hour, defects, relevant product performance and measured usage per accepted result. Replay lane counts against downstream capacity, canary changes and retain rollback. Share sanitized methods and evidence only. The monthly interval is a proposal pending comparison with its operating cost.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:643187366994ab1a mlv-app:58b69d639984
