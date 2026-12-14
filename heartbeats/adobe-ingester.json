@@ -2,11 +2,11 @@
   "schema": "fleet-board-heartbeat.v1",
   "board": "adobe-ingester",
   "machine": "VIRTUAL-TEN",
-  "published_utc": "2026-12-13T21:53:30Z",
+  "published_utc": "2026-12-14T05:53:29Z",
   "source": "fleet-sweep.v1",
-  "sync_ran_utc": "2026-12-13T21:53:30.464Z",
+  "sync_ran_utc": "2026-12-14T05:53:28.869Z",
   "verdict": "FOLD_PENDING",
   "delta_count": 1,
-  "bus_cursor": "42601b353f14191d946c581bd15beb277f6cee5f",
+  "bus_cursor": "903087aa7767ff68cd3953bc7026d7890e10e2d9",
   "detail": "stale; box declared=31 cloned=5 behind-fresh=0 failed=0"
 }
