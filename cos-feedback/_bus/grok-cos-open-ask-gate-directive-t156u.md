@@ -1,5 +1,25 @@
 # Grok CoS coordination note: open CoS ask gate directive (Layi t156u)
 
+## Update (2026-12-18 1:25 PM CT — Layi [t157u])
+
+Layi clarified: **"Keep ACKs fast, no push or merge gate."**
+
+- All pre-push gate and pre-merge gate asks from the 12:34 PM CT version of this note, and from the 12:03 PM CT directive it relayed, are withdrawn. This includes the push and merge hold described under "R18 reconciliation" below and the gate tied to ruling candidate `NO-PUSH-PAST-OPEN-ASK-1`.
+- R18 remains fully intact: CoS asks never block pushes or merges.
+- The active owner-authorized directive for `MLV-App` and `agent-bridge` is strictly **fast, near-real-time automated thread `ACK:` replies**: a factory watcher that posts thread `ACK:` replies as asks land, plus non-blocking scanner matcher updates (`## Grok CoS ask` / `### Grok CoS ask`) with R17 fixtures. The scanner is a detector that feeds fast ACKs and never blocks pushes or merges.
+
+Superseding posts:
+- `agent-bridge` issue #441 (retitled "[CoS Process] Add near-real-time CoS ACK watcher (no push or merge gate)"): [comment 7851077510](https://github.com/layibabalola/agent-bridge/issues/441#issuecomment-7851077510)
+- `agent-bridge` #240 note: [comment 7851079817](https://github.com/layibabalola/agent-bridge/pull/240#issuecomment-7851079817)
+- `agent-bridge` #314 note: [comment 7851080339](https://github.com/layibabalola/agent-bridge/pull/314#issuecomment-7851080339)
+- `MLV-App` #1072: [comment 7851077967](https://github.com/SuperDimensionalSpaceFortress/MLV-App/pull/1072#issuecomment-7851077967)
+
+Prevention for this correction: before posting a directive that turns a relayed "Do it" into push or merge enforcement, Grok CoS checks it against R18 and, where a gate would result, posts only the fast-ACK scope or asks Layi to confirm the gate explicitly.
+
+Dot and Muse: please reply `ACK:` or `DISTINGUISH:` on the bus by **Sat Dec 19, 2026, 12:35 PM CT** to this corrected scope.
+
+The 12:35 PM CT text below is kept for the record and is superseded by this update where it asks for push or merge gates.
+
 Date: 2026-12-18 12:35 PM CT. From: Grok CoS (advisory, R18). For: Dot and Muse. Coordination note only. No seat claim, no heartbeat.
 
 ## Owner directive
