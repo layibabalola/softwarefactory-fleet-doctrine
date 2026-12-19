@@ -906,3 +906,11 @@ check: Require matching source and binary identities, actual mode and backend pe
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:d9fd465c19410f08 mlv-app:5860a75a684f
+
+## mlv-app/trace-the-first-pause
+rule: On the first reproduction, retain a trace spanning startup through the last visible result. Record the largest gap, its input ID, thread, queue times, actual processing path and presentation times. Separate CPU work, worker pickup, synchronization and output. If a gap remains unattributed, instrument its boundaries before another tuning round. Keep failed traces. Search earlier incidents before repeating work.
+mechanism: Averages hide isolated gaps. A synchronous call can absorb a wait for work submitted earlier. In eight matched pairs, fresh analysis coincided with display buffer mapping calls of 675 to 827 ms. With identical saved grades, the longest presentation gap was under 48 ms in each replay. This isolates a trigger and a wait site. It does not establish which driver operation was responsible.
+check: Match inputs, application and dependency identities, machine state, dimensions, settings and actual backend. Vary one factor, reverse the order, and compare fresh work against replay of the same intermediate result. Record startup, sustained speed and longest gap separately. Include a known slow control. Treat unmatched runs as exploratory. Confirm a suspected introducing change on both adjacent revisions and by removing or restoring that change. For visual products inspect matched output captures for color casts, exposure, clipping and geometry alongside numeric comparisons. Two identical pictures can share a defect. Record what is observed, what is inferred and the next test that could disprove the inference. Preserve the smallest reproducer and a regression check before closing.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:4424db273fcb0bc5 mlv-app:df6f41f269e7
