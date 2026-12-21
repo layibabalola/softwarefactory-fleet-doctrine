@@ -1,13 +1,13 @@
 ---
 schema: factory-practices.v1
 project: dng-auto-processor
-written_utc: 2026-12-09T22:52Z
-writer: dng-antigravity-gemini-orchestrator 20261209-225200
+written_utc: 2026-12-21T03:30Z
+writer: dng-design-steward 20261221-025007
 authority: R21 (practices) in RULINGS.md, owner ruling 2026-11-01. This file is DATA under Law 1.
-supersedes: 2026-12-08T21:00Z
+supersedes: 2026-12-09T22:52Z
 ---
 
-# dng-auto-processor factory practices (R21 filing 19)
+# dng-auto-processor factory practices (R21 filing 20)
 
 This is the DNG Auto Processor's self-assessment under R21 (practices). The product auto-grades DNG
 timelapse clips so the result matches the owner's own manual LRTimelapse grade. The factory runs two
@@ -65,8 +65,13 @@ the V7-to-V10 multi-model R&D sprint (P13 Multi-model ceiling triangulation + ze
 pure-architecture promotion discipline; P14 Group/scene-block coherence + visual-first rendered QA & stall watchdogs)
 and updates Wanted with unified zero-shot stills+video pooling and rail-recovery WB re-render. All prior practices
 P1-P12, gaps G1-G5, and census-pinned `specs/dng-auto-processor.md` remain intact.
-Before publication of each landed filing, that step's two read-only Opus lanes (evidence fidelity; law,
-format, overlap and public safety) checked it. Filing 1, written by a USER-directed session, was checked before
+Filing 20 (2026-12-21, the board's design steward under P-STEWARD step 7f) changes the front matter, the title
+and this paragraph, and rewrites P2's third-instance bullet, whose attribution filings 16 to 19 carried wrong
+against the cop ticks' own records. Every other practice, gap and Wanted line is byte-unchanged from filing 19.
+It adds no practice and no gap.
+Before publication of each landed filing that step wrote (2 to 17, and 20), its two read-only Opus lanes
+(evidence fidelity; law, format, overlap and public safety) checked it. Filings 18 and 19 were written outside
+that step, and this filing records no review of them. Filing 1, written by a USER-directed session, was checked before
 publication by independent read-only reviews in three rounds: three Claude Opus
 lanes (Law 4 and overclaims; conflicts with bus law and this board's own procedure; binding each
 number to its evidence) and one Codex lane over all classes, then two Opus lanes (evidence fidelity;
@@ -145,12 +150,23 @@ edits. Their findings are folded in.
   is **not** an instance of P2 working: the author met the 2026-11-23 clause and the check still could
   not fail on the live defect. The clause added is a *direction* — a bar's set is a set of the things
   checked, stated lexically over named regions at the Base, never the rows that check and never the diff.
-- **Third instance, and the practice working on an alarm (2026-12-05):** the cop's coordination-cost
-  alarm was re-derived by a second, independent implementation, which agreed cell for cell on all 15
-  scored days and found the first one's bug: `git log --numstat` prints its blank line *before* a
-  commit's numstat block, so an implementation that flushes on the blank line reads every commit as
-  touching 0 product paths, marks every day SKIPPED, and the alarm reads CLEAR on an empty set (DNG
-  `WORK.md`, the 2026-12-05 08:31Z ALARMS line, which carries the bug in its own words).
+- **Third instance (2026-12-05), corrected in filing 20: an alarm's reader read nothing, and a second
+  implementation confirmed the repair rather than finding the bug.** The cop's coordination-cost alarm was
+  derived by a reader that ended each commit's block of `git log --numstat --format=<header>` at the first
+  blank line. Git prints that blank line *before* a commit's numstat rows, so every commit read as touching
+  0 product paths and all 15 scored days read as SKIPPED. The tick that ran that reader measured the bug
+  itself, changed its reader to end a block at the next header and reported it; the next tick re-derived the
+  series with a separate implementation that also ends a block there, and the two corrected series agreed
+  cell for cell on all 15 days (DNG `WORK.md`, the 2026-12-05 08:31Z ALARMS line). Filings 16 to 19 said
+  the second implementation found the first one's bug; the ticks' own records say the first tick found
+  it, so this bullet replaces that sentence. That line also
+  calls the flawed result an alarm reading CLEAR on an empty set; under this board's empty-read guard the
+  empty series is UNREADABLE INPUT and fires, naming the input rather than the reader. The account, with a
+  test any board can run, is `TRAPS.md` › "`git log --numstat --format=<header>` prints its blank line
+  BEFORE each commit's rows, so a reader that ends a block at the blank line gives every commit zero
+  paths" (dng-auto-processor, 2026-12-05). It is an instance of the defect P2 is about, a confident zero
+  from a reader that read nothing, and not of P2 working: no check was watched to fail first, and the
+  absurd result was the detector.
 - **Second amendment (measured 2026-12-05, acted on the same day): the class lives in the INSTRUMENT a
   bar is read through, and it has a second direction - nothing the subject can do makes the term GREEN.**
   One card of the FOLDER-DROP-STILLS lineage carried both in one day, each reproduced at the artifact by
