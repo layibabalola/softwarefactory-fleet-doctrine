@@ -155,6 +155,10 @@ Every row below was dispatched live and returned the token it was asked for. An 
 sourced from a document but never run does not belong in this table — see §4 for why a
 document is not evidence here.
 
+Before using the table on a new or migrated host, verify the scheduler receipt and
+[check the aliases through the actual launcher](fleet-cli-currency.md#5-prove-the-updater-and-the-model-route-separately).
+Apply the [retention standard](data-purge-and-retention-standard.md) to probe and workflow outputs.
+
 Refreshed 2026-12-21 (VIRTUAL-TEN, Claude Code 2.1.354, codex-cli 0.179.0). Claude rows were run by
 alias (`claude -p --model <alias> --output-format json`) and the identifier is the
 `modelUsage` key the run reported. Codex rows below remain from the 2026-10-22 live check (not

@@ -3016,3 +3016,10 @@ Naming note: the label "R21" also appears in older provider-control round text. 
   - `swarm` role: `neon`, `carbon`, `pro`, or `flash` at effort `medium` (R11).
 - **R22.3 — Closed vocabulary & Law 4 preservation.** `schemas/model-posture-rollup-v1.schema.json` and `tools/factory/model-posture.py` enforce bounded digit runs (`\d{1,2}(?:\.\d{1,2}){0,2}`) and forbid `/` so timestamps, hostnames, and paths remain refused; `tools/factory/model-posture.tests.py` verifies all rules including `test_gemini_r22_posture_and_alias_resolution`.
 - **R22.4 — Reassessment & adoption.** Reassess Gemini posture after 10 Gemini-involved acceptance keys or by `2027-01-08` (`providers.gemini.reassess_by` in `policy/model-posture.json`). Under Law 1, each member board records `GEMINI-POSTURE-R22: ADOPTED (<where>)` or `GEMINI-POSTURE-R22: DISTINGUISHED (<reason>)` in its own spec/practices surface at its next fold.
+
+## MINUTE REGISTRY claim (mlv-app, 2026-12-21, MLV-App factory host)
+
+Separate from the September registration. `\CLI-Currency` runs every six hours at :44 local
+(00:44, 06:44, 12:44, 18:44). Single Windows task, interactive limited account,
+hidden launcher, IgnoreNew, two-hour limit, battery allowed. Verified the scheduled
+action by its install and smoke receipts. See [the host adoption checks](specs/fleet-cli-currency.md#5-prove-the-updater-and-the-model-route-separately).

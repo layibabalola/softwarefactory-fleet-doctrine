@@ -464,6 +464,10 @@ def model_inventory(claude_path: str | None) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--verify-claude-aliases", action="store_true",
+                    help="after a Claude upgrade verify Opus, Sonnet and Fable through the upgraded path")
+    ap.add_argument("--preserve-npm-trash", action="store_true",
+                    help="skip recursive npm cleanup and bound new installs when leftovers accumulate")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--resolve", metavar="TIER", help="print the newest Codex slug of TIER and exit")
     a = ap.parse_args()
@@ -490,6 +494,50 @@ def main() -> int:
         release_lock(lock)
 
 
+def verify_claude_aliases(path: str) -> dict:
+    """Keep only the model identities. Refuse ambiguous results, including a fallback family."""
+    checks = {}
+    for alias in ("opus", "sonnet", "fable"):
+        rc, out, _ = run([path, "-p", PROMPT, "--model", alias, "--effort", "high",
+                          "--output-format", "json", *CLAUDE_SMOKE_ISOLATION,
+                          "--tools", "", "--strict-mcp-config"], 110,
+                         env=dict(os.environ, CLI_CURRENCY_SMOKE="1"))
+        try:
+            data = json.JSONDecoder().raw_decode(out[out.index("{"):])[0]
+            usage = data.get("modelUsage")
+            model = next(iter(usage)) if isinstance(usage, dict) and len(usage) == 1 else None
+            if (rc or data.get("is_error") or str(data.get("result", "")).strip() != READY
+                    or not re.fullmatch(rf"claude-{alias}-[0-9]+(?:-[0-9]+)*", model or "")):
+                break
+        except (AttributeError, ValueError):
+            break
+        checks[alias] = model
+    return {"ok": len(checks) == 3, "models": checks}
+
+
+def preservation_check(prefix: str | None) -> dict:
+    """Bound unattended writes without opening or deleting another process's package files."""
+    if not prefix:
+        return {"blocked": "unknown npm prefix"}
+    base = pathlib.Path(prefix)
+    root = base / ("node_modules" if WIN else "lib/node_modules")
+    count = 0
+    try:
+        free = min(shutil.disk_usage(p).free for p in (base, STATE, tempfile.gettempdir()))
+        for scope, stem in (("@openai", ".codex-"), ("@anthropic-ai", ".claude-code-")):
+            try:
+                with os.scandir(root / scope) as files:
+                    count += sum(f.name.startswith(stem) for f in files)
+            except FileNotFoundError:
+                continue
+    except OSError:
+        return {"blocked": "unreadable package or capacity state"}
+    # Allow for two installs and rollback staging above the 20 GiB reserve.
+    reason = ("low capacity" if free < 24 * 1024**3 else
+              "review retained packages" if count >= 8 else None)
+    return {"blocked": reason, "leftovers": count, "free_before": free}
+
+
 def run_once(a) -> int:
     t0 = time.time()
     prev = load_json(STATE / "latest.json")
@@ -497,7 +545,20 @@ def run_once(a) -> int:
     state = {"rejected": {k: v for k, v in (prev.get("rejected") or {}).items()}}
     prefix = npm_prefix()
     started = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    clis = [process_cli(c, a.apply, prefix, state, hold, t0) for c in ("claude", "codex")]
+    preserve = a.apply and a.preserve_npm_trash
+    guard = preservation_check(prefix) if preserve else {}
+    if preserve and not all(isinstance(hold.get(k), list) and
+                            all(isinstance(v, str) for v in hold[k]) for k in PACKAGES):
+        guard["blocked"] = "missing or invalid fleet holds"
+    blocked = guard.get("blocked")
+    clis = [process_cli(c, a.apply and not blocked, prefix, state, hold, t0) for c in ("claude", "codex")]
+    alias_failure = False
+    if a.apply and a.verify_claude_aliases and not blocked:
+        for item in clis[0]["installs"]:
+            if item["status"] == "UPGRADED":
+                item["aliases"] = verify_claude_aliases(item["path"])
+                if not item["aliases"]["ok"]:
+                    alias_failure = True
     for c in clis:   # a rejection lapses once npm latest has moved past it
         if c["latest"] and state["rejected"].get(c["cli"]) not in (None, c["latest"]):
             del state["rejected"][c["cli"]]
@@ -506,8 +567,10 @@ def run_once(a) -> int:
     new_models = {k: diff_models(prev_inv.get(k, []), v) for k, v in inv.items() if prev_inv.get(k)}
     receipt = {"at": started, "host": platform.node(), "mode": "apply" if a.apply else "check",
                "clis": clis, "models": inv, "new_models": {k: v for k, v in new_models.items() if v},
-               "rejected": state["rejected"], "swept": sweep_npm_trash(prefix) if a.apply else [],
+               "rejected": state["rejected"], "swept": sweep_npm_trash(prefix) if a.apply and not preserve else [],
                "seconds": round(time.time() - t0, 1)}
+    if preserve:
+        receipt["preservation"] = guard
     STATE.mkdir(parents=True, exist_ok=True)
     append_receipt(receipt)
     (STATE / "latest.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
@@ -520,6 +583,12 @@ def run_once(a) -> int:
             print(f"[cli-currency] {c['cli']} latest={c['latest']} {c['status']}: " + "; ".join(parts))
         for k, v in receipt["new_models"].items():
             print(f"[cli-currency] NEW {k} models: {', '.join(v)}")
+    if blocked:
+        print(f"[cli-currency] upgrades deferred: {blocked}", file=sys.stderr)
+        return 1
+    if alias_failure:
+        print("[cli-currency] incomplete Claude alias proof, inspect receipt", file=sys.stderr)
+        return 1
     return 1 if any(c["status"] in BAD for c in clis) else 0
 
 

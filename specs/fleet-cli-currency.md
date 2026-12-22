@@ -3,8 +3,7 @@
 **Status: OWNER RULING R13 (Layi, 2026-09-23), binding fleet-wide.** The ruling is filed in `RULINGS.md`
 in the same commit as this file. Writer: Cloudvore (Claude Code desktop session on BACHELOR). It is filed
 as `specs/fleet-cli-currency.md` because `tools/fleet-membership.mjs` treats any other `specs/` stem as a
-project id. The tool is `tools/cli-currency.py` (stdlib Python). Its tests are in
-`tools/cli-currency.tests.py`: 30 tests, which drive `run_once`, `process_cli` and `smoke` against a
+project id. The tests in `tools/cli-currency.tests.py` drive `run_once`, `process_cli` and `smoke` against a
 simulated machine. All 23 mutations planted by the adversarial review were killed.
 
 For every project, this supersedes `RULINGS.md` line 7 ("check on a clock, upgrade at seams") and the
@@ -82,7 +81,7 @@ and logged versions. dng-auto-processor already upgraded automatically every six
   0.154.0 `codex.exe app-server` running, `npm install -g @openai/codex@0.156.1` moved the old package
   directory aside, installed the new one and exited 0. The running process kept working. npm left
   `@openai/.codex-XXXX` behind with `EPERM` on unlink, and that directory could be removed once the process
-  exited. The tool sweeps such leftovers on `--apply` runs. Claude's native installer does the same with a
+  exited. Unless preservation mode is selected, the tool sweeps such leftovers on `--apply` runs. Claude's native installer does the same with a
   running `claude.exe`: it was renamed to `claude.exe.old.<n>`.
 
   An idle gate is therefore not needed, and the fleet has already measured what one costs: TRAPS.md "A CLI
@@ -127,7 +126,66 @@ already has it first.
 - **Verify** by running it once through the scheduler, not by hand, then read
   `~/.claude/cli-currency/latest.json`.
 
-## 5. What this does not do
+## 5. Prove the updater and the model route separately
+
+Operational checklist for R13 and R16, 2026-12-21. Use one updater per host. A member
+moving to another host checks adoption there, even if the old host still reports green.
+
+1. On enrollment, after migration and daily, compare the actual launch path with the
+   scheduled account's path. Look for duplicate writers, disabled tasks, a missed interval,
+   a lock with no progress, an empty install list, holds and unmanaged installs. Require
+   a successful **apply** receipt for the expected host and paths within the last six
+   hours plus scheduling grace. A version check, account check or scheduler exit alone
+   cannot establish this. Report missing evidence to the board owner and repair the
+   existing task first. Register only if absent, then verify a real scheduler run.
+2. Sync the bus and check the hold file. For a managed npm host with uncertain package
+   leftovers use this command in the existing six-hour task, from a clean working directory.
+
+   ```text
+   python tools/cli-currency.py --apply --preserve-npm-trash --verify-claude-aliases
+   ```
+
+   Keep the built-in smoke, rollback and rejection hold. On an unsupported model, check
+   for an active updater and reconcile the last receipt before a single catch-up.
+   An account restriction, review hold or refused request never authorizes a retry
+   through another model. Allow active jobs to finish on their original version.
+3. The optional alias check runs only after a successful Claude upgrade. It makes up to
+   three short, billable READY calls through that install, at high effort, with tools,
+   hooks, MCP servers and session persistence disabled. It records the unique returned
+   `modelUsage` ID for each of `opus`, `sonnet` and `fable` under the install's
+   `aliases.models`. Haiku uses the normal install smoke. A partial result exits
+   nonzero and calls for diagnosis. It does not prove a release regression or grant a
+   review key. Unchanged versions incur no extra calls.
+4. At dispatch, use family aliases for Claude and the newest eligible visible tier for
+   Codex, following R16.2. Apply R22 to Gemini and use the provider's supported updater
+   for other tools. Track intentional pins with an owner, reason and reassessment date.
+   Compare actual finished work with a separately verified family version and requested
+   effort. A history containing only old runs can agree with itself forever. Report two
+   consecutive older resolutions or wrong effort under R16.4. Distinguish pending,
+   unknown and stale. Preserve the real before/after identities in historical receipts.
+5. Give every new writer a [purge plan](data-purge-and-retention-standard.md).
+   The host updater owns one latest snapshot and a rolling 5 MiB history in
+   `~/.claude/cli-currency/`. At four runs per day it normally adds a few KiB per day.
+   Save any incident evidence separately under its owner's retention policy before
+   rollover. Bound launcher logs separately. Remove disposable probe output on exit.
+   Preserve mode skips the legacy name-based sweep. It checks available space for a
+   4 GiB staging and rollback estimate above a 20 GiB floor, refuses invalid holds and
+   defers installs when eight candidate directories already exist. This count is a
+   review trigger. It cannot establish ownership. The host maintainer must preview the
+   exact paths and sizes, prove ownership and inactivity, protect rollback copies,
+   recheck identity, and record reclaimed bytes and remaining capacity before resuming.
+   Keep unknown items and alert the owner. Never delete arbitrary npm cache contents.
+
+### Evidence from onboarding
+
+On 2026-12-21 a factory host had role aliases and a lane model monitor, but lacked
+the machine updater and its receipts. The scheduler upgraded Claude Code 2.1.323 to
+2.1.354 and Codex CLI 0.177.4 to 0.179.0. Both install smokes passed. Separate probes
+through the factory shim confirmed Opus and Sonnet 5.6, Fable 5.2 and Haiku 5.5.
+The [orchestration reference](cli-orchestration-standard.md) lists the exact IDs.
+This is a dated observation. Every adopter verifies its own account and paths.
+
+## 6. What this does not do
 
 - It never kills a process it did not start. When its own child times out, it kills that child's process
   tree by pid, never by name.

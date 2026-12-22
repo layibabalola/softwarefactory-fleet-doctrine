@@ -142,15 +142,18 @@ CLAUDE = str(cc.HOME / ".local" / "bin" / "claude.exe")
 
 
 class Flow(unittest.TestCase):
-    def go(self, world, apply=True, state_dir=None):
+    def go(self, world, apply=True, state_dir=None, preserve=False, aliases=False):
         with tempfile.TemporaryDirectory() as td:
             sd = pathlib.Path(state_dir or td)
+            if preserve and not (sd / "hold.json").exists():
+                (sd / "hold.json").write_text('{"claude":[],"codex":[]}', encoding="utf-8")
             with mock.patch.object(cc, "STATE", sd), mock.patch.object(cc, "HOLD_FILE", sd / "hold.json"):
                 ps = world.patches()
                 for p in ps:
                     p.start()
                 try:
-                    rc = cc.run_once(argparse.Namespace(apply=apply, json=False, resolve=None))
+                    rc = cc.run_once(argparse.Namespace(apply=apply, json=False, resolve=None, preserve_npm_trash=preserve,
+                                                        verify_claude_aliases=aliases))
                 finally:
                     for p in ps:
                         p.stop()
@@ -184,6 +187,83 @@ class Flow(unittest.TestCase):
         with mock.patch.object(cc, "sweep_npm_trash", return_value=["x"]) as sw:
             self.go(w)
         sw.assert_called_once()
+
+    def test_aliases_only_after_real_upgrade(self):
+        for success in (True, False):
+            w = World({CLAUDE: (2, 1, 280)}, {"claude": (2, 1, 354), "codex": (0, 179, 0)})
+            with mock.patch.object(cc, "verify_claude_aliases", return_value={"ok": success}) as probe:
+                self.go(w, apply=False, aliases=True)
+                probe.assert_not_called()
+                rc, r = self.go(w, aliases=True)
+                self.assertEqual(rc, int(not success))
+                self.assertEqual(self.status(r, "claude")["installs"][0]["aliases"]["ok"], success)
+                self.go(w, aliases=True)
+                probe.assert_called_once_with(CLAUDE)
+
+    def test_alias_resolution_requires_unique_family_ready_and_isolation(self):
+        def reply(cmd, timeout, env):
+            self.assertEqual(cmd[0], CLAUDE)
+            self.assertEqual(cmd[cmd.index("--effort") + 1], "high")
+            self.assertEqual(cmd[cmd.index("--tools") + 1], "")
+            for flag in cc.CLAUDE_SMOKE_ISOLATION + ["--strict-mcp-config"]:
+                self.assertIn(flag, cmd)
+            alias = cmd[cmd.index("--model") + 1]
+            return 0, json.dumps({"result": "READY", "modelUsage": {f"claude-{alias}-5-6": {}}}), ""
+        with mock.patch.object(cc, "run", side_effect=reply):
+            proof = cc.verify_claude_aliases(CLAUDE)
+            self.assertTrue(proof["ok"])
+            self.assertEqual(proof["models"]["opus"], "claude-opus-5-6")
+        for usage in ({}, {"claude-sonnet-5-6": {}}, {"claude-opus-5-6": {}, "other": {}}):
+            with mock.patch.object(cc, "run", return_value=(
+                    0, json.dumps({"result": "READY", "modelUsage": usage}), "")) as probe:
+                self.assertFalse(cc.verify_claude_aliases(CLAUDE)["ok"])
+                probe.assert_called_once()
+
+    def test_preserved_upgrades_no_sweep_and_defers_when_full(self):
+        with mock.patch.object(cc, "sweep_npm_trash", side_effect=AssertionError("unsafe sweep")):
+            for blocked in ("review retained packages", None, None):
+                w = World({CODEX: (0, 154, 0)}, {"claude": (2, 1, 280), "codex": (0, 156, 1)})
+                with mock.patch.object(cc, "preservation_check", return_value={"blocked": blocked}):
+                    rc, r = self.go(w, preserve=True)
+                self.assertEqual(rc, int(bool(blocked)))
+                self.assertEqual(r["preservation"]["blocked"], blocked)
+                self.assertEqual(r["swept"], [])
+                self.assertEqual(w.v[CODEX], (0, 154, 0) if blocked else (0, 156, 1))
+
+    def test_missing_holds_and_interruption_never_sweep(self):
+        w = World({CODEX: (0, 154, 0)}, {"claude": (2, 1, 280), "codex": (0, 156, 1)})
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(cc, "sweep_npm_trash") as sweep:
+            hold = pathlib.Path(td) / "hold.json"
+            hold.write_text("{", encoding="utf-8")
+            with mock.patch.object(cc, "preservation_check", return_value={"blocked": None}):
+                rc, r = self.go(w, preserve=True, state_dir=td)
+            self.assertEqual(rc, 1)
+            self.assertIn("invalid fleet holds", r["preservation"]["blocked"])
+            old = (pathlib.Path(td) / "latest.json").read_bytes()
+            with mock.patch.object(cc, "preservation_check", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    self.go(w, preserve=True, state_dir=td)
+            self.assertEqual((pathlib.Path(td) / "latest.json").read_bytes(), old)
+            sweep.assert_not_called()
+            self.assertEqual(w.v[CODEX], (0, 154, 0))
+
+    def test_retention_guard_on_disposable_prefix(self):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(cc.shutil, "disk_usage") as space:
+            root = pathlib.Path(td) / ("node_modules" if cc.WIN else "lib/node_modules") / "@openai"
+            root.mkdir(parents=True)
+            space.return_value.free = 24 * 1024**3
+            self.assertFalse(cc.preservation_check(td)["blocked"])
+            space.return_value.free -= 1
+            self.assertEqual(cc.preservation_check(td)["blocked"], "low capacity")
+            space.return_value.free += 1
+            for n in range(8):
+                (root / f".codex-{n}").mkdir()
+            self.assertEqual(cc.preservation_check(td)["leftovers"], 8)
+            self.assertEqual(cc.preservation_check(td)["blocked"], "review retained packages")
+            space.side_effect = PermissionError
+            self.assertTrue(cc.preservation_check(td)["blocked"])
+            self.assertTrue(cc.preservation_check(None)["blocked"])
+            self.assertEqual(len(list(root.iterdir())), 8)
 
     def test_bad_release_rolls_back_and_is_held_next_run(self):
         w = World({CODEX: (0, 154, 0)}, {"claude": (2, 1, 280), "codex": (0, 156, 1)}, broken={(0, 156, 1)})
