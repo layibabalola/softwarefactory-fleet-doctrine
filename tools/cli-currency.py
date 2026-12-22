@@ -464,6 +464,8 @@ def model_inventory(claude_path: str | None) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--claude-resume-after", type=int, metavar="UNIX_TIME",
+                    help="defer Claude until a confirmed limit resets, then verify once even if current")
     ap.add_argument("--verify-claude-aliases", action="store_true",
                     help="after a Claude upgrade verify Opus, Sonnet and Fable through the upgraded path")
     ap.add_argument("--preserve-npm-trash", action="store_true",
@@ -471,6 +473,9 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--resolve", metavar="TIER", help="print the newest Codex slug of TIER and exit")
     a = ap.parse_args()
+    if a.claude_resume_after is not None and not (
+            a.claude_resume_after > 0 and a.apply and a.preserve_npm_trash and a.verify_claude_aliases):
+        ap.error("a positive reset time requires --apply --preserve-npm-trash --verify-claude-aliases")
     if a.resolve:
         slug = resolve_tier(codex_slugs(), a.resolve)
         if not slug:
@@ -551,14 +556,40 @@ def run_once(a) -> int:
                             all(isinstance(v, str) for v in hold[k]) for k in PACKAGES):
         guard["blocked"] = "missing or invalid fleet holds"
     blocked = guard.get("blocked")
-    clis = [process_cli(c, a.apply and not blocked, prefix, state, hold, t0) for c in ("claude", "codex")]
+    reset = getattr(a, "claude_resume_after", None)
+    resume = None
+    if reset and not blocked:
+        # Claim before any provider call. Interrupted or failed attempts require reconciliation.
+        claim = STATE / "claude-resume.json"
+        if t0 < reset:
+            resume = "waiting"
+        elif claim.exists():
+            saved = load_json(claim)
+            if saved.get("reset") != reset or saved.get("verified") is not True:
+                resume = "needs-review"
+        else:
+            with claim.open("x", encoding="utf-8") as fp:
+                json.dump({"reset": reset, "verified": False}, fp)
+            resume = "checking"
+    defer = resume in ("waiting", "needs-review")
+    clis = [process_cli(c, a.apply and not blocked and not (defer and c == "claude"),
+                        prefix, state, hold, t0) for c in ("claude", "codex")]
     alias_failure = False
-    if a.apply and a.verify_claude_aliases and not blocked:
+    if a.apply and a.verify_claude_aliases and not blocked and not defer:
         for item in clis[0]["installs"]:
-            if item["status"] == "UPGRADED":
+            if (resume == "checking" and item["status"] == "CURRENT"
+                    and item["kind"] in ("native", "npm")
+                    and not held("claude", item["after"], state, hold)):
+                item["smoke"] = smoke("claude", item["path"], item["kind"])
+            if (item["status"] == "UPGRADED"
+                    or (item["status"] == "CURRENT" and item.get("smoke", {}).get("ok"))):
                 item["aliases"] = verify_claude_aliases(item["path"])
                 if not item["aliases"]["ok"]:
                     alias_failure = True
+    if resume == "checking":
+        managed = [i for i in clis[0]["installs"] if i["kind"] in ("native", "npm")]
+        ok = bool(managed) and all(i.get("aliases", {}).get("ok") for i in managed)
+        resume = "verified" if ok else "needs-review"
     for c in clis:   # a rejection lapses once npm latest has moved past it
         if c["latest"] and state["rejected"].get(c["cli"]) not in (None, c["latest"]):
             del state["rejected"][c["cli"]]
@@ -569,11 +600,20 @@ def run_once(a) -> int:
                "clis": clis, "models": inv, "new_models": {k: v for k, v in new_models.items() if v},
                "rejected": state["rejected"], "swept": sweep_npm_trash(prefix) if a.apply and not preserve else [],
                "seconds": round(time.time() - t0, 1)}
+    if resume:
+        receipt["claude_resume"] = {"reset": reset, "state": resume}
     if preserve:
         receipt["preservation"] = guard
     STATE.mkdir(parents=True, exist_ok=True)
     append_receipt(receipt)
     (STATE / "latest.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+    if resume == "verified":
+        with claim.open("r+", encoding="utf-8") as fp:
+            if json.load(fp) != {"reset": reset, "verified": False}:
+                raise RuntimeError("Claude recovery claim changed")
+            fp.seek(0)
+            json.dump({"reset": reset, "verified": True}, fp)
+            fp.truncate()
     if a.json:
         print(json.dumps(receipt, indent=2))
     else:
@@ -585,6 +625,9 @@ def run_once(a) -> int:
             print(f"[cli-currency] NEW {k} models: {', '.join(v)}")
     if blocked:
         print(f"[cli-currency] upgrades deferred: {blocked}", file=sys.stderr)
+        return 1
+    if resume in ("waiting", "needs-review"):
+        print(f"[cli-currency] Claude verification {resume}", file=sys.stderr)
         return 1
     if alias_failure:
         print("[cli-currency] incomplete Claude alias proof, inspect receipt", file=sys.stderr)

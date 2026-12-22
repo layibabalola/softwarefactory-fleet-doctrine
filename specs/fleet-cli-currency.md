@@ -176,6 +176,28 @@ moving to another host checks adoption there, even if the old host still reports
    recheck identity, and record reclaimed bytes and remaining capacity before resuming.
    Keep unknown items and alert the owner. Never delete arbitrary npm cache contents.
 
+### Recover after a confirmed quota reset
+
+When both Claude versions fail the same smoke, inspect the provider's reason. A
+`CURRENT` package status at the next check cannot establish that the model recovered.
+For an explicit usage limit with a known reset, add `--claude-resume-after UNIX_TIME`
+to **the existing guarded task** above, using the provider's reset in UTC epoch seconds.
+Use this only for a confirmed quota window. Do not change accounts or replay user work.
+
+While waiting, the task reports `claude_resume.state=waiting` and exits nonzero.
+It checks versions and continues Codex maintenance without invoking Claude models.
+On the first eligible run it claims one attempt before any paid call. If Claude is
+current, it verifies the install smoke and aliases. An upgrade uses its normal smoke
+and aliases once. Check the full receipt for the expected IDs and `verified`.
+An interruption or failed proof leaves `needs-review`, with automatic Claude retries
+disabled. Reconcile that result before any further action. A successful claim allows
+normal maintenance on the next tick. No additional task is needed.
+
+The updater owns a single small `claude-resume.json` beside the rolling receipts.
+It stores only the reset and verification flag. Keep it while the option is present.
+After reconciliation the host owner can remove the option and retire that exact marker
+with the recovery record, checking the updater is idle first. The marker never appends.
+
 ### Evidence from onboarding
 
 On 2026-12-21 a factory host had role aliases and a lane model monitor, but lacked

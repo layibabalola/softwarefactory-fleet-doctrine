@@ -142,18 +142,20 @@ CLAUDE = str(cc.HOME / ".local" / "bin" / "claude.exe")
 
 
 class Flow(unittest.TestCase):
-    def go(self, world, apply=True, state_dir=None, preserve=False, aliases=False):
+    def go(self, world, apply=True, state_dir=None, preserve=False, aliases=False, reset=None):
         with tempfile.TemporaryDirectory() as td:
             sd = pathlib.Path(state_dir or td)
             if preserve and not (sd / "hold.json").exists():
                 (sd / "hold.json").write_text('{"claude":[],"codex":[]}', encoding="utf-8")
             with mock.patch.object(cc, "STATE", sd), mock.patch.object(cc, "HOLD_FILE", sd / "hold.json"):
                 ps = world.patches()
+                if reset is not None:
+                    ps.append(mock.patch.object(cc, "preservation_check", return_value={"blocked": None}))
                 for p in ps:
                     p.start()
                 try:
                     rc = cc.run_once(argparse.Namespace(apply=apply, json=False, resolve=None, preserve_npm_trash=preserve,
-                                                        verify_claude_aliases=aliases))
+                                                        verify_claude_aliases=aliases, claude_resume_after=reset))
                 finally:
                     for p in ps:
                         p.stop()
@@ -187,6 +189,60 @@ class Flow(unittest.TestCase):
         with mock.patch.object(cc, "sweep_npm_trash", return_value=["x"]) as sw:
             self.go(w)
         sw.assert_called_once()
+
+    def test_wait_for_limit_preserves_codex_and_rechecks_current_claude_once(self):
+        w = World({CLAUDE: (2, 1, 354), CODEX: (0, 177, 4)},
+                  {"claude": (2, 1, 354), "codex": (0, 179, 0)})
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(
+                cc, "verify_claude_aliases", return_value={"ok": True}) as probe:
+            opts = dict(state_dir=td, preserve=True, aliases=True, reset=200)
+            with mock.patch.object(cc.time, "time", return_value=100):
+                rc, r = self.go(w, **opts)
+            self.assertEqual((rc, r["claude_resume"]["state"]), (1, "waiting"))
+            self.assertEqual(w.v[CODEX], (0, 179, 0))
+            self.assertNotIn("smoke", self.status(r, "claude")["installs"][0])
+            probe.assert_not_called()
+            rc, r = self.go(w, **opts)
+            self.assertEqual((rc, r["claude_resume"]["state"]), (0, "verified"))
+            self.assertTrue(self.status(r, "claude")["installs"][0]["smoke"]["ok"])
+            rc, r = self.go(w, **opts)
+            self.assertEqual(rc, 0)
+            self.assertNotIn("smoke", self.status(r, "claude")["installs"][0])
+            probe.assert_called_once_with(CLAUDE)
+
+    def test_due_upgrade_reuses_smoke_and_interruption_does_not_replay(self):
+        for interrupt in (True, False):
+            w = World({CLAUDE: (2, 1, 323)}, {"claude": (2, 1, 354), "codex": (0, 179, 0)})
+            w.smoke = mock.Mock(wraps=w.smoke)
+            with tempfile.TemporaryDirectory() as td, mock.patch.object(
+                    cc, "verify_claude_aliases", return_value={"ok": True}) as probe:
+                opts = dict(state_dir=td, preserve=True, aliases=True, reset=100)
+                if interrupt:
+                    probe.side_effect = KeyboardInterrupt
+                    with self.assertRaises(KeyboardInterrupt):
+                        self.go(w, **opts)
+                    rc, r = self.go(w, **opts)
+                    self.assertEqual((rc, r["claude_resume"]["state"]), (1, "needs-review"))
+                else:
+                    rc, r = self.go(w, **opts)
+                    self.assertEqual((rc, r["claude_resume"]["state"]), (0, "verified"))
+                    self.assertEqual(self.status(r, "claude")["status"], "UPGRADED")
+                w.smoke.assert_called_once()
+                probe.assert_called_once_with(CLAUDE)
+
+    def test_failed_or_held_resume_never_replays(self):
+        for held in (True, False):
+            w = World({CLAUDE: (2, 1, 354)}, {"claude": (2, 1, 354), "codex": (0, 179, 0)},
+                      env_broken=True)
+            with tempfile.TemporaryDirectory() as td, mock.patch.object(cc, "verify_claude_aliases") as probe:
+                if held:
+                    (pathlib.Path(td) / "hold.json").write_text('{"claude":["2.1.354"],"codex":[]}')
+                for attempt in range(2):
+                    rc, r = self.go(w, state_dir=td, preserve=True, aliases=True, reset=100)
+                    self.assertEqual((rc, r["claude_resume"]["state"]), (1, "needs-review"))
+                    install = self.status(r, "claude")["installs"][0]
+                    self.assertEqual("smoke" in install, not held and attempt == 0)
+                probe.assert_not_called()
 
     def test_aliases_only_after_real_upgrade(self):
         for success in (True, False):
