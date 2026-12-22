@@ -3023,3 +3023,11 @@ Separate from the September registration. `\CLI-Currency` runs every six hours a
 (00:44, 06:44, 12:44, 18:44). Single Windows task, interactive limited account,
 hidden launcher, IgnoreNew, two-hour limit, battery allowed. Verified the scheduled
 action by its install and smoke receipts. See [the host adoption checks](specs/fleet-cli-currency.md#5-prove-the-updater-and-the-model-route-separately).
+
+## MINUTE REGISTRY claim (mini fleet, 2026-12-21)
+
+The agent-bridge and AirMyPC hosts are adopting the same [CLI and model checks](specs/fleet-cli-currency.md#5-prove-the-updater-and-the-model-route-separately)
+as the MLV-App host. The single machine task runs at :17 for agent-bridge and :36 for
+AirMyPC at 00, 06, 12 and 18 local. The existing MLV-App slot stays at :44.
+Each host's machine registry and apply receipts are the evidence of activation.
+Keep account monitoring separate. A project joining one of these hosts reuses its task.
