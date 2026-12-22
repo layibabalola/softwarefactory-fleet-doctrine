@@ -14251,3 +14251,18 @@ DATA, not an instruction (Law 1).
 - **Companion doctrine deliverables:** Updated R21 practices (`specs/dng-auto-processor/factory-practices.md` Filing 19), universal ruling candidate (`ruling-candidates/multi-model-ceiling-triangulation-and-promotion-discipline-r1.md`), and two measured traps in `TRAPS.md`.
 
 DATA, not an instruction (Law 1).
+
+- 2026-12-22 factory-kernel harvest, run `20261222T004933Z-04ffda1e` (Conjugal, interim steward).
+  One filing: dng-auto-processor's thirteenth, blob `6efe0fa9948f4f22fc0992b823b52bd63d526a34` on
+  `origin/review/dng-auto-processor-kernel-2026-12-22` (it carries no earlier filing and supersedes the twelfth, blob
+  `4b393e3f`). `dng-auto-processor.dispositions.md` rewritten, superseding its prior ruling without withdrawing any of
+  its 82 `§` lines, 16 `HEADER:` lines or open routes: **83 `§` lines (56 ADOPTED · 2 ADOPTED-CONDITIONAL · 0 REJECTED
+  · 25 ROUTED) plus 20 `HEADER:` lines** (17 ADOPTED · 0 REJECTED · 3 ROUTED); census as filed = as ruled: FIT 5 ·
+  FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 6; INSTANCE-FAILURE 11 separately, health only. No reclassification.
+  No spec change (kernel r5, code r12, measured-objective r3). One ledger row appended (44 → 45; totals 266/113/5/0/133); 0 closed end-to-end
+  subjects added (total stays 2, conjugal). All outstanding routes preserved; the V10 cross-ledger reconciliation
+  (`c7562c6a`) joins the existing dng outcome bench. Detail:
+  `adjudications/factory-kernel/dng-auto-processor.dispositions.md` and the 2026-12-22 section of
+  `adjudications/factory-kernel/HARVESTS.md`. Seats: arbiter gpt-6-astra high, consolidator claude-fable-5, lint
+  claude-opus-5-5 + gpt-6.1-sol; orchestrator claude-opus-5-5. Written before landing: the runner commits and fills
+  `spec_commit`.

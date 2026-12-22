@@ -1413,3 +1413,59 @@ ROUTED). No prior line or route is withdrawn.
 **Coverage and criteria.** Closed end-to-end stays 2 (conjugal): none of the six credits a subject. `salesforce-tools`
 has never filed. Conjugal's own current filing awaits its separately named arbiter. Criterion 3: `code` r12 differs
 from r11, so unchanged-revision harvests restart for `code`.
+
+---
+
+## 2026-12-22 — harvest 20261222T004933Z-04ffda1e (dng-auto-processor thirteenth filing, blob 6efe0fa9)
+
+One filing: dng-auto-processor's thirteenth, on `origin/review/dng-auto-processor-kernel-2026-12-22`; it carries no
+earlier filing and supersedes the twelfth (blob `4b393e3f`).
+
+| date | harvest | filing | blob | kernel | profile | subjects | FIT | FRICTION | BREAK | N/A | UNEXERCISED | unresolved BREAKs | arbiter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 20261222T004933Z-04ffda1e | dng-auto-processor | 6efe0fa9948f4f22fc0992b823b52bd63d526a34 | r5 unchanged | code@r12; measured-objective@r3 unchanged; instance map code@r10 | 0 closed end-to-end; 5 mechanism landings | 5 | 0 | 0 | 0 | 6 | 0 | gpt-6-astra (read-only arbiter seat; not a steward filing) |
+
+Derived, not asserted. Re-run: `PYTHONUTF8=1 python tools/kernel-e2e.py --json`. Before this run: `closed_end_to_end: 2`
+(conjugal), `ledger_rows: 44`, `ledger_totals: FIT 261 · FRICTION 113 · BREAK 5 · N/A 0 · UNEXERCISED 127`
+(arbiter-verified baseline). After this row: 45 rows; 266 FIT · 113 FRICTION · 5 BREAK · 0 N/A · 133 UNEXERCISED (261+5
+= 266; 127+6 = 133; FRICTION 113+0, BREAK 5+0 and N/A 0+0 do not move). The five BREAKs are historical census entries;
+zero are unresolved. The row adds 11 INSTANCE-FAILURE lines to health only, never to ledger totals: K2, K8, K9, K10,
+K11; P:code subject-identity, claims-audit, resource-terminals, delivery-target, dispatch-preflight, budgets.
+harvest-status before this run (no-fetch): 10 filings, open=2 (dng-auto-processor STALE and conjugal STALE, the latter
+excluded as the steward's own filing under kernel §5 and assigned to cloudvore or the owner).
+
+**Steward K12 accountability: still open.** dng-auto-processor's K12 FIT is recorded as filed. The prior response
+interval is verified on the bus at 112,731 seconds, 31 h 18 m 51 s, and this run picked the filing up 33 m 47 s after
+the new branch commit. Neither is steward performance credit. The steward operational failure of about 40 days stays
+routed to cloudvore or the owner.
+
+**Coverage — 1 fleet project has NEVER filed:** `salesforce-tools`. AdversarialLLM has filed. This harvest adds 0 closed
+end-to-end subjects: the fleet total stays 2, both conjugal, in one qualifying project. dng-auto-processor declared no
+kernel subject in the window; its five route landings are mechanism evidence only.
+
+**What this round changed: nothing in the spec.** Kernel r5 unchanged at 2,867 words (`6821c4c3`); `code.md` unchanged
+at r12 (`fa7d042f`); `measured-objective.md` unchanged at r3 (`4e8bcacc`). The §5 reason: no concrete BREAK or new
+FRICTION establishes an amendment. No verdict was reclassified and no IF identifier was added: all 21 carried verdicts
+keep their ruled classifications, and budgets adds the twenty-second, INSTANCE-FAILURE. Kernel §7 item 5 stays stale;
+its existing reconciliation route survives.
+Cross-filing: budgets is the first filed assessment against the delivery-share sentence r12 introduced through
+AdversarialLLM, adobe-ingester, agent-bridge and airmypc's convergent code-profile FRICTION; it exposes implementation
+debt under that sentence, not another missing invariant. K8 converges with mlv-app's ruled INSTANCE-FAILURE and diverges
+from adobe-ingester, cloudvore and AdversarialLLM's scoped successful capacity handling. K9 converges with
+adobe-ingester and agent-bridge's implementation gaps; historical airmypc continuity routes survive, but its latest
+ruling is scoped FIT, alongside cloudvore, AdversarialLLM and magic-lantern's differing successful observations. K10
+converges with all six December code filings' inventory/parity failures. These differences do not establish incompatible
+invariants or a winning profile.
+Takeover reading, scoped to route landings: on BUSYWORKERS the attributed producer and the only approving key belong to
+Gemini's class, so Sol's REVISE does not become an independent acceptance through Gemini adjudication; K1 and K6 already
+prevent treating that pattern as conforming acceptance. MINORS differs because Sol ACCEPT is reported; Gemini's
+commit/binding work still needs contribution analysis. The December 8 takeover predates r12's December 9 publication, so
+this is a diagnostic reading, not retroactive r12 acceptance certification.
+No new fleet route. One cross-ledger route is added to the existing dng measured-objective outcome bench: bus commit
+`c7562c6a` (2026-12-12T01:23:15Z) publishes a December 9 V10 production-promotion/scorer-PASS report in `RECEIPTS.md`.
+Publication is VERIFIED and the underlying execution ATTRIBUTED, UNVERIFIED; it is to be reconciled with the filing's
+no-acceptance account, and neither report proves or disproves the other.
+Per-file line counts: `dng-auto-processor.dispositions.md`, rewritten for blob `6efe0fa9` and superseding its ruling on
+blob `4b393e3f` (82 `§` + 16 `HEADER:` lines, none withdrawn; every open route stays open): 83 `§` lines (56 ADOPTED · 2
+ADOPTED-CONDITIONAL · 0 REJECTED · 25 ROUTED) plus 20 `HEADER:` lines (17 ADOPTED · 0 REJECTED · 3 ROUTED); no carried
+lines; ruled census FIT 5 · FRICTION 0 · BREAK 0 · N/A 0 · UNEXERCISED 6, INSTANCE-FAILURE 11 separately, as filed.
