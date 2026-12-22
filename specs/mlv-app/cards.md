@@ -914,3 +914,11 @@ check: Match inputs, application and dependency identities, machine state, dimen
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:4424db273fcb0bc5 mlv-app:df6f41f269e7
+
+## mlv-app/retention-for-every-writer
+rule: Apply the [fleet purge standard](../data-purge-and-retention-standard.md) to every copy a workflow creates. Name the owner, exact location, retention window, space budget and automatic cleanup trigger before enabling a writer. Include job inputs, partial transfers, retries and recovery copies. Give required evidence a preservation rule.
+mechanism: Completed benchmark jobs left hundreds of input packages in a staging inbox. A full volume blocked two machines that shared a build. Moving 120 completed inputs to verified temporary recovery storage freed 35 GiB and allowed the shared build to finish. The recovery copies have a separate expiry review.
+check: In a disposable inbox, mix expired and recent inputs with leased, unprocessed and protected files. Preview exact paths and sizes. Require terminal job evidence, recheck identity and leases immediately before removal, and verify required archives by hash. Replace one candidate after preview and simulate an unreadable queue and a failed copy. Preserve uncertain files. Confirm a clean run removes only eligible inputs, records reclaimed bytes and remaining capacity, and reclaims zero on repetition. Defer new writes that would breach the space floor.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:6ef9c686e81ba2be mlv-app:83d494fa7602
