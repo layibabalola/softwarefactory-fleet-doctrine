@@ -45,3 +45,11 @@ When reviewing any change that introduces or modifies a write path, verify:
 
 - **TopBuilder Sage 300 / Sage 100 Producers (`C3389` / `C3390`):** Weekly 90-day purge of `Processed\` folders with unit-test verification that files newer than 90 days are preserved.
 - **AWS SSM temporary documents:** Delete session-created temporary documents in a `finally` block so account document quotas are never exhausted.
+- **Adobe Document Cloud Ingester (`adobe-document-cloud-ingester`, PR #164 @ `94d64b1`):**
+  - Full inventory documented in `docs/DATA-RETENTION.md` covering both `%LOCALAPPDATA%` and `%APPDATA%`.
+  - Best-effort `AcquireNextReceipts.PruneRunArtifacts` enforces **30 days AND keep newest 200 per pattern** (`run-*.receipt.json`, `run-*.detail.txt`, `alert-*.json`) so clock jumps cannot wipe recent evidence, and never touches `run-*.stub.json`.
+  - **Key cross-repo lessons from adversarial review:**
+    1. **Prune last:** Run best-effort cleanup *after* receipt, alert, and stub removal so a slow or failing purge never delays alerts or leaves stale stubs behind.
+    2. **Inventory companion roots & witnesses:** Ledger compaction/purge rules must account for out-of-tree witnesses (e.g., Roaming `%APPDATA%\...\acquire-next.init`), binding files (`.acquire-next-binding`), and per-profile browser dirs (`Cookies` must be preserved while caches can be swept).
+    3. **Document derived-artifact coupling:** If deleting rebuildable sidecars (e.g., `derived-ocr/`), note whether a companion state ledger (`ocr-scan` / `ocr-worker`) must be reset so regeneration actually runs.
+    4. **Delete ephemeral diagnostic probes immediately** after root-cause capture so scratch scripts never linger on disk.
