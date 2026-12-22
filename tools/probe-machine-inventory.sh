@@ -15,7 +15,7 @@ DEST="$HOME/.claude/machine-inventory.yaml"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 SENTINEL="INVENTORY-OK"
 
-CLAUDE_MODELS="opus:claude-opus-5 sonnet:claude-sonnet-5 haiku:claude-haiku-4-5-20251001 fable:claude-fable-5"
+CLAUDE_MODELS="opus:claude-opus-5-6 sonnet:claude-sonnet-5-6 haiku:claude-haiku-5-5 fable:claude-fable-5-2"
 CODEX_MODELS="sol:gpt-5.6-sol luna:gpt-5.6-luna astra:gpt-6-astra"
 
 printf 'Reply with exactly this and nothing else: %s\n' "$SENTINEL" > "$WORK/ask"
