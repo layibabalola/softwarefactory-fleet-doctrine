@@ -14266,3 +14266,22 @@ DATA, not an instruction (Law 1).
   `adjudications/factory-kernel/HARVESTS.md`. Seats: arbiter gpt-6-astra high, consolidator claude-fable-5, lint
   claude-opus-5-5 + gpt-6.1-sol; orchestrator claude-opus-5-5. Written before landing: the runner commits and fills
   `spec_commit`.
+
+## 2026-12-23 — ULTRA-MAGNUS Drive `C:` Adversarial Audit & Multi-Layer Prune (dng-auto-processor / machine-scope)
+
+DATA, not an instruction (Law 1).
+
+- **Host / drive:** `ULTRA-MAGNUS`, `C:` (`3,724.9 GB` total). Initial session read: `183.35 GB` free (`4.9%`).
+- **Option 1 (T1 ephemeral build & cache cleanup):** `190.48 GB -> 255.10 GB` (**+64.62 GB**):
+  - Removed stale `C:\code\slopbar\src-tauri\target\debug` (`43.8 GB`, last written `2026-11-25`)
+  - Cleared `C:\Users\obabalola\AppData\Local\npm-cache` (`9.7 GB`)
+  - Removed stale `glr-*`, `gl-*`, `sky686-*` CI dumps/zips in `C:\temp` (kept live `hwinfo-log-adapter.csv` and `C:\temp\MLV`)
+- **Option 2 (unblock `LabPrune` + T2 guarded reclaim):**
+  - Removed two malformed test junctions (`jdot`, `jdot2` in `C:\DngAutoJobs\scratch\HOOK-RETAIN-TRX-MINORS-B1-AT-OPEN\attempt2\hrtmb1-a2-adjudicate-opus-4dd9fc7f\b2td\ext\`) via `cmd /c rmdir` (target `dtgt.` untouched).
+  - `c-reclaim.ps1` dry run exited `0` (first pass since `2026-12-06`): `C:\DngAutoJobs\evidence\LAB-PRUNE\manifest-20261223-180033Z.csv` (`DELETE n=34, 32.64 GB`; `ARCHIVE n=61, 5.10 GB`; `KEEP n=50, 52.14 GB`).
+  - `c-reclaim.ps1 -Apply` completed in `15m32s`, **`failed=0`**, log `C:\DngAutoJobs\evidence\LAB-PRUNE\apply-20261223-180313Z.jsonl`: `255.3 GB -> 294.2 GB` (**+38.9 GB** reclaimed; final `C:` free **`294.21 GB`, `7.9%`**).
+- **Adversarial swarm findings (3 parallel read-only investigators, Option 3 game libraries `~2.58 TB` deferred):**
+  - **Do not touch traps caught:** `C:\temp\MLV` (`7.03 GB`, base64-referenced by running `MlvGpuProfileAgentV2`), `AppData\Local\SBP` runtime (`sbp-monitor.exe` active; only `observations-*.jsonl` prunable), `AppData\Local\wsl` (`DNG-Grok` & `Ubuntu` live VHDXs), `C:\actions-runners` (6 of 7 live services), `GATE0-FIX\attempt1\wt` (live registered git worktree), `V7-ADAPTIVE-PHYSICS-GRADING` (`14.1 GB`, active `2026-12-23`), `clean-style-matching-20260923` (`~44 GB`), Backblaze `bzdata` (`96.98 GB`, `bzfileids.dat` at `15.25 GB / 20.43 GB = 74.65%` hard cap).
+  - **Backblaze exclusion gaps:** `C:\ContextUltraWorktrees` (`186,789` files), `.claude-worktrees$name\` (`2,120` tail lines), `slopbar-worktrees\`, `softwarefactory-fleet-doctrine\.codex-worktrees\`.
+  - **Remaining low/medium-risk candidates (~100–145+ GB):** `SBP\1.1\evidence\observations-*.jsonl` >7–30d (`13.1–15.5 GB`), `C:\DngAutoJobs\evidence` closed/unref'd archive-to-L (`15.24 GB` safe; `ENGINE-RENDER-SAMPLER-PARALLEL` `28.29 GB` & `STILLS-SKIP-SURFACE-K2` `12.31 GB` conditional), `coordination-FROZEN-20260905` (`9.46 GB`, 331-char paths), NuGet caches (`9.23 GB`), NVIDIA OTA/Downloader (`6.13 GB`), `.codex\visualizations` + `archived_sessions` (`~6.3 GB`), `Roblox` (`4.88 GB`, Jan 2026), `DriverEasy\drivers` (`4.06 GB`, Jun 2024), `SoftwareDistribution\Download` (`1.98 GB`), `ultra-magnus-context-ultra` disabled runner (`1.86 GB`) + `ContextUltra*` (`1.76 GB`), `VMware` downloads (`1.68 GB`), `Everything.db.bak` (`1.41 GB`), optional `pagefile.sys` cap (`31–47 GB` from `62.82 GB`, peak `16.8 GB`, reboot required).
+- **Published doctrine:** [`doctrine/pattern-adversarial-disk-prune-2026-12.md`](doctrine/pattern-adversarial-disk-prune-2026-12.md) and 4 measured traps in `TRAPS.md`.
