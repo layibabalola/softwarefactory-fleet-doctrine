@@ -930,3 +930,11 @@ check: Test before and after each cutoff, a new hold during recovery, an invalid
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:93781dcc81827b7f mlv-app:be8856691c88
+
+## mlv-app/verify-duplicate-path-dependencies
+rule: Before retiring a duplicate, prove both that the contents survive and that consumers can lose the old path. Review the producing script, active jobs, leases, pinned paths and release or rollback uses independently. Keep a map from each retired path to a verified survivor.
+mechanism: A review found 87 matching runtime folders. Scripts created 78 as disposable test copies. Nine had possible delivery or replay dependencies. In 83 cases the original build matched the executable but differed in a small runtime file. Preserving the whole matching tree mattered. Seven temporary transport archives also matched all members of retained builds.
+check: Preview exact paths and allocated bytes. Compare every relative name and hash. Reject links, unexpected files and unknown ownership. Recheck identity and activity under exclusive access before removal. Keep receipts, recordings, unpublished work and every required generation. Verify absence and hash the survivor again. Count freed allocations separately from concurrent disk changes. Test a pinned duplicate, a replaced file and a partial copy.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:8c94b14a56a10773 mlv-app:be8856691c88
