@@ -922,3 +922,11 @@ check: In a disposable inbox, mix expired and recent inputs with leased, unproce
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:6ef9c686e81ba2be mlv-app:83d494fa7602
+
+## mlv-app/expire-archives-in-two-passes
+rule: Give recovery copies their own expiry under the [fleet retention standard](../data-purge-and-retention-standard.md). Record the archive time, evidence that work ended, expiry, owner and space limit. Stage eligible bulk with a recovery manifest. A later pass must verify the manifest and recheck holds, readers and active work before permanent removal.
+mechanism: One weekly archive job uses 30 days from archival plus 14 days in recovery. Its receipt showed six units staged and zero purged. Another 2,695 units lacked proof of completion. An age threshold alone cannot bound that backlog. Writers should record completion when jobs finish and report missing records by bytes and owner.
+check: Test before and after each cutoff, a new hold during recovery, an invalid manifest, interruption and a repeated sweep. Preserve protected evidence and original media. Report staged, actually purged and blocked bytes separately. Check the last successful receipt and next run. Use the timing for the specific data class. A schedule alone proves no space was freed.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:93781dcc81827b7f mlv-app:be8856691c88
