@@ -1026,3 +1026,11 @@ check: In each timeout tier, when the largest candidate exceeds 512 MiB, start w
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:d22cf5cf0240a97f mlv-app:6c9482e71b2c
+
+## mlv-app/prove-independent-worktree-retirement
+rule: A shared stash must stay intact. For a separately authorized review, bind the entire stash list, parents, owner branch and base before considering an unrelated checkout. Refuse changed or ambiguous attribution. Never clear a stash to make housekeeping pass.
+mechanism: A real repository with more than a thousand checkouts had one shared stash. The nonempty list stopped all standard retirements. Other checks found ignored evidence, local history and unreadable process directories. A two-stage review preserved the owning checkout, its base peers and all branch refs. In a live trial Git rewrote its own pointer timestamp on relocation. A reversible probe restored the original path before a second review checked that pointer independently.
+check: Scope to exact named, fully merged branches. Verify the full registration, branch head, local reflog history, ignored files and index flags. Reconcile open work, protection lists, process scripts and detached drivers. Permit unresolved current directories only through a recorded reversible rename. Never overlook an unreadable script or an active holder. Preserve allowed ignored files by relative path and hash before removal. Recheck after the rename and restore on failure. Use plain Git removal with no forced deletion or global prune. Count success only after verifying both paths, the registration, saved files, retained branch and stash. Measure free space separately.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:b1dacbc1238f7b1c mlv-app:9f3f83994501
