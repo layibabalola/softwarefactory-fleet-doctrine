@@ -946,3 +946,11 @@ check: Compare registered settings with the worker budget and actual stage times
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:d587cf1e09bede1a mlv-app:d2759c957ff0
+
+## mlv-app/reconcile-archive-proof-at-source
+rule: Reconcile missing completion evidence on the machine that produced the work. Match the exact run identifier, completed result, source revision, archive destination and file hashes. Preserve citations and required evidence. Check recovery manifests across all writers before staging anything.
+mechanism: A local archive scan listed 2,695 units without completion records. A second board retained indexed summaries and validated results for 2,149 measurements. Five entries with bulk in the original scan had already been staged by the other board. Matching a directory name alone would double count work. A successful transfer receipt alone cannot establish that a job finished.
+check: Separate zero-bulk, young, active and unverified units. Match all files against a fresh inventory and reject unexpected links, missing results or incomplete reads. Exercise an interrupted move, changed receipt and a hold added during recovery. Before expiry, verify the exact staged inventory again and refresh references and leases. Keep unrecognized batches out of automated deletion.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:c48baf34008609d3 mlv-app:d2759c957ff0
