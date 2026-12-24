@@ -1018,3 +1018,11 @@ check: Keep the existing task, schedule, locks and rollback assets. Pin replacem
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:14fe3967e19160b2 mlv-app:72c73552d0f1
+
+## mlv-app/leave-time-for-archive-verification
+rule: Include destination verification in the cleanup budget. Give short transfers a chance to finish even when the largest candidate would occupy the entire window.
+mechanism: A scheduled run took 16 minutes to copy 2,368 files in 1,170 directories. After another eight minutes destination verification was still incomplete. Counting the copy as recovered space would have overstated the result by three GiB.
+check: In each timeout tier, when the largest candidate exceeds 512 MiB, start with up to two candidates of at most 192 MiB, largest first. Then resume large transfers and keep every fourth slot for the oldest. These values are local scheduling preferences. Test no short candidates, one candidate and mixed sizes without changing eligibility. Keep originals until every destination hash matches. Report missed deadlines separately and keep incomplete copies protected for reconciliation.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:d22cf5cf0240a97f mlv-app:6c9482e71b2c
