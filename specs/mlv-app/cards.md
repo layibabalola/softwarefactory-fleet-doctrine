@@ -1002,3 +1002,11 @@ check: Pin the exact producer, path and receipt separately from deletion permiss
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:fe497635ddad3e75 mlv-app:128d51663336
+
+## mlv-app/preserve-siblings-during-selective-archive-retirement
+rule: A complete transfer can contain both disposable output and required evidence. Authorize an exact selection from independently proven output. Keep every other path intact. Preserve the whole selection if completion, ownership, current dependencies or survivor integrity are uncertain.
+mechanism: Of 87 mixed or incomplete transfers, eleven had sufficient lane completion records. Five also contained eleven verifiable groups of 167 generated images. An inventory match alone could not release the current dependency holds. A whole-folder move would have included unrelated records or protected images.
+check: Pin the producer, receipt and complete inventory. Verify the exact generated paths and hashes against independent results. Lock retained siblings and open each selected file by its verified identity. Save the plan before a same-volume move without replacement. Reconcile interruption only when every original identity is accounted for. Start a full recovery period after verified staging, then repeat dependency, restoration and survivor checks. Test late holds, added files, altered siblings, open files, hard links, interrupted moves, missing deletion receipts and repeated runs. Report confirmed allocations once and keep volume change separate from candidate size.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:af2227710e13f77a mlv-app:45d84a04070a
