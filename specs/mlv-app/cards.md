@@ -986,3 +986,11 @@ check: Require unique origin, successful completion, exact generated file paths 
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:da096cd13a4bf52c mlv-app:af7b38834ff2
+
+## mlv-app/admit-historical-archives-by-exact-proof
+rule: Keep the normal activation date. Admit reviewed historical groups by a finite, independently pinned set of source receipts, proof identities and archive file inventories. Preserve the original age requirement and start a fresh recovery period only after the actual move and acknowledgment.
+mechanism: Retrospective review reconstructed 514 distinct historical receipts. A new listing also included nine later arrivals and one locked run. Some historical runs had successful copies with incomplete work, missing images, or live citations. A date-only exception would have swept those into the same population. The coordinator checks an independently retained digest for every permitted group and repeats the live safety checks before staging and disposal.
+check: Verify cohort membership, host, path, terminal evidence, file identity and bytes. Reject renamed or changed generations and missing receipts. Test a changed inventory, a younger receipt, a stale reference scan and an interrupted sibling move. Read shared logs only when the operating system grants read access. Recheck identity after reading. Keep evidence and disposition handles exclusive. Report enrollment, age eligibility, staging and verified reclaimed bytes separately.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:14af95918f3027df mlv-app:2d17eaf6f996
