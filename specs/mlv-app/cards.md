@@ -1034,3 +1034,11 @@ check: Scope to exact named, fully merged branches. Verify the full registration
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:b1dacbc1238f7b1c mlv-app:9f3f83994501
+
+## mlv-app/automate-guarded-worktree-retirement
+rule: Give a single pinned worker authority to retire a checkout. Protect every other route, including cleanup of individual artifacts inside a checkout. A disk target never overrides a hold or authorizes clearing a shared stash.
+mechanism: A sweep could reach pixel maps and packages in nested checkouts while separate scheduled paths could force removal. Two named lanes also shared a held commit. A completed sweep left a release marker that looked like an occupied lock to the next worker. Disposable Git tests reproduced a restoration verification error and then confirmed that an interrupted check restores the checkout and excludes its identity on the next pass.
+check: Run a bounded serial pass on the existing timer even when the ordinary sweep is throttled. Require exclusive locks and validate any release marker under the same handle. Rotate a fresh preview cursor. Verify all stash objects and related checkouts, both reflog identifiers, fetch history and published ancestry. Check held commits, pending prompts, active receipts, current processes and driver ties. Hash files independently of Git status. Preserve allowed extras before a recorded reversible rename and recheck both paths before plain Git removal. Verify saved data, branch, stash, registration and disk delta separately. Stop on unresolved claims and cap recovery storage. Test success, failure, interruption, repeat and two consecutive cycles with a released marker.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:baf58290a72d0bc1 mlv-app:83402934b2f6
