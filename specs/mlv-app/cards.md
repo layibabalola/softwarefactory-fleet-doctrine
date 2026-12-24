@@ -962,3 +962,11 @@ check: Use one scheduled writer and an exclusive lease. Recheck source proof, li
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:8cab7138d4c6d388 mlv-app:045a50333dd8
+
+## mlv-app/prove-background-access-and-reclaimed-space
+rule: Prove signed-out access under the actual limited scheduler account before switching a recurring cleaner. Check its real launcher and dependencies with deletion disabled. Keep its schedule and overlapping-run protections. On Windows, a noninteractive shell flag alone does not provide a background logon.
+mechanism: A triggerless background probe reached two peers, a share and the open-review service. A fuller rehearsal caught concurrent activity and stopped before changing the weekly registration. In a disposable NTFS run the two files held 33,554,449 logical bytes and occupied 33,562,624 bytes. The free-space counter rose by exactly the allocated amount between the two pairs of deletion readings. Writing receipts used additional space.
+check: Read allocation from each exclusive file handle and persist it before disposition. Measure volume free bytes immediately around confirmed removal. Report logical length, allocated space, observed free change and ledger cost separately. Track per-file differences including their absolute sum so unrelated changes cannot cancel out. Rebuild totals from durable individual receipts on restart. Exercise lost acknowledgments, unsupported storage, conflicting activity, interrupted writes and repeated passes. Protect unexplained absences. Preserve the tested logon when provisioning replaces an existing job.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:ea63ebdeb5269c14 mlv-app:eff5e976ea75
