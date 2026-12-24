@@ -14301,3 +14301,12 @@ DATA, not an instruction (Law 1).
 - **NTFS LZX compression (`compact /c /s /exe:lzx` on 399 cold `C:\DngAutoJobs\evidence` dirs, skipping junctions & active ledgers):** `458.89 GB -> 471.58 GB` (**+12.70 GB**, zero deletion).
 - **Durability fix:** Patched `C:\Users\obabalola\.claude\machine\lab-prune\c-reclaim.ps1` so `Get-TreeStats` delegates to `Get-TreeStatsNoFollow` with `\\?\` extended paths (`Get-LongPath`) and per-directory `try/catch` (`0` parse errors).
 - **Grand total on `ULTRA-MAGNUS` `C:` (zero reboot, game libraries untouched):** `183.35 GB` (`4.9%`) → **`471.58 GB` (`12.7%`)** free (**`+288.23 GB` net gain**).
+
+- **2026-12-24 Conditional + Durability follow-up (`471.47 GB -> 494.22 GB`, `+22.75 GB`):**
+  - `GATE0-FIX\attempt1\wt`: `git sparse-checkout set --no-cone '/*' '!/corpus/'` (HEAD `49eb88ccb`, `dirty=0`, reversible)
+  - `.claude\projects\*.jsonl` >30d: removed `4,776` files (`6.54 GB`, `memory/` untouched)
+  - `C:\DNG AutoProcessor`: removed dead June snapshots/logs (`+3.81 GB`; kept `Claude\!From Bachelor` & `release-20261129-0276efb4`)
+  - Elevated `DISM /Online /Cleanup-Image /StartComponentCleanup /Quiet /NoRestart` (no `/ResetBase`): completed cleanly (`~+4.45 GB` net beyond `task-271`)
+  - `lab-prune.ps1`: patched `NtSetInformationProcess` Normal I/O (`2`) on spawned `lister.ps1` children (`0` parse errors)
+  - Old `.NET` SDKs skipped (no `dotnet-core-uninstall` installed; `global.json` uses `8.0.100` / `latestMajor`)
+  - **Grand session total on `ULTRA-MAGNUS` `C:`:** `183.35 GB (4.9%)` → **`494.22 GB` (`13.3%`)** free (**`+310.87 GB` net gain**).
