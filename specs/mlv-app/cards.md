@@ -954,3 +954,11 @@ check: Separate zero-bulk, young, active and unverified units. Match all files a
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:c48baf34008609d3 mlv-app:d2759c957ff0
+
+## mlv-app/verify-each-recovery-disposition
+rule: Give automatic expiry its own exact authorization. Pin the original inventory and completed move journal independently of writable recovery storage. Wait until the latest of the full precision deadline, the minimum recovery interval after the final move and any extended hold. Keep receipts and source evidence.
+mechanism: Two reviewed batches held 18,506 image derivatives across 1,961 runs. The older weekly job skipped these names and its recursive disposal could remove unexpected additions in folders it recognized. One journal recorded whole moves and the other recorded individual files. Their hold markers lost fractional seconds. A crash after recording intent could leave an unexplained missing file.
+check: Use one scheduled writer and an exclusive lease. Recheck source proof, live references, restoration, activity and holds. Verify the entire group and hash single-link files through exclusive handles before disposition. Delete only through those handles. Flush a receipt after each confirmed absence. Resume only from accounted progress. Protect ambiguous gaps and changed groups. Test added files, late holds, interrupted closure, stale checks, restored data and an empty repeat pass. Verify the actual scheduler entrypoint and report held bytes separately from reclaimed bytes.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:8cab7138d4c6d388 mlv-app:045a50333dd8
