@@ -1010,3 +1010,11 @@ check: Pin the producer, receipt and complete inventory. Verify the exact genera
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:af2227710e13f77a mlv-app:45d84a04070a
+
+## mlv-app/bound-local-factory-and-worktree-retention
+rule: Check global retirement blockers before walking a thousand checkouts. Give each cleanup stage its own deadline and leave time to verify the result. Count physical space separately from logical size, archived bytes and changes in drive capacity.
+mechanism: A shared stash blocked retirement after expensive file walks. Four sweeps timed out. An unbounded follow-up lost its Windows console pipe. The factory queue favored small runs and had no reserved slot for old items once sorted by size. A separate review verified 1,596 redundant TAR files across five completed test runs against 84 preserved originals. Removing just those copies freed 32.22 GiB.
+check: Keep the existing task, schedule, locks and rollback assets. Pin replacements and read them back. Refuse incomplete, live, protected, linked, dirty or ambiguous inputs. Verify ignored files and index flags before Git retirement. Never force retirement or prune all registrations. Rank eligible runs by timeout history and potential bulk bytes, reserving every fourth slot for the oldest. For a retained worktree, only compress cold, byte-verified map copies through exclusive handles. Preserve paths and timestamps. Require independent hashes, explicit intent, an open retained copy and verified absence for duplicate disposal. Test missed deadlines, late changes, interruption, repeated passes and failure reporting.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:14fe3967e19160b2 mlv-app:72c73552d0f1
