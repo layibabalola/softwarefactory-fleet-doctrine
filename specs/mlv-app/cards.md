@@ -1066,3 +1066,11 @@ check: Test the production code with a destination pre-filled by the complement 
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:b80737279e503aa6 mlv-app:f97e45b98eb8
+
+## mlv-app/compress-retained-files
+rule: Retention and disk allocation are separate decisions. When retirement is unsafe, consider reversible file compression on a supported volume. Keep every protected path and original byte accessible. Treat explicit holds and uncertain ownership as exclusions.
+mechanism: Six sparse test files reported 240 GiB in total and occupied zero data blocks. One guarded pass over 13,181 retained runtime and log files reclaimed 18.05 GiB by allocation, with 211 independent follow-up reads. Counting logical sizes would have overstated savings. A review also found that a new hold during a long batch could skip only the current folder. A regression now proves that the remaining folders of that root are skipped together.
+check: Pin the preview to exact paths, file identities, sizes and modification times. Check provenance, completion through any successors, live references, locks, protected stash objects and related checkouts. Match tracked bytes against their Git blobs. Exclude open, redirected, shared, recent and multi-stream files. Pin parent directories, journal intent, change only the compression setting under an exclusive handle, then verify content, identity and allocation. Pair receipts, inspect interruptions without replay, test guarded reversal, and report allocation savings separately from net free space. Keep recovery evidence while referenced.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:3c64547c75accc46 mlv-app:b58491dcdafb
