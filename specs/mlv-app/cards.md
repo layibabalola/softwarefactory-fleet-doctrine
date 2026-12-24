@@ -938,3 +938,11 @@ check: Preview exact paths and allocated bytes. Compare every relative name and 
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:8c94b14a56a10773 mlv-app:be8856691c88
+
+## mlv-app/keep-cleanup-runner-alive
+rule: Size a scheduled worker's execution limit for its longest bounded run and shutdown time. Use the trigger interval to control how often to check for work. Preserve single-instance and shared-lock checks.
+mechanism: A workstation started cleanup every 15 minutes and cut off the headless console at 14 minutes. The worker allowed 55 minutes for a sweep and 60 for steady cleanup. Nine consecutive steady runs failed 841 to 895 seconds after starting. A file utility reported a broken pipe and two later processes failed at startup. The scheduler could show Ready while children were still working.
+check: Compare registered settings with the worker budget and actual stage times. Test the timeout regression against the installer. Change only the affected setting and compare exported definitions. Verify stage receipts beyond the old cutoff and check child exit codes. Use recorded removals for reclaimed bytes. Drive-wide changes can include another cleanup.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:d587cf1e09bede1a mlv-app:d2759c957ff0
