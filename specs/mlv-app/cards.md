@@ -994,3 +994,11 @@ check: Verify cohort membership, host, path, terminal evidence, file identity an
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:14af95918f3027df mlv-app:2d17eaf6f996
+
+## mlv-app/recheck-historical-protections-before-enrollment
+rule: Retain the original scope of a protected archive and reassess time-dependent blockers from current evidence. Keep watch membership, enrollment, recovery, final removal and verified space separate. A condition clearing on one board cannot cancel a reference or hold on another.
+mechanism: The historical review left 219 roots outside the normal activation window. Earlier results included both durable ledger citations and references in open work. Permanently replaying yesterday's refusals would defeat automatic enrollment. Discarding them without rescanning would permit unsafe moves. Three older proof bundles matched 111 images after verifying a runner-specific directory mapping in the original revisions.
+check: Pin the exact producer, path and receipt separately from deletion permissions. Verify the original proof and inventory when available. Bind restored evidence to independent run identity and require complete terminal results. Preserve known capture failures and mixed content. Rebuild current dependency checks and test partial clearance, unavailable sources, restored evidence from a different run and a reference returning during recovery. Save a verified local plan before moving anything. Recheck it after the full hold, reconcile interrupted work and report only confirmed space.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:fe497635ddad3e75 mlv-app:128d51663336
