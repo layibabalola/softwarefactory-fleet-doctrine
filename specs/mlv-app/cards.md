@@ -970,3 +970,11 @@ check: Read allocation from each exclusive file handle and persist it before dis
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:ea63ebdeb5269c14 mlv-app:eff5e976ea75
+
+## mlv-app/retry-only-unfinished-archive-work
+rule: A missed trigger, interrupted purge and failed notification need different recovery actions. Use one limited scheduler with a durable weekly claim, a separate retry budget for reviewed work and an independent notification record. Reconcile durable file receipts and verify the retained data before crediting space.
+mechanism: The weekly entry point also ran a long legacy sweep. Restarting that command after a failed verification would repeat both phases. A signed-out job may have no desktop. A failed run can reconstruct cumulative bytes without proving completion, and a later no-op can return the same totals. A live background test submitted the real held status to the owner desktop while recording zero cleanup attempts.
+check: Test missed weeks, clock changes, overlapping workers, stale and altered receipts, loss of acknowledgment and delivery after login. Persist the claim before launch. Retry only the unfinished reviewed phase with bounded delays and fresh checks. Preserve integrity failures for investigation. Label cumulative verified allocation separately from observed free-space changes and receipt overhead. Coalesce undelivered results and deduplicate by verified evidence. Distinguish operating-system acceptance from the user reading the message.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:dceaeaabf97e5358 mlv-app:1d64228d4074
