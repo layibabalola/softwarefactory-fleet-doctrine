@@ -1042,3 +1042,11 @@ check: Run a bounded serial pass on the existing timer even when the ordinary sw
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:baf58290a72d0bc1 mlv-app:83402934b2f6
+
+## mlv-app/check-driver-coverage-before-rename
+rule: Check active job references on the original and temporary checkout paths before any retirement move. Recheck after relocation. An incomplete scan always protects the checkout.
+mechanism: A live job had 337 eligible records. A helper could read only 200 before refusing to certify that no record referenced a candidate. A separate read-only check reproduced the refusal after the controller had already restored checkouts. Performing the complete check earlier avoids unnecessary moves without weakening the final check.
+check: Give the retirement worker its own bounded file budget, leave shared defaults unchanged and preserve the size and read-error guards. In fixtures verify a clean 337-file folder, a reference at the end of that folder, refusal above the new ceiling and a failed preflight with no rename claim. Keep restored identities excluded and log the original reason separately from the restoration result.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:52e397764b7e6f7c mlv-app:7d728aa2824f
