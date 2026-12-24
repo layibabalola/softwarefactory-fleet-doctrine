@@ -978,3 +978,11 @@ check: Test missed weeks, clock changes, overlapping workers, stale and altered 
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:dceaeaabf97e5358 mlv-app:1d64228d4074
+
+## mlv-app/enroll-new-archives-from-source-receipts
+rule: Discover each new archive from a complete producer receipt and independent terminal evidence. Give one coordinator exclusive disposition authority across all machines. Keep initial archive age, recovery time, retry state and confirmed notification totals separate.
+mechanism: Two scheduled writers shared one archive volume. A fixed reviewed list protected only the original batches. A successful copy could belong to a still-running lane. Both old scripts now force census-only behavior. A limited background run checked 515 archive roots against both boards and admitted zero historical groups. Synthetic NTFS tests interrupted the move and disposition paths and verified recovery from durable receipts.
+check: Require unique origin, successful completion, exact generated file paths and hashes, no live dependencies and a local durable preview before moving a group by identity. Recheck every protection after a full hold from the verified move and acknowledgment. Recover from a lost reply using the file journal. Stop on unexplained absence, changed evidence or capacity limits. Reconcile released allocation separately from observed free-space change and journal cost. Test new arrivals after the original batches finish, missed checks, partial progress and deferred notices. Keep other formats protected pending explicit validation.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:da096cd13a4bf52c mlv-app:af7b38834ff2
