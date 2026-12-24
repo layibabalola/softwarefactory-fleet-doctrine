@@ -1050,3 +1050,11 @@ check: Give the retirement worker its own bounded file budget, leave shared defa
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:52e397764b7e6f7c mlv-app:7d728aa2824f
+
+## mlv-app/budget-final-retirement-verification
+rule: Bound admission and completion separately. A long job inventory ages the evidence used to decide whether a checkout may be removed. Revalidate the files, registration, saved copies and stash after that inventory, and restore the original checkout on expiry.
+mechanism: A complete live driver scan took several minutes. The initial nine-minute limit triggered a verified restore. The controller now keeps six minutes for admission and allows an in-progress transaction up to eleven minutes from start. That leaves two minutes of recovery margin even after a six-minute preceding stage within the nineteen-minute parent budget.
+check: Exercise the actual timer launch with a disposable repository and a real stash. Verify a fresh proof after the driver inventory and before plain Git removal. Reconcile the original and temporary paths on timeout. Never count a restored checkout as freed bytes or start a replacement transaction from that claim.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:c500c155a0575306 mlv-app:1a56ca836ce7
