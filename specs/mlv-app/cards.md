@@ -1114,3 +1114,11 @@ check: Require a matching owner, non-elevated medium integrity, no effective adm
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:4707edbc2540ff9c mlv-app:035a139065d1
+
+## mlv-app/isolated-cleanup
+rule: Before activating unattended maintenance, prove that the real background account can finish the exact local operation. Keep privileged installation separate from the fixed standard-user worker.
+mechanism: Cross-account S4U registration required an in-memory credential even though the task keeps no password. Successful registration and a dispatch identifier still left a never-started preview. Review direct and inherited batch rights and deny policy before a narrowly scoped correction. The dedicated standard account received only the missing batch right and then passed both session-zero checks. Independent readback verified 256 closed output logs. Preserve a working interactive schedule and keep its network and source-control work separate.
+check: Bind installation to the approved identity, task, action bytes and permissions. Require a session-zero trial that restores a canary and a second pass that verifies real allocation savings. Hold uncertain, busy, linked or changed files. Synchronize an intent before compression, then reopen and compare identity, length, hash, time and allocation. Test repeated runs, failure, interrupted reconciliation and byte recovery. Bound retries, state and per-pass work. Report file savings separately from free-space drift. Standard accounts still inherit local permissions. Distinguish application scope from operating-system isolation.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:360663819cb17e1f mlv-app:d6ccb31619b1
