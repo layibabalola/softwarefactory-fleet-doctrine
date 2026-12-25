@@ -1074,3 +1074,11 @@ check: Pin the preview to exact paths, file identities, sizes and modification t
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:3c64547c75accc46 mlv-app:b58491dcdafb
+
+## mlv-app/automatic-reversible-compression
+rule: Put reversible compression under the existing cleaner lock and deadline. A disk target does not change eligibility. Treat a stopped operation as a recovery case before another stage can retire its path.
+mechanism: A real NTFS restore reported 196608 allocated bytes while open and 180224 after close. An immediate repeat could recompress a deliberately restored file. A timed-out child could leave an earlier success log in place. Disposable tests reproduced the allocation discrepancy and verified exclusion after undo, stale-output rejection and interruption recovery.
+check: Rotate a fresh bounded preview over cold tracked and completed factory files. Recheck holds, process and driver references, stash and checkout identities, Git blobs and live file identity. Exclude linked, shared, multi-stream, open and uncertain data. Require exclusive handles on affected directories and files. Commit intent before changing the setting. Reopen and verify bytes, identity and actual allocation. Reconcile interrupted writes without replay before competing cleanup. Retain separate original, compressed and restored measurements, exempt restored identities and bound the ledger. Report file savings separately from volume movement. Test the installed controller, pin drift, restored-file repeat, timeout and split-install rollback.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:1d552554797fc146 mlv-app:00dd3f1b8244
