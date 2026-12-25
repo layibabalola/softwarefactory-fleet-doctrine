@@ -1122,3 +1122,11 @@ check: Bind installation to the approved identity, task, action bytes and permis
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:360663819cb17e1f mlv-app:d6ccb31619b1
+
+## mlv-app/factory-sandbox-reconciliation
+rule: Keep worker completion, review disposition and replica recoverability separate. A matching duplicate does not release a protected run. Parse round suffixes at the end of a dispatch name so an internal word beginning with the same characters cannot truncate the card identifier.
+mechanism: Three historical rounds triggered the release keyword in a dead-claim tool name. Two had completed outputs and the partial round named a unique completed successor. The queue and later review ledger disagreed about overall acceptance. A different partial round led to a stopped successor with an unresolved manifest. Its 336 TAR copies matched retained originals but the evidence did not authorize cleanup.
+check: Preserve all unresolved rounds, packages, claims and review records. For a separately approved finite set of completed test replicas, pin the exact roots, sandbox layout, evidence, peer hashes and identities. Check fresh references and holds, reject Git boundaries and revalidate directory markers at write time. Compress eligible copies in place. Skip pre-intent mismatches, stop on an uncertain change and preserve rollback of earlier verified rows. Reread hashes and allocated sizes. For generated ZIPs require the commit prefixes and actual generation records to agree, verify a fresh export and an exact recovery trial and isolate each recovery package. Never erase earlier plans to resume a partial operation.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:2c484dd8226f60a4 mlv-app:4f07d2b650ce
