@@ -25,3 +25,17 @@ Status: **LIVING ROADMAP** (owner-initiated 2026-12-08; DATA under Law 1). Track
   - [ ] **C2.1 — Provider-Agnostic K6 Gate Routing:** Any two distinct independence classes (`{claude, codex, gemini}` + future onboarded providers) with zero hardcoded two-vendor stalls.
   - [ ] **C2.2 — Built-In Two-Speed Discovery Lab + Mandatory Top-K Forensic Negative Gate:** Fast read-only offline evaluation lane + automated top-K residual check before retiring experiments as `MEASURED-NEGATIVE`.
   - [ ] **C2.3 — Clean-Room Parity & Periodic Adversarial Strategy Audit:** Automated fresh-input parity check and non-blocking diversity-seat strategy audits on product stalls.
+
+---
+
+## Milestone C3 — Convergent Review, Zero-Tax Lane Exits & Durable Control Plane
+
+- **Owner ask (2026-12-24):** Productize the measured throughput, review-convergence, CI resilience, and refusal-handling improvements discovered during live MLV-App delivery so every fleet project benefits immediately.
+- **Reference architecture:** `ruling-candidates/commercial-convergent-factory-process-r1.md`.
+- **Deliverables:**
+  - [ ] **C3.1 — Convergent Review Engine (Round Cap + Delta Re-Review + `review-exclusions.json`):** Cap silent single-item ping-pong at `r3` (require full invariant enumeration or hub design/split ruling), scope small/test-only re-reviews to their delta, and auto-inject accepted split exclusions so reviewers stop re-flagging ruled-out items.
+  - [ ] **C3.2 — Zero-Tax Routine Lane Exits:** Pre-check cheap repo-wide gates (e.g., `git stash list`) before heavy process/run-dir censuses, bound routine lane-exit sweeps to `20 s`, and slice launcher stderr scans to preamble.
+  - [ ] **C3.3 — Off-Host Read-Only Review & Host Leak Telemetry:** Keep orchestration/read-only reviews off build-host RAM and alert cleanly on sustained kernel nonpaged-pool growth.
+  - [ ] **C3.4 — Flake-Resistant CI & Merge Queue:** Proactive solo-sharding of heavy integration tests, typed flake quarantine with single auto-retry for approved PRs, and fail-fast non-interactive CLI wrappers.
+  - [ ] **C3.5 — Hardware-First Truth Gate & Durable `HELD_PROVIDER_REFUSAL` State:** Fast target-hardware smoke before multi-hour edge-case polish; replace shell-watcher scraping with a typed orchestrator state machine featuring explicit provider-refusal holds (zero retry/reroute/partial credit) and owner-decision SLAs.
+- **Acceptance proof:** Non-empty stash sweep exits `examined == 0` in `< 2 s`; `review-exclusions.json` suppresses ruled-out findings without weakening unruled invariants; provider refusal transitions atomically to `HELD_PROVIDER_REFUSAL` with zero retry attempts.
