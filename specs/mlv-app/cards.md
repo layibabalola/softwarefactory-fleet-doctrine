@@ -1098,3 +1098,11 @@ check: Run a no-change probe with a fresh nonce and require distinct matching re
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:ab9e2b330dc5b38c mlv-app:de96f9b61e94
+
+## mlv-app/preserve-task-result
+rule: Preserve the Task Scheduler result as a signed 32-bit exit value before interpreting a background test. Keep submission, observation, conversion and receipt validation failures distinct.
+mechanism: A negative status cast directly to an unsigned integer could throw inside the registration wrapper and hide the worker failure behind a stage number. The corrected wrapper exposed 0xC0000142 in two no-change probes. This identifies initialization failure and does not identify which library failed. The original signed-in schedule survived both tests.
+check: Read the value once into a wider signed integer. Reject out-of-range inputs, normalize the unsigned high half by subtracting two to the power of 32 and test both representations of a real failure. Preserve the native exit value and the matching hex code. Require a fresh start time, matching completion receipt and verified limited identity. Stop repeating registration after the same error survives isolation. Capture the failing component before proposing another change.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:d297dfb972c8a3f0 mlv-app:8b839c0786cb
