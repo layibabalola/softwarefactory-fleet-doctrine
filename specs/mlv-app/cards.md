@@ -1106,3 +1106,11 @@ check: Read the value once into a wider signed integer. Reject out-of-range inpu
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:d297dfb972c8a3f0 mlv-app:8b839c0786cb
+
+## mlv-app/native-background-preflight
+rule: Check the native scheduler identity inside the same process that will enter the local gate. Do this before reading workspace code. A successful host launch and permission to clean are separate results.
+mechanism: Two attempts to start a second restricted host failed with a DLL initialization error. A direct same-process preview ran far enough to prove the native passwordless task reported elevated rights. It refused cleanup. The scheduler also persisted the unified engine despite an explicit request for the alternate engine. Registration intent alone cannot establish the effective runtime.
+check: Require a matching owner, non-elevated medium integrity, no effective administrator membership and both session receipts. Verify persisted engine, access controls and actual task state. Remove only never-run, triggerless test definitions with matching hashes. Preserve the working timer on refusal. For footprint reductions, use per-file compression only on verified completed inputs. Reopen and hash every change, exclude earlier savings and report volume movement independently. Treat an incomplete disk scan as a lower bound on coverage.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:4707edbc2540ff9c mlv-app:035a139065d1
