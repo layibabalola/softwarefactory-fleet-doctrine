@@ -1130,3 +1130,11 @@ check: Preserve all unresolved rounds, packages, claims and review records. For 
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:2c484dd8226f60a4 mlv-app:4f07d2b650ce
+
+## mlv-app/staging-input-identity
+rule: Preserve independent writes across checkouts. Count repeated paths as a discovery signal. Deduplicate only superseded scratch copies with independent, verified keepers. A source ZIP may instead have byte-exact recovery blocks and a verified generation record.
+mechanism: One apparent live staging driver belonged to an older completed job. A PID had been reused. The native and CIM observations of the current start time differed by eight 100-nanosecond ticks because the latter had microsecond precision. A separate generation had a publication manifest that predated its working folder. A fixture showed a new hold marker with no visible change to the parent timestamp.
+check: Keep active work, leases, user assets, media, newer builds, unpublished work and ambiguous records. For PID reuse require a consistent recorded start, a sealed terminal receipt, stable native observations and a fresh live scan. Compare timestamps at their respective resolutions. Check for a newer published sibling, match file IDs to ownership journals, verify both manifests, compare shared inputs against both Git blobs and both disk hashes and recheck locked directory entries for new holds. Preserve every registered path and avoid writable hardlinks. Run the producer retention preview, enforce exclusive locks, record intent and completion, and audit the surviving bytes and allocation. After interruption keep all evidence and reconcile exact unsettled rows. Never replay earlier removals or assume a skipped row is clear. Report the volume change separately from file savings.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:e519396ae77f1788 mlv-app:9e042b7ea8f9
