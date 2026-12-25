@@ -1090,3 +1090,11 @@ check: Probe both routes with a fresh shared nonce, verify the background sessio
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:104628a2459b337e mlv-app:d3f6606ed190
+
+## mlv-app/background-cleaner
+rule: Require the actual cleanup process to prove its effective Windows rights before touching managed data. A limited scheduler setting and a successful desktop preview cannot establish signed-out safety.
+mechanism: An earlier passwordless trial still reported elevation after the initial restriction. A console wrapper obscured the failing exit code. A fixed direct launcher now restricts only its own account, makes the administrator group deny-only and discards unnecessary privileges. Both the launcher and the worker refuse elevated, non-medium, administrator-enabled or mismatched identities. Keep every registration gate closed until the real background and desktop checks succeed.
+check: Run a no-change probe with a fresh nonce and require distinct matching receipts from session zero and a desktop. Read fresh helper state and completion time after dispatch. Preserve the original timer, access rules and rollback definition on failure. Test negative launch, interrupted cleanup and double-pending recovery. Reconcile the general compression journal before staging and skip the cooldown when either journal needs attention. Count changes from verified allocations and record independent volume movement. A recent-use hold outranks projected savings. Never use a desktop-only result to claim a successful sign-out.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:ab9e2b330dc5b38c mlv-app:de96f9b61e94
