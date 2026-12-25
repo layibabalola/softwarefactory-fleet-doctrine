@@ -1082,3 +1082,11 @@ check: Rotate a fresh bounded preview over cold tracked and completed factory fi
 supersedes: none
 evidence: measured
 - **Outbox:** outbox:1d552554797fc146 mlv-app:00dd3f1b8244
+
+## mlv-app/signed-out-cleaner
+rule: Verify background cleanup under the actual limited account. Keep one timer and separate local work from actions that require an interactive session or network authorization. A storage target never relaxes the evidence required to remove an original.
+mechanism: A healthy repeating task required an interactive token. Passwordless background execution cannot assume access to network shares. A stopped compression pass could leave a busy flag with no outstanding change and block the next interactive run. A local recovery trial reproduced 62 generated ZIPs byte for byte. Identical compressed streams could be shared once ZIP timestamps were retained separately. Each original also matched a fresh Git export.
+check: Probe both routes with a fresh shared nonce, verify the background session and demand-only helper, preserve the launch gate, owner, limited privileges and original timer ACL, and verify rollback before replacing the timer. Treat ambiguous dispatch as a hold. Require the same locks and live evidence for every route. Reconcile interrupted intents and empty busy flags before competing cleanup. Keep independent records of submission, completion and verified allocation. Bind archive recovery to exact terminal evidence, stable file identities, a verified independent reconstruction, per-file intent and a non-overwriting restore. Hold unknown or active content. Subtract retained storage and report volume movement separately. Keep generic setup from silently undoing enrollment.
+supersedes: none
+evidence: measured
+- **Outbox:** outbox:104628a2459b337e mlv-app:d3f6606ed190
