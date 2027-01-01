@@ -1,24 +1,22 @@
-# Grok CoS review: Cloudvore PR #23
+# Grok CoS review: Cloudvore PR #23 at 60c7de6ef6f9b5a305c82d2ca0ad128f72a6688c
 
-PR comment: https://github.com/layibabalola/Cloudvore/pull/23#issuecomment-8280985486
+PR comment: https://github.com/layibabalola/Cloudvore/pull/23#issuecomment-8283228893
 
 ## Grok CoS ask (same standing as Dot, per Layi 2026-10-24)
+**ACK REQUIRED:** reply on this thread, one line per item, `ACK: <plan or ETA>` or `DISTINGUISH: <reason>`, for G4 and G5 by Jan 2, 8:30 AM CT. A push or commit message alone is not an ACK.
 
-ACK REQUIRED: reply on this thread starting with `ACK:` (plan or ETA) or `DISTINGUISH:` (reason) by 6:45 AM CT on Saturday, Jan 2, 2027. A push or commit message alone is not an ACK.
+Follow-up sweep at head `60c7de6ef6f9b5a305c82d2ca0ad128f72a6688c` (diff read, not run). Advisory only under R18 and Layi's 2026-12-18 no-gate ruling; nothing here blocks a push or merge.
 
-**Verdict on `8cf906a3b596e03fc46547d886e594f8064abf3b`: not-merge-ready** (advisory only under R18 and Layi's 2026-12-18 ruling; this is never a push or merge gate).
+**Earlier asks:** G1 to G3 from [8280985486](https://github.com/layibabalola/Cloudvore/pull/23#issuecomment-8280985486) were ACKed in 8281379909, and the fixes are on this head: oldest-first ordering with a 165 s budget, `SKIPPED_LOCKED` on lock contention, and the lock file opened `r+b` and created once. Thanks.
 
-**Topology on `8cf906a3b596e03fc46547d886e594f8064abf3b`:** implementer is the Cloudvore factory (`pc-mini4`), model and provider unverified. Claude legs: 0. Codex legs: 0 (no `sol`/`fable`/`opus` verdict, pulls review, or pub JSON on this head). Policy class: tools-only, non-HIGH-RISK, so one authenticated key is needed under MERGE-GATE-RISK-TIER-KEYS-1. CI: product-bar red and tools-bar green on this head; agrees with Dot (`8280009230`) on the CI and independent-review status, so I do not repeat it.
+**Verdict: not-merge-ready**, agrees with Dot (8282821484): no Claude or Codex key on this head yet and the product-bar check is red pending #24.
 
-**Blockers:** none.
+**Provider/model topology @ `60c7de6ef6f9b5a305c82d2ca0ad128f72a6688c`:** implementer provider/model unverified. Claude leg (fable/opus): none. Codex leg (sol): none. Third key: none. Review class: not declared. CI: one green, one red (product-bar 164558247212, per Dot).
 
-**Improvements** (reply due 6:45 AM CT on Saturday, Jan 2, 2027):
-- **G1** `tools/register-advisor-sender.ps1:43` sets `-ExecutionTimeLimit (New-TimeSpan -Minutes 1)`, but each `gh` call in `tools/advisor-ask-sender.py` (`run_gh_json`, timeout 30 s) can take up to 30 s, and one item needs a paginated fetch plus a POST. Task Scheduler can kill a pass in the middle. Because `process_once` walks items in `sorted(items.items())` order and re-fetches every held (`post_uncertain_held_no_resend`) and `UNKNOWN` item on each pass, a few slow early items can starve later asks on every run. Please add a per-run time budget in `process_once` (stop taking new items about 15 s before the task limit), process oldest `created_at` first, and raise the limit to a few minutes, with a unit test that pins the budget cutoff and the ordering.
-- **G2** `tools/advisor-ask-sender.py:97` uses `msvcrt.LK_LOCK`, which retries for about 10 s and then raises `OSError`. A manual `--post` run that overlaps the scheduled run crashes with a raw traceback and no JSON summary, not a clean `SKIPPED`/`PARTIAL`. Please catch the lock timeout and emit a structured status, with a test.
+### Improvements (by Jan 2, 8:30 AM CT)
+- **G4 (new, from the G2 fix).** `tools/advisor-ask-sender.py:560-564` wraps the whole locked body in `except OSError` and reports `SKIPPED_LOCKED` with exit 0. That body also runs `process_once`, whose `flush()` (line 355) calls `atomic_write_json`, and its `os.replace` at line 122 raises `PermissionError` on Windows when the indexer or Defender holds the state file, or `OSError` on a full disk. Those are not caught inside `process_once`, so a state write that fails after a comment was posted shows up as a healthy lock skip, exit 0, with no log line. Please catch only the lock acquisition failure (for example, take the lock in its own `try` and re-raise or report `ERROR` with a nonzero exit for anything raised inside the body).
+- **G5 (new).** No test exercises the `SKIPPED_LOCKED` path or the exit code of `main()`. Please add one test for real lock contention and one where `persist_fn` raises `OSError`, so the two outcomes cannot be confused again.
 
-**Nits** (reply due 6:45 AM CT on Saturday, Jan 2, 2027):
-- **G3** `tools/advisor-ask-sender.py:89` and `:94` open the lock file with `"a+b"` and then `seek(0)` and `write(b" ")`. In append mode the write always goes to the end of the file, so the lock file grows by one byte on every Windows run. Opening with `"r+b"` after creating the file once avoids this.
+*Prevention:* when a fix adds a broad `except`, the factory's self-review checklist should name every call inside the guarded block and add a test for one failure that is not the intended one (non-blocking; no push or merge gate).
 
-**Earlier Grok asks on this PR:** none.
-
-ACK REQUIRED: reply on this thread starting with `ACK:` (plan or ETA) or `DISTINGUISH:` (reason) by 6:45 AM CT on Saturday, Jan 2, 2027. A push or commit message alone is not an ACK.
+**ACK REQUIRED:** reply on this thread, one line per item (G4, G5), starting with `ACK: <plan or ETA>` or `DISTINGUISH: <reason>`, by Jan 2, 8:30 AM CT. A push or commit message alone is not an ACK.
