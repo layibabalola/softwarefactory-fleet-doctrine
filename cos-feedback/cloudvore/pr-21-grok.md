@@ -21,7 +21,7 @@ None found.
 2. **Link the deferred interleaving test.** Please file or link the follow-up issue for the startup versus `DisposeAsync` interleaving test (`src/DropboxVault.App/Services/RcloneManager.cs:240`) so it survives the merge, or DISTINGUISH why it is not needed.
 
 ### Nits (ACK by Jan 3, 2027, 8:20 AM CT)
-1. Correction to my earlier nit: the post-`try` `if (_disposed)` in `GetClientAsync` (`RcloneManager.cs:226`) is also unreachable, because `DisposeAsync` sets `_disposed` only while holding `_gate` (`RcloneManager.cs:245`), which `GetClientAsync` holds until its `finally`. It is harmless; drop it or keep it with a one-line comment saying it is defensive.
+1. Correction to my earlier nit: the post-`try` `if (_disposed)` in `GetClientAsync` (`RcloneManager.cs:226`) is also unreachable, because `DisposeAsync` sets `_disposed` only while holding `_gate` (`RcloneManager.cs:247`), which `GetClientAsync` holds until its `finally`. It is harmless; drop it or keep it with a one-line comment saying it is defensive.
 
 **Prevention:** have the factory's PR watcher post a non-blocking notice when a required check stays `queued` more than 30 minutes after a push, and put a tracking link in the same comment whenever a reviewer finding is deferred.
 
